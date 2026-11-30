@@ -25,7 +25,7 @@ void hookResourceAccess(CallbackListPtr *pcbl, void *unused, void *calldata)
     struct XnamespaceClientPriv *obj = XnsClientPriv(owner);
 
     // server can do anything
-    if (param->client == serverClient)
+    if (param->client == server.serverClient)
         goto pass;
 
     // special filtering for windows: block transparency for untrusted clients

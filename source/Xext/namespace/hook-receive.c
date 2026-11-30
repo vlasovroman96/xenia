@@ -13,7 +13,7 @@
 #include "hooks.h"
 
 static inline Bool isRootWin(WindowPtr pWin) {
-    return (pWin->parent == NullWindow && dixClientForWindow(pWin) == serverClient);
+    return (pWin->parent == NullWindow && dixClientForWindow(pWin) == server.serverClient);
 }
 
 void

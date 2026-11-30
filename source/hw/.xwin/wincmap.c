@@ -524,7 +524,7 @@ winCreateDefColormap(ScreenPtr pScreen)
                           pVisual,
                           &pcmap,
                           (pVisual->class & DynamicClass) ? AllocNone : AllocAll,
-                          serverClient) != Success) {
+                          server.serverClient) != Success) {
         ErrorF("winCreateDefColormap - CreateColormap failed\n");
         return FALSE;
     }

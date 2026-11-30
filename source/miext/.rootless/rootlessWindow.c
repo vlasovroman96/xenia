@@ -120,7 +120,7 @@ RootlessNativeWindowMoved(WindowPtr pWin)
 
     /* pretend we're the owner of the window! */
     err =
-        dixLookupResourceOwner(&pClient, pWin->drawable.id, serverClient,
+        dixLookupResourceOwner(&pClient, pWin->drawable.id, server.serverClient,
                         DixUnknownAccess);
     if (err != Success) {
         ErrorF("RootlessNativeWindowMoved(): Failed to lookup window: 0x%x\n",
@@ -293,7 +293,7 @@ RootlessChangeWindowAttributes(WindowPtr pWin, unsigned long vmask)
         if (pWin->backgroundState == ParentRelative) {
             XID pixel = 0;
 
-            ChangeWindowAttributes(pWin, CWBackPixel, &pixel, serverClient);
+            ChangeWindowAttributes(pWin, CWBackPixel, &pixel, server.serverClient);
         }
     }
 
@@ -442,7 +442,7 @@ RootlessRealizeWindow(WindowPtr pWin)
         if (pWin->backgroundState == ParentRelative) {
             XID pixel = 0;
 
-            ChangeWindowAttributes(pWin, CWBackPixel, &pixel, serverClient);
+            ChangeWindowAttributes(pWin, CWBackPixel, &pixel, server.serverClient);
         }
     }
 
@@ -1050,7 +1050,7 @@ RootlessReparentWindow(WindowPtr pWin, WindowPtr pPriorParent)
 
     pWin->unhittable = FALSE;
 
-    DeleteProperty(serverClient, pWin, xa_native_window_id());
+    DeleteProperty(server.serverClient, pWin, xa_native_window_id());
 
     if (WINREC(pTopWin) != NULL) {
         /* We're screwed. */
@@ -1216,7 +1216,7 @@ RootlessDisableRoot(ScreenPtr pScreen)
         return;
 
     RootlessDestroyFrame(pRoot, winRec);
-    DeleteProperty(serverClient, pRoot, xa_native_window_id());
+    DeleteProperty(server.serverClient, pRoot, xa_native_window_id());
 }
 
 void
@@ -1295,7 +1295,7 @@ RootlessSetPixmapOfAncestors(WindowPtr pWin)
             // disallow ParentRelative background state on top level
             XID pixel = 0;
 
-            ChangeWindowAttributes(pWin, CWBackPixel, &pixel, serverClient);
+            ChangeWindowAttributes(pWin, CWBackPixel, &pixel, server.serverClient);
             RL_DEBUG_MSG("Cleared ParentRelative on %p (%lu).\n", pWin, RootlessWID(pWin));
             break;
         }

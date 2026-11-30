@@ -121,7 +121,7 @@ xprSetNativeProperty(RootlessWindowPtr pFrame)
         /* FIXME: move this to AppleWM extension */
 
         data = native_id;
-        dixChangeWindowProperty(serverClient, pFrame->win,
+        dixChangeWindowProperty(server.serverClient, pFrame->win,
                                 xa_native_window_id(),
                                 XA_INTEGER, 32, PropModeReplace, 1, &data,
                                 TRUE);
@@ -413,7 +413,7 @@ xprDamageRects(RootlessFrameID wid, int nrects, const BoxRec *rects,
 static void
 xprSwitchWindow(RootlessWindowPtr pFrame, WindowPtr oldWin)
 {
-    DeleteProperty(serverClient, oldWin, xa_native_window_id());
+    DeleteProperty(server.serverClient, oldWin, xa_native_window_id());
 
     xprSetNativeProperty(pFrame);
 }

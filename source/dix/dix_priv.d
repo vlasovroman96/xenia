@@ -615,7 +615,7 @@ pragma(inline, true) private ClientPtr dixLookupXIDOwner(XID xid)
 {
     int clientId = dixClientIdForXID(xid);
     if (clientId < currentMaxClients)
-        return clients[clientId];
+        return server.clients[clientId];
     return null;
 }
 

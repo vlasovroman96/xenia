@@ -471,7 +471,7 @@ winCreateWindowsWindow(WindowPtr pWin)
     if (winMultiWindowGetTransientFor(pWin, &daddyId)) {
         if (daddyId) {
             WindowPtr pParent;
-            int res = dixLookupWindow(&pParent, daddyId, serverClient, DixReadAccess);
+            int res = dixLookupWindow(&pParent, daddyId, server.serverClient, DixReadAccess);
             if (res == Success)
                 {
                     winPrivWinPtr pParentPriv = winGetWindowPriv(pParent);

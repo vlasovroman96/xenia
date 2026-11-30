@@ -429,7 +429,7 @@ DarwinKeyboardReloadHandler(void)
         /* Apply the mappings to darwinKeyboard */
         XkbApplyMappingChange(darwinKeyboard, &keySyms, keySyms.minKeyCode,
                               keySyms.maxKeyCode - keySyms.minKeyCode + 1,
-                              keyInfo.modMap, serverClient);
+                              keyInfo.modMap, server.serverClient);
         DarwinKeyboardSetRepeat(darwinKeyboard, initialKeyRepeatValue,
                                 keyRepeatValue);
 
@@ -441,7 +441,7 @@ DarwinKeyboardReloadHandler(void)
                     pDev, &keySyms, keySyms.minKeyCode,
                     keySyms.maxKeyCode -
                     keySyms.minKeyCode + 1,
-                    keyInfo.modMap, serverClient);
+                    keyInfo.modMap, server.serverClient);
                 DarwinKeyboardSetRepeat(pDev, initialKeyRepeatValue,
                                         keyRepeatValue);
             }

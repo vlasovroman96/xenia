@@ -280,7 +280,7 @@ winRaiseWindow(WindowPtr pWin)
         /* Call configure window directly to make sure it gets processed
          * in time
          */
-        ConfigureWindow(pWin, CWStackMode, vlist, serverClient);
+        ConfigureWindow(pWin, CWStackMode, vlist, server.serverClient);
         winInRaiseWindow = oldstate;
     }
 }

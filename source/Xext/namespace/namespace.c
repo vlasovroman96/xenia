@@ -50,8 +50,8 @@ NamespaceExtensionInit(void)
           XaceRegisterCallback(XACE_SEND_ACCESS, hookSend, NULL)))
         FatalError("NamespaceExtensionInit: allocation failure\n");
 
-    /* Do the serverClient */
-    struct XnamespaceClientPriv *srv = XnsClientPriv(serverClient);
+    /* Do the server.serverClient */
+    struct XnamespaceClientPriv *srv = XnsClientPriv(server.serverClient);
     *srv = (struct XnamespaceClientPriv) { .isServer = TRUE };
     XnamespaceAssignClient(srv, &ns_root);
 }

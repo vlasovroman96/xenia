@@ -100,7 +100,7 @@ InitInput(int argc, char *argv[])
         InitialVector[2] = winProcEstablishConnection;
     }
 
-    if (AllocDevicePair(serverClient, "Windows",
+    if (AllocDevicePair(server.serverClient, "Windows",
                         &g_pwinPointer, &g_pwinKeyboard,
                         winMouseProc, winKeybdProc,
                         FALSE) != Success)

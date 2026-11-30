@@ -275,9 +275,9 @@ init_simple(void)
     init_window(&root, NULL, ROOT_WINDOW_ID);
     init_window(&window, &root, CLIENT_WINDOW_ID);
 
-    serverClient = &server_client;
-    InitClient(serverClient, 0, (void *) NULL);
-    if (!InitClientResources(serverClient)) /* for root resources */
+    server.serverClient = &server_client;
+    InitClient(server.serverClient, 0, (void *) NULL);
+    if (!InitClientResources(server.serverClient)) /* for root resources */
         FatalError("couldn't init server resources");
     SyncExtensionInit();
 

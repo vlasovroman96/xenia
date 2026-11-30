@@ -227,9 +227,9 @@ winDisplayExitDialog(winPrivScreenPtr pScreenPriv)
     int i;
     int liveClients = 0;
 
-    /* Count up running clients (clients[0] is serverClient) */
+    /* Count up running clients (server.clients[0] is server.serverClient) */
     for (i = 1; i < currentMaxClients; i++)
-        if (clients[i] != NULL)
+        if (server.clients[i] != NULL)
             liveClients++;
     /* Count down server internal clients */
     if (pScreenPriv->pScreenInfo->fMultiWindow)

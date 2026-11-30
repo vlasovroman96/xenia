@@ -640,7 +640,7 @@ private void EstablishNewConnections(int curconn, int ready, void* data)
     connect_time = GetTimeInMillis();
     /* kill off stragglers */
     for (i = 1; i < currentMaxClients; i++) {
-        if ((client = clients[i]) !is null) {
+        if ((client = server.clients[i]) !is null) {
             oc = cast(OsCommPtr) (client.osPrivate);
             if ((oc && (oc.conn_time != 0) &&
                  (connect_time - oc.conn_time) >= TimeOutValue) ||
@@ -1069,7 +1069,7 @@ private void set_poll_clients()
     int i = void;
 
     for (i = 1; i < currentMaxClients; i++) {
-        ClientPtr client = clients[i];
+        ClientPtr client = server.clients[i];
         if (client && !client.clientGone)
             set_poll_client(client);
     }

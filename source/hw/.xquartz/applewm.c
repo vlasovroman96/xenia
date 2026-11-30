@@ -114,7 +114,7 @@ AppleWMSetScreenOrigin(WindowPtr pWin)
     data[0] = pWin->drawable.pScreen->x + darwinMainScreenX;
     data[1] = pWin->drawable.pScreen->y + darwinMainScreenY;
 
-    dixChangeWindowProperty(serverClient, pWin, xa_native_screen_origin(),
+    dixChangeWindowProperty(server.serverClient, pWin, xa_native_screen_origin(),
                             XA_INTEGER, 32, PropModeReplace, 2, data, TRUE);
 }
 
@@ -130,7 +130,7 @@ AppleWMDoReorderWindow(WindowPtr pWin)
     int rc;
 
     atom = xa_apple_no_order_in();
-    rc = dixLookupProperty(&prop, pWin, atom, serverClient, DixReadAccess);
+    rc = dixLookupProperty(&prop, pWin, atom, server.serverClient, DixReadAccess);
 
     if (Success == rc && prop->type == atom)
         return 0;
@@ -174,7 +174,7 @@ WMFreeClient(void *data, XID id)
 
     pEvent = (WMEventPtr)data;
     i = dixLookupResourceByType(
-        (void **)&pHead, eventResource, EventType, serverClient,
+        (void **)&pHead, eventResource, EventType, server.serverClient,
         DixReadAccess |
         DixWriteAccess | DixDestroyAccess);
     if (i == Success && pHead) {
@@ -309,7 +309,7 @@ AppleWMSendEvent(int type, unsigned int mask, int which, int arg)
 
     i =
         dixLookupResourceByType((void **)&pHead, eventResource, EventType,
-                                serverClient,
+                                server.serverClient,
                                 DixReadAccess);
     if (i != Success || !pHead)
         return;

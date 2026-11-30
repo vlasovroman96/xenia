@@ -13,7 +13,7 @@
 #include "hooks.h"
 
 static inline int setWinStrProp(WindowPtr pWin, Atom name, const char *text) {
-    return dixChangeWindowProperty(serverClient, pWin, name, XA_STRING,
+    return dixChangeWindowProperty(server.serverClient, pWin, name, XA_STRING,
                                    8, PropModeReplace, strlen(text), text, TRUE);
 }
 
@@ -47,7 +47,7 @@ void hookInitRootWindow(CallbackListPtr *pcbl, void *data, void *screen)
             0, /* vmask */
             NULL, /* vlist */
             0, /* depth */
-            serverClient,
+            server.serverClient,
             mixin(wVisual!("realRoot")), /* visual */
             &rc);
 

@@ -1,0 +1,31 @@
+module pix.server.server;
+
+import std.container.array : Array;
+
+import dix.dixstruct_priv : ClientPtr, ClientRec;
+import build.xorg_server;
+import os.osinit;
+import dix.dispatch;
+
+struct XServer {
+	Array!ClientPtr clients;
+	ClientPtr serverClient;
+
+	void initClients() {
+		clients.length = MAXCLIENTS;
+
+		server.clients[0..LimitClients] = null;
+
+		serverClient = new ClientRec;
+		InitClient(server.serverClient, 0, null);
+		server.clients[0] = server.serverClient;
+	}
+
+	void initABI() {
+		import abi.server;
+		abi.server.clients = clients.data[0..MAXCLIENTS];
+		abi.server.serverClient = this.serverClient;
+	}
+}
+
+__gshared XServer server;

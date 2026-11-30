@@ -182,7 +182,7 @@ surface_notify(void *_arg,
     se.kind = arg->kind;
     se.arg = arg->id;
     se.time = currentTime.milliseconds;
-    WriteEventsToClient(clients[client_index], 1, (xEvent *)&se);
+    WriteEventsToClient(server.clients[client_index], 1, (xEvent *)&se);
 }
 
 static int
