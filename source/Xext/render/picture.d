@@ -33,7 +33,7 @@ import os.osdep;
 import os.log;
 import dix.scrnintstr;
 import os.os;
-import dix.validate;
+import dix.validateTree;
 import dix.input;
 import dix.cursor;
 import dix.dixstruct_priv;

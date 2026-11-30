@@ -809,7 +809,7 @@ private void FinishFrameResize(WindowPtr pWin, Bool gravity, int oldX, int oldY,
 
 /*
  * RootlessMoveWindow
- *  If kind==VTOther, window border is resizing (and borderWidth is
+ *  If kind==VTKind.Other, window border is resizing (and borderWidth is
  *  already changed!!@#$)  This case works like window resize, not move.
  */
 void RootlessMoveWindow(WindowPtr pWin, int x, int y, WindowPtr pSib, VTKind kind)
@@ -825,7 +825,7 @@ void RootlessMoveWindow(WindowPtr pWin, int x, int y, WindowPtr pSib, VTKind kin
     RL_DEBUG_MSG("movewindow start \n");
 
     if (winRec) {
-        if (kind == VTMove) {
+        if (kind == VTKind.Move) {
             oldX = winRec.x;
             oldY = winRec.y;
             RootlessRedisplay(pWin);
@@ -868,7 +868,7 @@ void RootlessMoveWindow(WindowPtr pWin, int x, int y, WindowPtr pSib, VTKind kin
     SCREEN_WRAP(pScreen, MoveWindow);
 
     if (winRec) {
-        if (kind == VTMove) {
+        if (kind == VTKind.Move) {
             winRec.x = x;
             winRec.y = y;
             RootlessStopDrawing(pWin, False);

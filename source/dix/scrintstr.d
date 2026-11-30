@@ -54,7 +54,7 @@ import dix.colormap;
 
 //import x11.X;
 import externs.X11.extensions.randrproto;
-import dix.validate;
+import dix.validateTree;
 import dix.screensaver_priv;
 import dix.windowOpt;
 import Xext.xace;

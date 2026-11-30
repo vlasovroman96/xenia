@@ -202,11 +202,11 @@ RootlessComputeClips(WindowPtr pParent, ScreenPtr pScreen,
      */
 
     switch (kind) {
-    case VTMap:
-    case VTStack:
-    case VTUnmap:
+    case VTKind.Map:
+    case VTKind.Stack:
+    case VTKind.Unmap:
         break;
-    case VTMove:
+    case VTKind.Move:
         if ((oldVis == newVis) &&
             ((oldVis == VisibilityFullyObscured) ||
              (oldVis == VisibilityUnobscured))) {
@@ -259,7 +259,7 @@ RootlessComputeClips(WindowPtr pParent, ScreenPtr pScreen,
             RegionTranslate(&pParent->clipList, dx, dy);
         }
         break;
-    case VTBroken:
+    case VTKind.Broken:
         RegionEmpty(&pParent->borderClip);
         RegionEmpty(&pParent->clipList);
         break;
@@ -485,7 +485,7 @@ RootlessMiValidateTree(WindowPtr pRoot, /* Parent to validate */
 
     if (RegionBroken(&pRoot->clipList) && !RegionBroken(&pRoot->borderClip)) {
         // fixme this might not work, but hopefully doesn't happen anyway.
-        kind = VTBroken;
+        kind = VTKind.Broken;
         RegionNull(&pRoot->clipList);
         ErrorF("ValidateTree: BUSTED!\n");
     }

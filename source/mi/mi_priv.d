@@ -19,7 +19,7 @@ public import dix.pixmap;
 public import region;
 public import dix.scrintstr;
 public import dix.scrnintstr;
-public import dix.validate;
+public import dix.validateTree;
 public import dix.window;
 public import mi.miexpose;
 import dix.colormap;
@@ -96,5 +96,8 @@ union _MiValidate {
 }
 
 alias MiValidateRec = _MiValidate;
+alias ValidatePtr = _MiValidate*;
+enum UnmapValData = cast(ValidatePtr)1;
+
 
  /* _XSERVER_MI_PRIV_H */

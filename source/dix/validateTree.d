@@ -1,7 +1,6 @@
-module dix.validate;
+module dix.validateTree;
 @nogc nothrow:
 extern(C): __gshared:
-
 /*
 
 Copyright 1989, 1998  The Open Group
@@ -26,23 +25,13 @@ Except as contained in this notice, the name of The Open Group shall not be
 used in advertising or otherwise to promote the sale, use or other dealings
 in this Software without prior written authorization from The Open Group.
 */
-
  
-public import region;
-import mi.mi_priv;
+enum VTKind {
+    Other,
+    Stack,
+    Move,
+    Unmap,
+    Map,
+    Broken
+}
 
-enum VTKind { VTOther, VTStack, VTMove, VTUnmap, VTMap, VTBroken }
-alias VTOther = VTKind.VTOther;
-alias VTStack = VTKind.VTStack;
-alias VTMove = VTKind.VTMove;
-alias VTUnmap = VTKind.VTUnmap;
-alias VTMap = VTKind.VTMap;
-alias VTBroken = VTKind.VTBroken;
-
-
-/* union _MiValidate is now device dependent; see mivalidate.h for an example */
-alias ValidatePtr = _MiValidate*;
-
-enum UnmapValData = cast(ValidatePtr)1;
-
-                          /* VALIDATE_H */

@@ -36,7 +36,7 @@ import os.xsha1;
 import dix.scrnintstr;
 import os.os;
 import region;
-import dix.validate;
+import dix.validateTree;
 import dix.window;
 import dix.input;
 import dix.resource;

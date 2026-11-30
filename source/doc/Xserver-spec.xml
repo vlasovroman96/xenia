@@ -3484,7 +3484,7 @@ backing store that was started by ChangeSaveUnder.</para>
 </programlisting></blockquote>
 The formerly dix function MoveWindow has moved to ddx and is accessed via
 this screen function.  The new position of the window is given by
-x,y.  kind is VTMove if the window is only moving, or VTOther if
+x,y.  kind is VTKind.Move if the window is only moving, or VTKind.Other if
 the border is also changing.</para>
 <para>
 <blockquote><programlisting>

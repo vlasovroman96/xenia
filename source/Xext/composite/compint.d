@@ -49,7 +49,7 @@ public import dix.screen_hooks_priv;
 public import dix.scrnintstr;
 public import os.os;
 public import region;
-public import dix.validate;
+public import dix.validateTree;
 public import dix.window;
 public import dix.input;
 public import dix.resource;

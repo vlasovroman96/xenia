@@ -463,7 +463,7 @@ void miResizeWindow(WindowPtr pWin, int x, int y, uint w, uint h, WindowPtr pSib
         }
 
         if (anyMarked)
-            (*pScreen.ValidateTree) (pLayerWin.parent, pFirstChange, VTOther);
+            (*pScreen.ValidateTree) (pLayerWin.parent, pFirstChange, VTKind.Other);
         /*
          * the entire window is trashed unless bitGravity
          * recovers portions of it
@@ -608,7 +608,7 @@ void miResizeWindow(WindowPtr pWin, int x, int y, uint w, uint h, WindowPtr pSib
             (*pScreen.HandleExposures) (pLayerWin.parent);
             if (pScreen.PostValidateTree)
                 (*pScreen.PostValidateTree) (pLayerWin.parent, pFirstChange,
-                                              VTOther);
+                                              VTKind.Other);
         }
     }
     if (pWin.realized)
@@ -661,11 +661,11 @@ void miSetShape(WindowPtr pWin, int kind)
 
             if (anyMarked) {
                 (*pScreen.ValidateTree) (pLayerWin.parent, NullWindow,
-                                          VTOther);
+                                          VTKind.Other);
                 (*pScreen.HandleExposures) (pLayerWin.parent);
                 if (pScreen.PostValidateTree)
                     (*pScreen.PostValidateTree) (pLayerWin.parent, null,
-                                                  VTOther);
+                                                  VTKind.Other);
             }
         }
     }
@@ -715,11 +715,11 @@ void miChangeBorderWidth(WindowPtr pWin, uint width)
         }
 
         if (anyMarked) {
-            (*pScreen.ValidateTree) (pLayerWin.parent, pLayerWin, VTOther);
+            (*pScreen.ValidateTree) (pLayerWin.parent, pLayerWin, VTKind.Other);
             (*pScreen.HandleExposures) (pLayerWin.parent);
             if (pScreen.PostValidateTree)
                 (*pScreen.PostValidateTree) (pLayerWin.parent, pLayerWin,
-                                              VTOther);
+                                              VTKind.Other);
         }
     }
     if (pWin.realized)

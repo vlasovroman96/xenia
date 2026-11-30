@@ -53,7 +53,7 @@ import dix.scrnintstr;
 import region;
 import dix.window;
 import dix.pixmap;
-import dix.validate;
+import dix.validateTree;
 import dix.resource;
 import dix.gc;
 import dix.dixstruct_priv;

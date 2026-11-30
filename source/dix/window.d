@@ -42,7 +42,7 @@ import Xext.panoramiXsrv;
 
 import dix.scrnintstr;
 import os.os;
-import dix.validate;
+import dix.validateTree;
 import dix.property;
 import dix.inputstr;
 import dix.resource;
@@ -2083,12 +2083,12 @@ static if(XINERAMA){
     }
     if (action == MOVE_WIN)
         (*pWin.drawable.pScreen.MoveWindow) (pWin, x, y, pSib,
-                                               (mask & CWBorderWidth) ? VTOther
-                                               : VTMove);
+                                               (mask & CWBorderWidth) ? VTKind.Other
+                                               : VTKind.Move);
     else if (action == RESIZE_WIN)
         (*pWin.drawable.pScreen.ResizeWindow) (pWin, x, y, w, h, pSib);
     else if (mask & CWStackMode)
-        ReflectStackChange(pWin, pSib, VTOther);
+        ReflectStackChange(pWin, pSib, VTKind.Other);
 
     if (action != RESTACK_WIN)
         CheckCursorConfinement(pWin);
@@ -2159,7 +2159,7 @@ int CirculateWindow(WindowPtr pParent, int direction, ClientPtr client)
     DeliverEvents(pWin, &event, 1, NullWindow);
     ReflectStackChange(pWin,
                        (direction == RaiseLowest) ? pFirst : NullWindow,
-                       VTStack);
+                       VTKind.Stack);
 
     return Success;
 }
@@ -2360,11 +2360,11 @@ int MapWindow(WindowPtr pWin, ClientPtr client)
             anyMarked = (*pScreen.MarkOverlappedWindows) (pWin, pWin,
                                                            &pLayerWin);
             if (anyMarked) {
-                (*pScreen.ValidateTree) (pLayerWin.parent, pLayerWin, VTMap);
+                (*pScreen.ValidateTree) (pLayerWin.parent, pLayerWin, VTKind.Map);
                 (*pScreen.HandleExposures) (pLayerWin.parent);
                 if (pScreen.PostValidateTree)
                     (*pScreen.PostValidateTree) (pLayerWin.parent, pLayerWin,
-                                                  VTMap);
+                                                  VTKind.Map);
             }
         }
         WindowsRestructured();
@@ -2380,7 +2380,7 @@ int MapWindow(WindowPtr pWin, ClientPtr client)
         if (pScreen.ClipNotify)
             (*pScreen.ClipNotify) (pWin, 0, 0);
         if (pScreen.PostValidateTree)
-            (*pScreen.PostValidateTree) (NullWindow, pWin, VTMap);
+            (*pScreen.PostValidateTree) (NullWindow, pWin, VTKind.Map);
         RegionNull(&temp);
         RegionCopy(&temp, &pWin.clipList);
         (*pScreen.WindowExposures) (pWin, &temp);
@@ -2439,11 +2439,11 @@ void MapSubwindows(WindowPtr pParent, ClientPtr client)
             pFirstMapped = pLayerWin;
         }
         if (anyMarked) {
-            (*pScreen.ValidateTree) (pLayerWin.parent, pFirstMapped, VTMap);
+            (*pScreen.ValidateTree) (pLayerWin.parent, pFirstMapped, VTKind.Map);
             (*pScreen.HandleExposures) (pLayerWin.parent);
             if (pScreen.PostValidateTree)
                 (*pScreen.PostValidateTree) (pLayerWin.parent, pFirstMapped,
-                                              VTMap);
+                                              VTKind.Map);
         }
         WindowsRestructured();
     }
@@ -2529,10 +2529,10 @@ int UnmapWindow(WindowPtr pWin, Bool fromConfigure)
     if (wasRealized)
         UnrealizeTree(pWin, fromConfigure);
     if (wasViewable && !fromConfigure) {
-        (*pScreen.ValidateTree) (pLayerWin.parent, pWin, VTUnmap);
+        (*pScreen.ValidateTree) (pLayerWin.parent, pWin, VTKind.Unmap);
         (*pScreen.HandleExposures) (pLayerWin.parent);
         if (pScreen.PostValidateTree)
-            (*pScreen.PostValidateTree) (pLayerWin.parent, pWin, VTUnmap);
+            (*pScreen.PostValidateTree) (pLayerWin.parent, pWin, VTKind.Unmap);
     }
     if (wasRealized && !fromConfigure) {
         WindowsRestructured();
@@ -2596,10 +2596,10 @@ void UnmapSubwindows(WindowPtr pWin)
             }
             pHead = pWin.firstChild;
         }
-        (*pScreen.ValidateTree) (pLayerWin.parent, pHead, VTUnmap);
+        (*pScreen.ValidateTree) (pLayerWin.parent, pHead, VTKind.Unmap);
         (*pScreen.HandleExposures) (pLayerWin.parent);
         if (pScreen.PostValidateTree)
-            (*pScreen.PostValidateTree) (pLayerWin.parent, pHead, VTUnmap);
+            (*pScreen.PostValidateTree) (pLayerWin.parent, pHead, VTKind.Unmap);
     }
     if (wasRealized) {
         WindowsRestructured();
@@ -3326,10 +3326,10 @@ void SetRootClip(ScreenPtr pScreen, int enable)
         }
 
         if (anyMarked) {
-            (*pScreen.ValidateTree) (pWin, NullWindow, VTOther);
+            (*pScreen.ValidateTree) (pWin, NullWindow, VTKind.Other);
             (*pScreen.HandleExposures) (pWin);
             if (pScreen.PostValidateTree)
-                (*pScreen.PostValidateTree) (pWin, NullWindow, VTOther);
+                (*pScreen.PostValidateTree) (pWin, NullWindow, VTKind.Other);
         }
     }
     if (pWin.realized)

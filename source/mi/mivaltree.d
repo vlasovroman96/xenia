@@ -98,7 +98,7 @@ import build.dix_config;
 import mi.mi_priv;
 
 import    dix.scrnintstr;
-import    dix.validate;
+import    dix.validateTree;
 import    region;
 import    composite.compint;
 import composite.compwindow;
@@ -272,11 +272,11 @@ private void miComputeClips(WindowPtr pParent, ScreenPtr pScreen, RegionPtr univ
      */
 
     switch (kind) {
-    case VTMap:
-    case VTStack:
-    case VTUnmap:
+    case VTKind.Map:
+    case VTKind.Stack:
+    case VTKind.Unmap:
         break;
-    case VTMove:
+    case VTKind.Move:
         if ((oldVis == newVis) &&
             ((oldVis == VisibilityFullyObscured) ||
              (oldVis == VisibilityUnobscured))) {
@@ -330,7 +330,7 @@ private void miComputeClips(WindowPtr pParent, ScreenPtr pScreen, RegionPtr univ
             RegionTranslate(&pParent.clipList, dx, dy);
         }
         break;
-    case VTBroken:
+    case VTKind.Broken:
         RegionEmpty(&pParent.borderClip);
         RegionEmpty(&pParent.clipList);
         break;
@@ -564,7 +564,7 @@ private RegionPtr getBorderClip(WindowPtr pWin)
     RegionNull(&totalClip);
     viewvals = 0;
     if (RegionBroken(&pParent.clipList) && !RegionBroken(&pParent.borderClip)) {
-        kind = VTBroken;
+        kind = VTKind.Broken;
         /*
          * When rebuilding clip lists after out of memory,
          * assume everything is busted.
@@ -621,7 +621,7 @@ private RegionPtr getBorderClip(WindowPtr pWin)
      */
 
     overlap = True;
-    if (kind != VTStack) {
+    if (kind != VTKind.Stack) {
         RegionUnion(&totalClip, &totalClip, &pParent.clipList);
         if (viewvals > 1) {
             /*
@@ -694,7 +694,7 @@ private RegionPtr getBorderClip(WindowPtr pWin)
      */
 
     switch (kind) {
-    case VTStack:
+    case VTKind.Stack:
         break;
     default:
         /*
@@ -706,7 +706,7 @@ private RegionPtr getBorderClip(WindowPtr pWin)
                        &totalClip, &pParent.clipList);
         /* fall through */
         goto case;
-    case VTMap:
+    case VTKind.Map:
         RegionCopy(&pParent.clipList, &totalClip);
         pParent.drawable.serialNumber = NEXT_SERIAL_NUMBER;
         break;

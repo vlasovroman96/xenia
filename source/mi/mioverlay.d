@@ -15,7 +15,7 @@ import dix.screensaver_priv;
 import mi.mi_priv;
 
 import dix.scrnintstr;
-import dix.validate;
+import dix.validateTree;
 import dix.gc;
 import region;
 import dix.privates;
@@ -523,11 +523,11 @@ private void miOverlayComputeClips(WindowPtr pParent, RegionPtr universe, VTKind
     dy = pParent.drawable.y - tParent.valdata.oldAbsCorner.y;
 
     switch (kind) {
-    case VTMap:
-    case VTStack:
-    case VTUnmap:
+    case VTKind.Map:
+    case VTKind.Stack:
+    case VTKind.Unmap:
         break;
-    case VTMove:
+    case VTKind.Move:
         if ((oldVis == newVis) &&
             ((oldVis == VisibilityFullyObscured) ||
              (oldVis == VisibilityUnobscured))) {
@@ -573,7 +573,7 @@ private void miOverlayComputeClips(WindowPtr pParent, RegionPtr universe, VTKind
             RegionTranslate(&tParent.clipList, dx, dy);
         }
         break;
-    case VTBroken:
+    case VTKind.Broken:
         RegionEmpty(&tParent.borderClip);
         RegionEmpty(&tParent.clipList);
         break;
@@ -760,7 +760,7 @@ private int miOverlayValidateTree(WindowPtr pParent, WindowPtr pChild, VTKind ki
         tChild = tParent.firstChild;
 
     if (RegionBroken(&tParent.clipList) && !RegionBroken(&tParent.borderClip)) {
-        kind = VTBroken;
+        kind = VTKind.Broken;
         RegionCopy(&totalClip, &tParent.borderClip);
         RegionIntersect(&totalClip, &totalClip, &tParent.pWin.winSize);
 
@@ -778,7 +778,7 @@ private int miOverlayValidateTree(WindowPtr pParent, WindowPtr pChild, VTKind ki
         RegionValidate(&totalClip, &overlap);
     }
 
-    if (kind != VTStack)
+    if (kind != VTKind.Stack)
         RegionUnion(&totalClip, &totalClip, &tParent.clipList);
 
     for (tWin = tChild; tWin; tWin = tWin.nextSib) {
@@ -805,7 +805,7 @@ private int miOverlayValidateTree(WindowPtr pParent, WindowPtr pChild, VTKind ki
     }
 
     switch (kind) {
-    case VTStack:
+    case VTKind.Stack:
         break;
     default:
         if (!((*pPriv.InOverlay) (newParent)))
@@ -813,7 +813,7 @@ private int miOverlayValidateTree(WindowPtr pParent, WindowPtr pChild, VTKind ki
                            &tParent.clipList);
         /* fall through */
         goto case;
-    case VTMap:
+    case VTKind.Map:
         RegionCopy(&tParent.clipList, &totalClip);
         if (!((*pPriv.InOverlay) (newParent)))
             newParent.drawable.serialNumber = NEXT_SERIAL_NUMBER;
@@ -1211,7 +1211,7 @@ private void miOverlayResizeWindow(WindowPtr pWin, int x, int y, uint w, uint h,
         if (pTree)
             pTree.valdata.borderVisible = borderVisible2;
 
-        (*pScreen.ValidateTree) (pWin.parent, pFirstChange, VTOther);
+        (*pScreen.ValidateTree) (pWin.parent, pFirstChange, VTKind.Other);
         /*
          * the entire window is trashed unless bitGravity
          * recovers portions of it
@@ -1422,7 +1422,7 @@ private void miOverlayResizeWindow(WindowPtr pWin, int x, int y, uint w, uint h,
             RegionDestroy(destClip2);
         (*pScreen.HandleExposures) (pWin.parent);
         if (pScreen.PostValidateTree)
-            (*pScreen.PostValidateTree) (pWin.parent, pFirstChange, VTOther);
+            (*pScreen.PostValidateTree) (pWin.parent, pFirstChange, VTKind.Other);
     }
     if (pWin.realized)
         WindowsRestructured();
@@ -1464,11 +1464,11 @@ private void miOverlaySetShape(WindowPtr pWin, int kind)
 
         if (WasViewable) {
             (*pScreen.MarkOverlappedWindows) (pWin, pWin, null);
-            (*pScreen.ValidateTree) (pWin.parent, NullWindow, VTOther);
+            (*pScreen.ValidateTree) (pWin.parent, NullWindow, VTKind.Other);
             (*pScreen.HandleExposures) (pWin.parent);
             if (pScreen.PostValidateTree)
                 (*pScreen.PostValidateTree) (pWin.parent, NullWindow,
-                                              VTOther);
+                                              VTKind.Other);
         }
     }
     if (pWin.realized)
@@ -1516,11 +1516,11 @@ private void miOverlayChangeBorderWidth(WindowPtr pWin, uint width)
                 }
             }
         }
-        (*pScreen.ValidateTree) (pWin.parent, pWin, VTOther);
+        (*pScreen.ValidateTree) (pWin.parent, pWin, VTKind.Other);
         (*pScreen.HandleExposures) (pWin.parent);
 
         if (pScreen.PostValidateTree)
-            (*pScreen.PostValidateTree) (pWin.parent, pWin, VTOther);
+            (*pScreen.PostValidateTree) (pWin.parent, pWin, VTKind.Other);
     }
     if (pWin.realized)
         WindowsRestructured();

@@ -135,10 +135,10 @@ private void compHandleMarkedWindows(WindowPtr pWin, WindowPtr pLayerWin)
 {
     ScreenPtr pScreen = pWin.drawable.pScreen;
 
-    (*pScreen.ValidateTree) (pLayerWin.parent, pLayerWin, VTOther);
+    (*pScreen.ValidateTree) (pLayerWin.parent, pLayerWin, VTKind.Other);
     (*pScreen.HandleExposures) (pLayerWin.parent);
     if (pScreen.PostValidateTree)
-        (*pScreen.PostValidateTree) (pLayerWin.parent, pLayerWin, VTOther);
+        (*pScreen.PostValidateTree) (pLayerWin.parent, pLayerWin, VTKind.Other);
 }
 
 /*

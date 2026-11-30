@@ -45,7 +45,7 @@ import Xext.xvdix_priv;
 import hw.xfree86.os_support.xf86_OSproc;;
 import dix.scrnintstr;
 import dix.pixmap;
-import dix.validate;
+import dix.validateTree;
 import dix.gc;
 import dix.dixstruct_priv;
 import hw.xfree86.common.xvdix;
