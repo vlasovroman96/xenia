@@ -292,11 +292,8 @@ int AlterSaveSetForClient(ClientPtr client, WindowPtr pWin, uint mode, Bool toRo
 
 void DeleteWindowFromAnySaveSet(WindowPtr pWin)
 {
-    ClientPtr client = void;
-
-    for (int i = 0; i < currentMaxClients; i++) {
-        client = server.clients[i];
-        if (client && client.numSaved)
+    foreach(client; server.activeClients) {
+        if (client.numSaved)
             cast(void) AlterSaveSetForClient(client, pWin, SetModeDelete, False,
                                          True);
     }

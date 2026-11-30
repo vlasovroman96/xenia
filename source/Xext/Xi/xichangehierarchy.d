@@ -195,8 +195,8 @@ private int add_master(ClientPtr client, xXIAddMasterInfo* c, int* flags)
     flags[XTestptr.id] |= XISlaveAttached;
     flags[XTestkeybd.id] |= XISlaveAttached;
 
-    for (int i = 0; i < currentMaxClients; i++)
-        XIBarrierNewMasterDevice(server.clients[i], ptr.id);
+    foreach(client_; server.activeClients)
+        XIBarrierNewMasterDevice(client_, ptr.id);
 
  unwind:
     free(name);
@@ -207,10 +207,8 @@ private void disable_clientpointer(DeviceIntPtr dev)
 {
     int i = void;
 
-    for (i = 0; i < currentMaxClients; i++) {
-        ClientPtr client = server.clients[i];
-
-        if (client && client.clientPtr == dev)
+    foreach(client; server.activeClients) {
+        if (client.clientPtr == dev)
             client.clientPtr = null;
     }
 }
@@ -321,8 +319,8 @@ private int remove_master(ClientPtr client, xXIRemoveMasterInfo* r, int* flags)
         }
     }
 
-    for (int i = 0; i < currentMaxClients; i++)
-        XIBarrierRemoveMasterDevice(server.clients[i], ptr.id);
+    foreach(client_; server.activeClients)
+        XIBarrierRemoveMasterDevice(client_, ptr.id);
 
     /* disable the remove the devices, XTest devices must be done first
        else the sprites they rely on will be destroyed  */

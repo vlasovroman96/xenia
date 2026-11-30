@@ -67,7 +67,7 @@ import registry;
 import dix.dispatch;
 import common.bytes;
 import common.swap;
-
+import std.range;
 
 enum XSecurityAllEventMasks = 1<<0;
 
@@ -225,14 +225,13 @@ private int SecurityDeleteAuthorization(void* value, XID id)
 
     /* kill all clients using this auth */
 
-    for (i = 1; i < currentMaxClients; i++)
-        if (server.clients[i]) {
-            SecurityStateRec* state = void;
+    foreach(client; server.activeClients.drop(1)) {
+        SecurityStateRec* state = void;
 
-            state = cast(SecurityStateRec*)dixLookupPrivate(&server.clients[i].devPrivates, stateKey);
-            if (state.haveState && state.authId == pAuth.id)
-                CloseDownClient(server.clients[i]);
-        }
+        state = cast(SecurityStateRec*)dixLookupPrivate(&client.devPrivates, stateKey);
+        if (state.haveState && state.authId == pAuth.id)
+            CloseDownClient(client);
+    }
 
     SecurityAudit("revoked authorization ID %lu\n", cast(c_ulong)pAuth.id);
     free(pAuth);

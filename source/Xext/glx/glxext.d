@@ -62,7 +62,7 @@ import os.io;
 import dix.dispatch;
 import common.swap;
 import common.bools;
-
+import std.range;
 
 /*
 ** X resources.
@@ -658,11 +658,9 @@ __GLXcontext* __glXForceCurrent(__GLXclientState* cl, GLXContextTag tag, int* er
 
 void glxSuspendClients()
 {
-    int i = void;
-
-    for (i = 1; i < currentMaxClients; i++) {
-        if (server.clients[i] && glxGetClient(server.clients[i]).client)
-            IgnoreClient(server.clients[i]);
+    foreach(client; server.activeClients.drop(1)) {
+        if (glxGetClient(client).client)
+            IgnoreClient(client);
     }
 
     glxBlockClients = TRUE;
@@ -675,9 +673,9 @@ void glxResumeClients()
 
     glxBlockClients = FALSE;
 
-    for (i = 1; i < currentMaxClients; i++) {
-        if (server.clients[i] && glxGetClient(server.clients[i]).client)
-            AttendClient(server.clients[i]);
+    foreach(client; server.activeClients.drop(1)) {
+        if (glxGetClient(client).client)
+            AttendClient(client);
     }
 
     for (cx = glxPendingDestroyContexts; cx !is null; cx = next) {

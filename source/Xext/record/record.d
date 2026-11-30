@@ -1212,11 +1212,8 @@ private XID* RecordCanonicalizeClientSpecifiers(XID* pClientspecs, int* pNumClie
 
             if (!pCanon)
                 return null;
-            for (nc = 0, j = 1; j < currentMaxClients; j++) {
-                ClientPtr client = server.clients[j];
-
-                if (client !is null &&
-                    client.clientState == ClientStateRunning &&
+            foreach(client; server.activeClients) {
+                if (client.clientState == ClientStateRunning &&
                     client.clientAsMask != excludespec) {
                     pCanon[nc++] = client.clientAsMask;
                 }

@@ -6,6 +6,8 @@ import dix.dixstruct_priv : ClientPtr, ClientRec;
 import build.xorg_server;
 import os.osinit;
 import dix.dispatch;
+import dix.globals;
+import std.algorithm;
 
 struct XServer {
 	Array!ClientPtr clients;
@@ -19,6 +21,11 @@ struct XServer {
 		serverClient = new ClientRec;
 		InitClient(server.serverClient, 0, null);
 		server.clients[0] = server.serverClient;
+	}
+
+	@nogc nothrow
+	auto activeClients() {
+		return clients[0..currentMaxClients].filter!(a => a != null);
 	}
 
 	void initABI() {

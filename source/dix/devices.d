@@ -1010,10 +1010,10 @@ private void CloseDevice(DeviceIntPtr dev)
     }
 
     /* a client may have the device set as client pointer */
-    for (int j = 0; j < currentMaxClients; j++) {
-        if (server.clients[j] && server.clients[j].clientPtr == dev) {
-            server.clients[j].clientPtr = null;
-            server.clients[j].clientPtr = PickPointer(server.clients[j]);
+    foreach(client; server.activeClients) {
+        if (client.clientPtr == dev) {
+            client.clientPtr = null;
+            client.clientPtr = PickPointer(client);
         }
     }
 

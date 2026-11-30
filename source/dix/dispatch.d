@@ -166,7 +166,7 @@ import dix.timestamp;
 import dix.atom;
 import dix.window;
 import common.math;
-
+import std.range;
 import externs.libdbus;
 
 import hw.xfree86.common.xf86Helper;
@@ -471,11 +471,9 @@ private void SetDispatchExceptionTimer()
 
 private Bool ShouldDisconnectRemainingClients()
 {
-    for (int i = 1; i < currentMaxClients; i++) {
-        if (server.clients[i]) {
-            if (!XFixesShouldDisconnectClient(server.clients[i]))
-                return False;
-        }
+    foreach(client; server.activeClients.drop(1)) {
+        if (!XFixesShouldDisconnectClient(client))
+            return False;
     }
 
     /* All remaining clients can be safely ignored */
@@ -3444,12 +3442,9 @@ int ProcChangeAccessControl(ClientPtr client)
 
 private void CloseDownRetainedResources()
 {
-    ClientPtr client = void;
-
-    for (int i = 1; i < currentMaxClients; i++) {
-        client = server.clients[i];
-        if (client && (client.closeDownMode == RetainTemporary)
-            && (client.clientGone))
+    foreach(client; server.activeClients.drop(1)) {
+        if (client.closeDownMode == RetainTemporary
+            && client.clientGone)
             CloseDownClient(client);
     }
 }
@@ -3682,11 +3677,10 @@ version (XSERVER_DTRACE) {
 
 private void KillAllClients()
 {
-    for (int i = 1; i < currentMaxClients; i++)
-        if (server.clients[i]) {
+    foreach(client; server.activeClients.drop(1)) {
             /* Make sure Retained clients are released. */
-            server.clients[i].closeDownMode = DestroyAll;
-            CloseDownClient(server.clients[i]);
+            client.closeDownMode = DestroyAll;
+            CloseDownClient(client);
         }
 }
 

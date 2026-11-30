@@ -120,7 +120,7 @@ import os.io_priv;
 import os.log_priv;
 import os.osdep;
 import os.probes_priv;
-
+import std.range;
 import dix.dixstruct_priv;
 import core.sys.posix.pthread;
 import Xext.xace;
@@ -633,20 +633,17 @@ private void EstablishNewConnections(int curconn, int ready, void* data)
     int newconn = void;       /* fd of new client */
     CARD32 connect_time = void;
     int i = void;
-    ClientPtr client = void;
     OsCommPtr oc = void;
     XtransConnInfo trans_conn = void, new_trans_conn = void;
 
     connect_time = GetTimeInMillis();
     /* kill off stragglers */
-    for (i = 1; i < currentMaxClients; i++) {
-        if ((client = server.clients[i]) !is null) {
-            oc = cast(OsCommPtr) (client.osPrivate);
-            if ((oc && (oc.conn_time != 0) &&
-                 (connect_time - oc.conn_time) >= TimeOutValue) ||
-                (client.noClientException != Success && !client.clientGone))
-                CloseDownClient(client);
-        }
+    foreach(client; server.activeClients.drop(1)) {
+        oc = cast(OsCommPtr) (client.osPrivate);
+        if ((oc && (oc.conn_time != 0) &&
+                (connect_time - oc.conn_time) >= TimeOutValue) ||
+            (client.noClientException != Success && !client.clientGone))
+            CloseDownClient(client);
     }
 
     if ((trans_conn = lookup_trans_conn(curconn)) is null)
@@ -1068,9 +1065,8 @@ private void set_poll_clients()
 {
     int i = void;
 
-    for (i = 1; i < currentMaxClients; i++) {
-        ClientPtr client = server.clients[i];
-        if (client && !client.clientGone)
+    foreach(client; server.activeClients.drop(1)) {
+        if (!client.clientGone)
             set_poll_client(client);
     }
 }

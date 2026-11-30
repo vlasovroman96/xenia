@@ -581,15 +581,13 @@ private void ReplaceCursor(CursorPtr pCursor, TestCursorFunc testCursor, void* c
     rcl.closure = closure;
 
     /* for each client */
-    for (clientIndex = 0; clientIndex < currentMaxClients; clientIndex++) {
-        if (!server.clients[clientIndex])
-            continue;
+    foreach(client; server.activeClients) {
         for (resIndex = 0; resIndex < CursorRestypes.length; resIndex++) {
             rcl.type = CursorRestypes[resIndex];
             /*
              * This function walks the entire client resource database
              */
-            LookupClientResourceComplex(server.clients[clientIndex],
+            LookupClientResourceComplex(client,
                                         rcl.type,
                                         &ReplaceCursorLookup, cast(void*) &rcl);
         }

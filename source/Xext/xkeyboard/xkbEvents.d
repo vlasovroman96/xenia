@@ -36,7 +36,7 @@ import core.stdc.stdio;
 //import x11.keysym;
 //import externs.X11.extensions.XI;
 // //import externs.X11.extensions.XIproto;
-
+import std.range;
 import dix.dix_priv;
 import dix.exevents_priv;
 import dix.input_priv;
@@ -64,7 +64,7 @@ import dix.devices;
 import dix.inpututils;
 import dix.extension;
 import common.swap;
-
+import std.range;
 /***====================================================================***/
 
 /*
@@ -99,25 +99,25 @@ private void XkbSendLegacyMapNotify(DeviceIntPtr kbd, CARD16 xkb_event, CARD16 c
         return;
 
     /* 0 is server.serverClient. */
-    for (i = 1; i < currentMaxClients; i++) {
-        if (!server.clients[i] || server.clients[i].clientState != ClientStateRunning)
+    foreach(client; server.activeClients.drop(1)) {
+        if (client.clientState != ClientStateRunning)
             continue;
 
         /* XKB allows clients to restrict the MappingNotify events sent to
          * them.  This was broken for three years.  Sorry. */
         if (xkb_event == XkbMapNotify &&
-            (server.clients[i].xkbClientFlags & _XkbClientInitialized) &&
-            !(server.clients[i].mapNotifyMask & changed))
+            (client.xkbClientFlags & _XkbClientInitialized) &&
+            !(client.mapNotifyMask & changed))
             continue;
         /* Emulate previous server behaviour: any client which has activated
          * XKB will not receive core events emulated from a NewKeyboardNotify
          * at all. */
         if (xkb_event == XkbNewKeyboardNotify &&
-            (server.clients[i].xkbClientFlags & _XkbClientInitialized))
+            (client.xkbClientFlags & _XkbClientInitialized))
             continue;
 
         /* Don't send core events to clients who don't know about us. */
-        if (!XIShouldNotify(server.clients[i], kbd))
+        if (!XIShouldNotify(client, kbd))
             continue;
 
         if (keymap_changed) {
@@ -127,17 +127,17 @@ private void XkbSendLegacyMapNotify(DeviceIntPtr kbd, CARD16 xkb_event, CARD16 c
 
             /* Clip the keycode range to what the client knows about, so it
              * doesn't freak out. */
-            if (first_key >= server.clients[i].minKC)
+            if (first_key >= client.minKC)
                 core_mn.u.mappingNotify.firstKeyCode = cast(ubyte)first_key;
             else
-                core_mn.u.mappingNotify.firstKeyCode = server.clients[i].minKC;
-            if (first_key + num_keys - 1 <= server.clients[i].maxKC)
+                core_mn.u.mappingNotify.firstKeyCode = client.minKC;
+            if (first_key + num_keys - 1 <= client.maxKC)
                 core_mn.u.mappingNotify.count = cast(ubyte)num_keys;
             else
-                core_mn.u.mappingNotify.count = cast(ubyte)(server.clients[i].maxKC -
-                    server.clients[i].minKC + 1);
+                core_mn.u.mappingNotify.count = cast(ubyte)(client.maxKC -
+                    client.minKC + 1);
 
-            WriteEventsToClient(server.clients[i], 1, &core_mn);
+            WriteEventsToClient(client, 1, &core_mn);
         }
         if (modmap_changed) {
             xEvent core_mn;
@@ -145,7 +145,7 @@ private void XkbSendLegacyMapNotify(DeviceIntPtr kbd, CARD16 xkb_event, CARD16 c
                 core_mn.u.mappingNotify.firstKeyCode = 0;
                 core_mn.u.mappingNotify.count = 0;
             core_mn.u.u.type = MappingNotify;
-            WriteEventsToClient(server.clients[i], 1, &core_mn);
+            WriteEventsToClient(client, 1, &core_mn);
         }
     }
 
@@ -189,24 +189,24 @@ void XkbSendNewKeyboardNotify(DeviceIntPtr kbd, xkbNewKeyboardNotify* pNKN)
     pNKN.type = cast(ubyte)(cast(ubyte)(XkbEventCode + XkbEventBase));
     pNKN.xkbType = XkbNewKeyboardNotify;
 
-    for (i = 1; i < currentMaxClients; i++) {
-        if (!server.clients[i] || server.clients[i].clientState != ClientStateRunning)
+    foreach(client; server.activeClients.drop(1)) {
+        if (client.clientState != ClientStateRunning)
             continue;
 
-        if (!(server.clients[i].newKeyboardNotifyMask & changed))
+        if (!(client.newKeyboardNotifyMask & changed))
             continue;
 
         pNKN.time = cast(uint)time;
         pNKN.changed = changed;
-        if (server.clients[i].swapped) {
+        if (client.swapped) {
             swapl(&pNKN.time);
             swaps(&pNKN.changed);
         }
-        xmitClientEvent(server.clients[i], *cast(xEvent*)pNKN);
+        xmitClientEvent(client, *cast(xEvent*)pNKN);
 
         if (changed & XkbNKN_KeycodesMask) {
-            server.clients[i].minKC = pNKN.minKeyCode;
-            server.clients[i].maxKC = pNKN.maxKeyCode;
+            client.minKC = pNKN.minKeyCode;
+            client.maxKC = pNKN.maxKeyCode;
         }
     }
 
@@ -292,21 +292,21 @@ void XkbSendMapNotify(DeviceIntPtr kbd, xkbMapNotify* pMN)
     pMN.deviceID = cast(ubyte)cast(ubyte)kbd.id;
 
     /* 0 is server.serverClient. */
-    for (i = 1; i < currentMaxClients; i++) {
-        if (!server.clients[i] || server.clients[i].clientState != ClientStateRunning)
+    foreach(client; server.activeClients.drop(1)) {
+        if (client.clientState != ClientStateRunning)
             continue;
 
-        if (!(server.clients[i].mapNotifyMask & changed))
+        if (!(client.mapNotifyMask & changed))
             continue;
 
         pMN.time = time;
         pMN.changed = changed;
 
-        if (server.clients[i].swapped) {
+        if (client.swapped) {
             swapl(&pMN.time);
             swaps(&pMN.changed);
         }
-        xmitClientEvent(server.clients[i], *cast(xEvent*)pMN);
+        xmitClientEvent(client, *cast(xEvent*)pMN);
     }
 
     XkbSendLegacyMapNotify(kbd, XkbMapNotify, changed, pMN.firstKeySym,

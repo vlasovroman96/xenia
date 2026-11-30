@@ -50,7 +50,7 @@ import dix.devices;
 import externs.attrs;
 import xkb.xkbstr;
 import common.math;
-
+import std.range;
 
 /* Check if a button map change is okay with the device.
  * Returns -1 for BadValue, as it collides with MappingBusy. */
@@ -91,15 +91,15 @@ private void do_butmap_change(DeviceIntPtr dev, CARD8* map, int len, ClientPtr c
     core_mn.u.mappingNotify.request = MappingPointer;
 
     /* 0 is the server client. */
-    for (int i = 1; i < currentMaxClients; i++) {
+    foreach(client_; server.activeClients.drop(1)) {
         /* Don't send irrelevant events to naïve clients. */
-        if (!server.clients[i] || server.clients[i].clientState != ClientStateRunning)
+        if (client_.clientState != ClientStateRunning)
             continue;
 
-        if (!XIShouldNotify(server.clients[i], dev))
+        if (!XIShouldNotify(client_, dev))
             continue;
 
-        WriteEventsToClient(server.clients[i], 1, &core_mn);
+        WriteEventsToClient(client_, 1, &core_mn);
     }
 
     xi_mn = deviceMappingNotify (

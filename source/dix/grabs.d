@@ -64,7 +64,7 @@ import dix.inpututils_priv;
 import dix.resource_priv;
 import os.auth;
 import os.client_priv;
-
+import std.range;
 import dix.inputstr;
 import dix.cursor;
 import Xi.exglobals;
@@ -788,18 +788,18 @@ void PrintPassiveGrabs()
 
     ErrorF("Printing all currently registered grabs\n");
 
-    for (int i = 1; i < currentMaxClients; i++) {
-        if (!server.clients[i] || server.clients[i].clientState != ClientStateRunning)
+    foreach(client; server.activeClients.drop(1)) {
+        if (client.clientState != ClientStateRunning)
             continue;
 
-        clientpid = GetClientPid(server.clients[i]);
-        cmdname = GetClientCmdName(server.clients[i]);
-        cmdargs = GetClientCmdArgs(server.clients[i]);
+        clientpid = GetClientPid(client);
+        cmdname = GetClientCmdName(client);
+        cmdargs = GetClientCmdArgs(client);
         if ((clientpid > 0) && (cmdname !is null)) {
             ErrorF("  Printing all registered grabs of client pid %ld %s %s\n",
                    cast(c_long) clientpid, cmdname, cmdargs ? cmdargs : "");
         } else {
-            if (GetLocalClientCreds(server.clients[i], &lcc) == -1) {
+            if (GetLocalClientCreds(client, &lcc) == -1) {
                 ErrorF("  GetLocalClientCreds() failed\n");
                 continue;
             }
@@ -810,7 +810,7 @@ void PrintPassiveGrabs()
             FreeLocalClientCreds(lcc);
         }
 
-        FindClientResourcesByType(server.clients[i], X11_RESTYPE_PASSIVEGRAB, &log_grab_info, null);
+        FindClientResourcesByType(client, X11_RESTYPE_PASSIVEGRAB, &log_grab_info, null);
     }
     ErrorF("End list of registered passive grabs\n");
 }
