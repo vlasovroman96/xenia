@@ -3730,8 +3730,8 @@ ClientPtr NextAvailableClient(void* ospriv)
         mixin(dixFreeObjectWithPrivatesM!("client", "PRIVATE_CLIENT"));
         return cast(ClientPtr) null;
     }
-    if (i == currentMaxClients)
-        currentMaxClients++;
+    if (i == server.getActiveClientsCount)
+        server.currentMaxClients++;
     while ((nextFreeClientID < LimitClients) && server.clients[nextFreeClientID])
         nextFreeClientID++;
 
