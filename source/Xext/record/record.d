@@ -1208,7 +1208,7 @@ private XID* RecordCanonicalizeClientSpecifiers(XID* pClientspecs, int* pNumClie
     for (i = 0; i < numClients; i++) {
         if (pClientspecs[i] == XRecordAllClients || pClientspecs[i] == XRecordCurrentClients) { /* expand All/Current */
             int j = void, nc = void;
-            XID* pCanon = cast(XID*) calloc(currentMaxClients + 1, XID.sizeof);
+            XID* pCanon = cast(XID*) calloc(server.getActiveClientsCount() + 1, XID.sizeof);
 
             if (!pCanon)
                 return null;

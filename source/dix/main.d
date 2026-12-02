@@ -71,7 +71,6 @@ int dix_main(string[] args) {
         //     if (!server.serverClient)
         //         FatalError("couldn't create server client");
 
-                currentMaxClients = 1;
 
         server.initABI();
 

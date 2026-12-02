@@ -6,4 +6,4 @@ import dix.dixstruct_priv;
 
 ClientPtr[MAXCLIENTS] clients;
 ClientPtr serverClient;
-// int* currentMaxClients;
+int* currentMaxClients;

@@ -3667,8 +3667,7 @@ version (XSERVER_DTRACE) {
         SmartLastClient = null;
         mixin(dixFreeObjectWithPrivatesM!("client", "PRIVATE_CLIENT"));
 
-        while (!server.clients[currentMaxClients - 1])
-            currentMaxClients--;
+        server.reduce();
     }
 
     if (ShouldDisconnectRemainingClients())

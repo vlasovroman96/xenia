@@ -1250,7 +1250,7 @@ version (XSERVER_DTRACE) {
 
 void FreeAllResources()
 {
-    int i = currentMaxClients;
+    int i = server.currentMaxClients;
     foreach(client; server.activeClients) {
         if (clientTable[i--].buckets)
             FreeClientResources(client);

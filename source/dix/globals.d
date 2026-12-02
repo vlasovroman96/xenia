@@ -90,9 +90,6 @@ PtrCtrl defaultPointerControl = {
 
 AtomManager atomMgr;
 
-// ClientPtr[MAXCLIENTS] clients;
-// ClientPtr server.serverClient;
-int currentMaxClients;          /* current size of clients array */
 c_long maxBigRequestSize = MAX_BIG_REQUEST_SIZE;
 
 static c_ulong globalSerialNumber = 0;

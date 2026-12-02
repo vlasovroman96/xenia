@@ -614,9 +614,7 @@ void InitBlockAndWakeupHandlers();
 pragma(inline, true) private ClientPtr dixLookupXIDOwner(XID xid)
 {
     int clientId = dixClientIdForXID(xid);
-    if (clientId < currentMaxClients)
-        return server.clients[clientId];
-    return null;
+    return server.safeGetClient(clientId);
 }
 
 /*
