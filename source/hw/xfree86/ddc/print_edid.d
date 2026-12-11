@@ -464,9 +464,9 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                            PREFERRED_ASPECT_15_9 ? "*".ptr : "".ptr);
             xf86ErrorF("\n");
             xf86DrvMsg(scrnIndex, X_INFO, "Supported blankings:");
-            if (r.supported_blanking & CVT_STANDARD)
+            if (r.supported_blanking & CvtType.Standard)
                 xf86ErrorF(" standard");
-            if (r.supported_blanking & CVT_REDUCED)
+            if (r.supported_blanking & CvtType.Reduced)
                 xf86ErrorF(" reduced");
             xf86ErrorF("\n");
             xf86DrvMsg(scrnIndex, X_INFO, "Supported scalings:");

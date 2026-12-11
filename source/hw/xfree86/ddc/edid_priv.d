@@ -229,6 +229,9 @@ enum  SUPPORTED_ASPECT_16_9 =  0x40;
 enum  SUPPORTED_ASPECT_16_10 = 0x20;
 enum  SUPPORTED_ASPECT_5_4 =   0x10;
 enum  SUPPORTED_ASPECT_15_9 =  0x08;
+
+enum AspectBlankingOff = 15;
+
 enum string _PREFERRED_ASPECT(string x) = `((` ~ x ~ `[15] & 0xe0) >> 5)`;
 enum string PREFERRED_ASPECT = _PREFERRED_ASPECT!("c");
 enum  PREFERRED_ASPECT_4_3 =   0;
@@ -236,10 +239,13 @@ enum  PREFERRED_ASPECT_16_9 =  1;
 enum  PREFERRED_ASPECT_16_10 = 2;
 enum  PREFERRED_ASPECT_5_4 =   3;
 enum  PREFERRED_ASPECT_15_9 =  4;
-enum string _SUPPORTED_BLANKING(string x) = `((` ~ x ~ `[15] & 0x18) >> 3)`;
-enum SUPPORTED_BLANKING = _SUPPORTED_BLANKING!("c");
-enum  CVT_STANDARD = 0x01;
-enum  CVT_REDUCED =  0x02;
+
+ubyte supportedBlanking(ubyte* c) => (c[AspectBlankingOff] & 0x18) >> 3;
+
+enum CvtType {
+    Standard = 1 << 0,
+    Reduced = 1 << 1
+}
 
 enum SupportedScalingOff = 16;
 ubyte supportedScaling(ubyte* c) => (c[SupportedScalingOff] & 0xF0) >> 4;

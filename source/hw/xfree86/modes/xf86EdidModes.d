@@ -49,7 +49,7 @@ import common.math;
 private void handle_detailed_rblank(detailed_monitor_section* det_mon, void* data)
 {
     if (det_mon.type == MonitorDescType.MonitorRanges)
-        if (det_mon.section.ranges.supported_blanking & CVT_REDUCED)
+        if (det_mon.section.ranges.supported_blanking & CvtType.Reduced)
             *cast(Bool*) data = True;
 }
 
