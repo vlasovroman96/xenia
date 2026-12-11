@@ -246,8 +246,7 @@ enum  SCALING_HSHRINK =  0x08;
 enum  SCALING_HSTRETCH = 0x04;
 enum  SCALING_VSHRINK =  0x02;
 enum  SCALING_VSTRETCH = 0x01;
-enum string _PREFERRED_REFRESH(string x) = `` ~ x ~ `[17]`;
-enum PREFERRED_REFRESH = _PREFERRED_REFRESH!("c");
+enum PreferedRefreshOff = 17;
 
 auto whiteX_Add(ubyte* c, uint off) => chroma(c[off], c[off + 1], 2).normCIE;
 auto whiteY_Add(ubyte* c, uint off) => chroma(c[off], c[off + 2], 0).normCIE;
