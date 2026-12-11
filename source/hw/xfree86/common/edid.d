@@ -149,10 +149,10 @@ struct monitor_ranges {
     int gtf_2nd_j;
     int max_clock_khz;
     int maxwidth;               /* in pixels */
-    char supported_aspect = 0;
-    char preferred_aspect = 0;
-    char supported_blanking = 0;
-    char supported_scaling = 0;
+    ubyte supported_aspect = 0;
+    ubyte preferred_aspect = 0;
+    ubyte supported_blanking = 0;
+    ubyte supported_scaling = 0;
     int preferred_refresh;      /* in hz */
     DR_timing_flags display_range_timing_flags;
 }
