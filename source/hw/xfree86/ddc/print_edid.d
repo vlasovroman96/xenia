@@ -414,22 +414,22 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
     xf86DetTimingApplyQuirks(det_mon, p.quirks,
                              p.m.features.hsize, p.m.features.vsize);
 
-    switch (det_mon.type) {
-    case DT:
+    with(MonitorDescType) switch (det_mon.type) {
+    case DetailedTimings:
         print_detailed_timings(scrnIndex, &det_mon.section.d_timings);
         break;
-    case DS_SERIAL:
+    case SerialNumber:
         xf86DrvMsg(scrnIndex, X_INFO, "Serial No: %s\n",
                    det_mon.section.serial.ptr);
         break;
-    case DS_ASCII_STR:
+    case AsciiStr:
         xf86DrvMsg(scrnIndex, X_INFO, " %s\n", det_mon.section.ascii_data.ptr);
         break;
-    case DS_NAME:
+    case MonitorName:
         xf86DrvMsg(scrnIndex, X_INFO, "Monitor name: %s\n",
                    det_mon.section.name.ptr);
         break;
-    case DS_RANGES:
+    case MonitorRanges:
     {
         monitor_ranges* r = &det_mon.section.ranges;
 
@@ -498,7 +498,7 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                        r.gtf_2nd_c, r.gtf_2nd_m, r.gtf_2nd_k, r.gtf_2nd_j);
         break;
     }
-    case DS_STD_TIMINGS:
+    case AddStdTimings:
         for (j = 0; j < 5; j++)
             xf86DrvMsg(scrnIndex, X_INFO,
                        "#%i: hsize: %i  vsize %i  refresh: %i  "
@@ -507,7 +507,7 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                        det_mon.section.std_t[j].refresh,
                        det_mon.section.std_t[j].id);
         break;
-    case DS_WHITE_P:
+    case AddColorPoint:
         for (j = 0; j < 2; j++)
             if (det_mon.section.wp[j].index != 0)
                 xf86DrvMsg(scrnIndex, X_INFO,
@@ -517,25 +517,25 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                            det_mon.section.wp[j].white_y,
                            det_mon.section.wp[j].white_gamma);
         break;
-    case DS_CMD:
+    case ColorManagementData:
         xf86DrvMsg(scrnIndex, X_INFO, "Color management data: (not decoded)\n");
         break;
-    case DS_CVT:
+    case Cvt3ByteData:
         xf86DrvMsg(scrnIndex, X_INFO, "CVT 3-byte-code modes:\n");
         print_cvt_timings(scrnIndex, det_mon.section.cvt.ptr);
         break;
-    case DS_EST_III:
+    case AddEstTimings:
         xf86DrvMsg(scrnIndex, X_INFO,
                    "Established timings III: (not decoded)\n");
         break;
-    case DS_DUMMY:
+    case AddDummy:
     default:
         break;
     }
-    if (det_mon.type >= DS_VENDOR && det_mon.type <= DS_VENDOR_MAX) {
+    if (det_mon.type >= MonitorDescType.Vendor && det_mon.type <= MonitorDescType.VendorMax) {
         xf86DrvMsg(scrnIndex, X_INFO,
                    "Unknown vendor-specific block %x\n",
-                   det_mon.type - DS_VENDOR);
+                   det_mon.type - MonitorDescType.Vendor);
     }
 
     p.index = p.index + 1;

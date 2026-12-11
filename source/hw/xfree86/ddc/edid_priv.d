@@ -190,10 +190,8 @@ enum SYNC_T = _SYNC_T!("c");
 enum string _MISC(string x) = `((` ~ x ~ `[17] & 0x06) >> 1)`;
 enum MISC = _MISC!("c");
 
-enum string _MONITOR_DESC_TYPE(string x) = `` ~ x ~ `[3]`;
-enum SERIAL_NUMBER = 0xFF;
-enum ASCII_STR = 0xFE;
-enum MONITOR_RANGES = 0xFD;
+MonitorDescType getMonitorDescType(ubyte* c) => cast(MonitorDescType)c[3];
+
 enum string _MIN_V_OFFSET(string x) = `((!!(` ~ x ~ `[4] & 0x01)) * 255)`;
 enum string _MAX_V_OFFSET(string x) = `((!!(` ~ x ~ `[4] & 0x02)) * 255)`;
 enum string _MIN_H_OFFSET(string x) = `((!!(` ~ x ~ `[4] & 0x04)) * 255)`;
@@ -253,8 +251,6 @@ enum  SCALING_VSTRETCH = 0x01;
 enum string _PREFERRED_REFRESH(string x) = `` ~ x ~ `[17]`;
 enum PREFERRED_REFRESH = _PREFERRED_REFRESH!("c");
 
-enum MONITOR_NAME = 0xFC;
-enum ADD_COLOR_POINT = 0xFB;
 enum string WHITEX() = F_CC!(I_CC!((GET!(D_BW_LOW)),(GET!(D_WHITEX)),`2`));
 enum string WHITEY() = F_CC!(I_CC!((GET!(D_BW_LOW)),(GET!(D_WHITEY)),`0`));
 enum string _WHITEX_ADD(string x,string y) = `` ~ F_CC!(I_CC!(`((*(` ~ x ~ ` + ` ~ y ~ `)))`,`(*(` ~ x ~ ` + ` ~ y ~ ` + 1))`,`2`)) ~ ``;
@@ -271,11 +267,6 @@ enum string _WHITE_GAMMA1(string x) = _GAMMA!(x ~ `[9]`);
 enum WHITE_GAMMA1 = _WHITE_GAMMA1!("c");
 enum string _WHITE_GAMMA2(string x) = _GAMMA!(x ~ `[14]`);
 enum WHITE_GAMMA2 = _WHITE_GAMMA2!("c");
-enum ADD_STD_TIMINGS = 0xFA;
-enum COLOR_MANAGEMENT_DATA = 0xF9;
-enum CVT_3BYTE_DATA = 0xF8;
-enum ADD_EST_TIMINGS = 0xF7;
-enum ADD_DUMMY = 0x10;
 
 enum string _NEXT_DT_MD_SECTION(string x) = `(` ~ x ~ ` = (` ~ x ~ ` + DET_TIMING_INFO_LEN))`;
 

@@ -469,15 +469,15 @@ void handle_detailed_input(detailed_monitor_section* det_mon, void* data)
 {
     XF86ConfMonitorPtr ptr = cast(XF86ConfMonitorPtr) data;
 
-    switch (det_mon.type) {
-    case DS_NAME:
+    with(MonitorDescType) switch (det_mon.type) {
+    case MonitorName:
         ptr.mon_modelname = cast(char*)realloc(ptr.mon_modelname,
                                      strlen(cast(char*) (det_mon.section.name)) +
                                      1);
         assert(ptr.mon_modelname);
         strcpy(ptr.mon_modelname, cast(char*) (det_mon.section.name));
         break;
-    case DS_RANGES:
+    case MonitorRanges:
         ptr.mon_hsync[ptr.mon_n_hsync].lo = det_mon.section.ranges.min_h;
         ptr.mon_hsync[ptr.mon_n_hsync].hi = det_mon.section.ranges.max_h;
         ptr.mon_n_vrefresh = 1;

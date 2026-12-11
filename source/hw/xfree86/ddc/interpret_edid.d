@@ -88,13 +88,13 @@ struct cea_ext_body {
 
 void find_ranges_section(detailed_monitor_section* det, void* ranges)
 {
-    if (det.type == DS_RANGES && det.section.ranges.max_clock)
+    if (det.type == MonitorDescType.MonitorRanges && det.section.ranges.max_clock)
         *cast(monitor_ranges**) ranges = &det.section.ranges;
 }
 
 void find_max_detailed_clock(detailed_monitor_section* det, void* ret)
 {
-    if (det.type == DT) {
+    if (det.type == MonitorDescType.DetailedTimings) {
         *cast(int*) ret = max(*(cast(int*) ret), det.section.d_timings.clock);
     }
 }
@@ -135,7 +135,7 @@ void handle_detailed_hvsize(detailed_monitor_section* det_mon, void* data)
     det_hv_parameter* p = cast(det_hv_parameter*) data;
     float timing_aspect = void;
 
-    if (det_mon.type == DT) {
+    if (det_mon.type == MonitorDescType.DetailedTimings) {
         detailed_timings* timing = void;
 
         timing = &det_mon.section.d_timings;
@@ -597,55 +597,49 @@ const(ubyte)[18] empty_block;
 void fetch_detailed_block(ubyte* c, edid_version* ver, detailed_monitor_section* det_mon)
 {
     if (ver.version_ == 1 && ver.revision >= 1 && mixin(_IS_MONITOR_DESC!("c"))) {
-        switch (mixin(_MONITOR_DESC_TYPE!("c"))) {
-        case SERIAL_NUMBER:
-            det_mon.type = DS_SERIAL;
-            copy_string(c, det_mon.section.serial.ptr);
-            break;
-        case ASCII_STR:
-            det_mon.type = DS_ASCII_STR;
-            copy_string(c, det_mon.section.ascii_data.ptr);
-            break;
-        case MONITOR_RANGES:
-            det_mon.type = DS_RANGES;
-            get_monitor_ranges(c, &det_mon.section.ranges);
-            break;
-        case MONITOR_NAME:
-            det_mon.type = DS_NAME;
-            copy_string(c, det_mon.section.name.ptr);
-            break;
-        case ADD_COLOR_POINT:
-            det_mon.type = DS_WHITE_P;
-            get_whitepoint_section(c, det_mon.section.wp.ptr);
-            break;
-        case ADD_STD_TIMINGS:
-            det_mon.type = DS_STD_TIMINGS;
-            get_dst_timing_section(c, det_mon.section.std_t.ptr, ver);
-            break;
-        case COLOR_MANAGEMENT_DATA:
-            det_mon.type = DS_CMD;
-            break;
-        case CVT_3BYTE_DATA:
-            det_mon.type = DS_CVT;
-            get_cvt_timing_section(c, det_mon.section.cvt.ptr);
-            break;
-        case ADD_EST_TIMINGS:
-            det_mon.type = DS_EST_III;
-            memcpy(det_mon.section.est_iii.ptr, c + 6, 6);
-            break;
-        case ADD_DUMMY:
-            det_mon.type = DS_DUMMY;
-            break;
-        default:
-            det_mon.type = DS_UNKOWN;
-            break;
+        MonitorDescType dt = c.getMonitorDescType;
+        if( dt == MonitorDescType.AddDummy || dt >= MonitorDescType.AddEstTimings) {
+            det_mon.type = dt;
+
+            with(MonitorDescType) switch(dt) {
+            case SerialNumber:
+                copy_string(c, det_mon.section.serial.ptr);
+                break;
+            case AsciiStr:
+                copy_string(c, det_mon.section.ascii_data.ptr);
+                break;
+            case MonitorRanges:
+                get_monitor_ranges(c, &det_mon.section.ranges);
+                break;
+            case MonitorName:
+                copy_string(c, det_mon.section.name.ptr);
+                break;
+            case AddColorPoint:
+                get_whitepoint_section(c, det_mon.section.wp.ptr);
+                break;
+            case AddStdTimings:
+                get_dst_timing_section(c, det_mon.section.std_t.ptr, ver);
+                break;
+            case Cvt3ByteData:
+                get_cvt_timing_section(c, det_mon.section.cvt.ptr);
+                break;
+            case AddEstTimings:
+                memcpy(det_mon.section.est_iii.ptr, c + 6, 6);
+                break;
+            case AddDummy, ColorManagementData:
+                break;
+            default: break;
+            }
+        }
+        else {
+            det_mon.type = MonitorDescType.Unknown;
         }
         if (c[3] <= 0x0F && memcmp(c, empty_block.ptr, empty_block.sizeof)) {
-            det_mon.type = DS_VENDOR + c[3];
+            det_mon.type = cast(MonitorDescType)(MonitorDescType.Vendor + c[3]);
         }
     }
     else {
-        det_mon.type = DT;
+        det_mon.type = MonitorDescType.DetailedTimings;
         get_detailed_timing_section(c, &det_mon.section.d_timings);
     }
 }
@@ -787,7 +781,7 @@ Bool gtf_supported(xf86MonPtr mon)
     } else {
         for (i = 0; i < DET_TIMINGS; i++) {
             detailed_monitor_section* det_timing_des = &(mon.det_mon[i]);
-            if (det_timing_des && (det_timing_des.type == DS_RANGES) && (mon.features.msc & 0x1) &&
+            if (det_timing_des && (det_timing_des.type == MonitorDescType.MonitorRanges) && (mon.features.msc & 0x1) &&
                 (det_timing_des.section.ranges.display_range_timing_flags == DR_DEFAULT_GTF
                 || det_timing_des.section.ranges.display_range_timing_flags == DR_SECONDARY_GTF))
                     return True;

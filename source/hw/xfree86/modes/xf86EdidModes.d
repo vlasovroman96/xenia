@@ -48,7 +48,7 @@ import common.math;
 
 private void handle_detailed_rblank(detailed_monitor_section* det_mon, void* data)
 {
-    if (det_mon.type == DS_RANGES)
+    if (det_mon.type == MonitorDescType.MonitorRanges)
         if (det_mon.section.ranges.supported_blanking & CVT_REDUCED)
             *cast(Bool*) data = True;
 }
@@ -840,7 +840,7 @@ ddc_quirk_t xf86DDCDetectQuirks(int scrnIndex, xf86MonPtr DDC, Bool verbose)
 
 void xf86DetTimingApplyQuirks(detailed_monitor_section* det_mon, ddc_quirk_t quirks, int hsize, int vsize)
 {
-    if (det_mon.type != DT)
+    if (det_mon.type != MonitorDescType.DetailedTimings)
         return;
 
     if (quirks & DDC_QUIRK_DETAILED_H_IN_CM)
@@ -1014,25 +1014,25 @@ private void handle_detailed_modes(detailed_monitor_section* det_mon, void* data
     xf86DetTimingApplyQuirks(det_mon, p.quirks,
                              p.DDC.features.hsize, p.DDC.features.vsize);
 
-    switch (det_mon.type) {
-    case DT:
+    with(MonitorDescType) switch (det_mon.type) {
+    case DetailedTimings:
         Mode = DDCModeFromDetailedTiming(p.DDC.scrnIndex,
                                          &det_mon.section.d_timings,
                                          p.preferred, p.quirks);
         p.preferred = False;
         p.Modes = xf86ModesAdd(p.Modes, Mode);
         break;
-    case DS_STD_TIMINGS:
+    case AddStdTimings:
         Mode = DDCModesFromStandardTiming(p.Modes,
                                           det_mon.section.std_t.ptr,
                                           p.quirks, p.timing_level, p.rb);
         p.Modes = xf86ModesAdd(p.Modes, Mode);
         break;
-    case DS_CVT:
+    case Cvt3ByteData:
         Mode = DDCModesFromCVT(p.DDC.scrnIndex, det_mon.section.cvt.ptr);
         p.Modes = xf86ModesAdd(p.Modes, Mode);
         break;
-    case DS_EST_III:
+    case AddEstTimings:
         Mode = DDCModesFromEstIII(det_mon.section.est_iii.ptr);
         p.Modes = xf86ModesAdd(p.Modes, Mode);
         break;
@@ -1113,8 +1113,7 @@ private void handle_detailed_monset(detailed_monitor_section* det_mon, void* dat
     det_mon_parameter* p = cast(det_mon_parameter*) data;
     int scrnIndex = (cast(xf86MonPtr) (p.Monitor.DDC)).scrnIndex;
 
-    switch (det_mon.type) {
-    case DS_RANGES:
+    if(det_mon.type == MonitorDescType.MonitorRanges) {
         if (!p.have_hsync) {
             if (!p.Monitor.nHsync)
                 xf86DrvMsg(scrnIndex, X_INFO,
@@ -1150,10 +1149,6 @@ private void handle_detailed_monset(detailed_monitor_section* det_mon, void* dat
             clock = min(clock, 165000);
         if (!p.have_maxpixclock && clock > p.Monitor.maxPixClock)
             p.Monitor.maxPixClock = clock;
-
-        break;
-    default:
-        break;
     }
 }
 

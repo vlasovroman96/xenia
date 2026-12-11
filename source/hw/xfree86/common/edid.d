@@ -101,20 +101,22 @@ struct detailed_timings {
     uint stereo_1 : 1;
 }
 
-enum DT = 0;
-enum DS_SERIAL = 0xFF;
-enum DS_ASCII_STR = 0xFE;
-enum DS_NAME = 0xFC;
-enum DS_RANGES = 0xFD;
-enum DS_WHITE_P = 0xFB;
-enum DS_STD_TIMINGS = 0xFA;
-enum DS_CMD = 0xF9;
-enum DS_CVT = 0xF8;
-enum DS_EST_III = 0xF7;
-enum DS_DUMMY = 0x10;
-enum DS_UNKOWN = 0x100         /* type is an int */;
-enum DS_VENDOR = 0x101;
-enum DS_VENDOR_MAX = 0X110;
+enum MonitorDescType : int {
+    DetailedTimings = 0x00,
+    AddDummy = 0x10,
+    AddEstTimings = 0xF7,
+    Cvt3ByteData,
+    ColorManagementData,
+    AddStdTimings,
+    AddColorPoint,
+    MonitorName,
+    MonitorRanges,
+    AsciiStr,
+    SerialNumber,
+    Unknown = 0x100,
+    Vendor = 0x101,
+    VendorMax= 0x110
+}
 
 /*
  * Display range limit Descriptor of EDID version1, reversion 4
@@ -173,7 +175,7 @@ struct cvt_timings {
  * literally like serial and friends.
  */
 struct detailed_monitor_section {
-    int type;
+    MonitorDescType type;
     union _Section {
         detailed_timings d_timings;      /* 56 */
         ubyte[13] serial;
