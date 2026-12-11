@@ -232,13 +232,15 @@ enum  SUPPORTED_ASPECT_15_9 =  0x08;
 
 enum AspectBlankingOff = 15;
 
-enum string _PREFERRED_ASPECT(string x) = `((` ~ x ~ `[15] & 0xe0) >> 5)`;
-enum string PREFERRED_ASPECT = _PREFERRED_ASPECT!("c");
-enum  PREFERRED_ASPECT_4_3 =   0;
-enum  PREFERRED_ASPECT_16_9 =  1;
-enum  PREFERRED_ASPECT_16_10 = 2;
-enum  PREFERRED_ASPECT_5_4 =   3;
-enum  PREFERRED_ASPECT_15_9 =  4;
+ubyte preferedAspects(ubyte* c) => (c[AspectBlankingOff] & 0xe0) >> 5;
+
+enum PreferedAspects {
+    _4_3 =   0,
+    _16_9 =  1,
+    _16_10 = 2,
+    _5_4 =   3,
+    _15_9 =  4
+}
 
 ubyte supportedBlanking(ubyte* c) => (c[AspectBlankingOff] & 0x18) >> 3;
 
@@ -248,6 +250,7 @@ enum CvtType {
 }
 
 enum SupportedScalingOff = 16;
+
 ubyte supportedScaling(ubyte* c) => (c[SupportedScalingOff] & 0xF0) >> 4;
 
 enum ScalingHVMask {

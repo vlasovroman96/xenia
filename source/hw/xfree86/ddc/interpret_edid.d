@@ -708,7 +708,7 @@ void get_monitor_ranges(ubyte* c, monitor_ranges* r)
         r.max_clock = r.max_clock_khz / 1000;
         r.maxwidth = mixin(MAXWIDTH);
         r.supported_aspect = mixin(SUPPORTED_ASPECT);
-        r.preferred_aspect = mixin(PREFERRED_ASPECT);
+        r.preferred_aspect = c.preferedAspects;
         r.supported_blanking = c.supportedBlanking;
         r.supported_scaling = c.supportedScaling;
         r.preferred_refresh = c[PreferedRefreshOff];

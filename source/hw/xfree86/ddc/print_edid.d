@@ -445,23 +445,23 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
             if (r.supported_aspect & SUPPORTED_ASPECT_4_3)
                 xf86ErrorF(" 4:3%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_4_3 ? "*".ptr : "".ptr);
+                           PreferedAspects._4_3 ? "*".ptr : "".ptr);
             if (r.supported_aspect & SUPPORTED_ASPECT_16_9)
                 xf86ErrorF(" 16:9%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_16_9 ? "*".ptr : "".ptr);
+                           PreferedAspects._16_9 ? "*".ptr : "".ptr);
             if (r.supported_aspect & SUPPORTED_ASPECT_16_10)
                 xf86ErrorF(" 16:10%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_16_10 ? "*".ptr : "".ptr);
+                           PreferedAspects._16_10 ? "*".ptr : "".ptr);
             if (r.supported_aspect & SUPPORTED_ASPECT_5_4)
                 xf86ErrorF(" 5:4%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_5_4 ? "*".ptr : "".ptr);
+                           PreferedAspects._5_4 ? "*".ptr : "".ptr);
             if (r.supported_aspect & SUPPORTED_ASPECT_15_9)
                 xf86ErrorF(" 15:9%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_15_9 ? "*".ptr : "".ptr);
+                           PreferedAspects._15_9 ? "*".ptr : "".ptr);
             xf86ErrorF("\n");
             xf86DrvMsg(scrnIndex, X_INFO, "Supported blankings:");
             if (r.supported_blanking & CvtType.Standard)
