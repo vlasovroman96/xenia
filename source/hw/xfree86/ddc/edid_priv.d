@@ -105,7 +105,7 @@ enum string _SYNC(string x) = `(` ~ x ~ `  & 0x0F)`;
 enum string _DFP(string x) = `(` ~ x ~ ` & 0x01)`;
 enum string _BPC(string x) = `((` ~ x ~ ` & 0x70) >> 4)`;
 enum string _DIGITAL_INTERFACE(string x) = `(` ~ x ~ ` & 0x0F)`;
-enum string _GAMMA(string x) = `(` ~ x ~ ` == 0xff ? 0.0 : ((` ~ x ~ ` + 100.0)/100.0))`;
+auto gamma(ubyte val) => val == 0xFF ? 0.0 : (val + 100.0) / 100.0;
 enum string _DPMS(string x) = `((` ~ x ~ ` & 0xE0) >> 5)`;
 enum string _DISPLAY_TYPE(string x) = `((` ~ x ~ ` & 0x18) >> 3)`;
 enum string _MSC(string x) = `(` ~ x ~ ` & 0x7)`;
@@ -263,10 +263,8 @@ enum WHITEX1 = _WHITEX_ADD!("c","6");
 enum WHITEY1 = _WHITEY_ADD!("c","6");
 enum WHITEX2 = _WHITEX_ADD!("c","12");
 enum WHITEY2 = _WHITEY_ADD!("c","12");
-enum string _WHITE_GAMMA1(string x) = _GAMMA!(x ~ `[9]`);
-enum WHITE_GAMMA1 = _WHITE_GAMMA1!("c");
-enum string _WHITE_GAMMA2(string x) = _GAMMA!(x ~ `[14]`);
-enum WHITE_GAMMA2 = _WHITE_GAMMA2!("c");
+auto whiteGamma1(ubyte* c) => gamma(c[9]);
+auto whiteGamma2(ubyte* c) => gamma(c[14]); 
 
 struct cea_speaker_block {
     ubyte FLR;/*:1 !!*/

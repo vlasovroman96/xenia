@@ -510,7 +510,7 @@ void get_display_section(ubyte* c, disp_features* r, edid_version* v)
     }
     r.hsize = mixin(GET!("D_HSIZE"));
     r.vsize = mixin(GET!("D_VSIZE"));
-    r.gamma = mixin(_GAMMA!(GET!("D_GAMMA")));
+    r.gamma = gamma(c[D_GAMMA]);
     r.dpms = mixin(_DPMS!(GET!("FEAT_S")));
     r.display_type = mixin(_DISPLAY_TYPE!(GET!("FEAT_S")));
     r.msc = mixin(_MSC!(GET!("FEAT_S")));
@@ -726,8 +726,8 @@ void get_whitepoint_section(ubyte* c, whitePoints* wp)
     wp[1].white_y = mixin(WHITEY2);
     wp[0].index = mixin(WHITE_INDEX1);
     wp[1].index = mixin(WHITE_INDEX2);
-    wp[0].white_gamma = mixin(WHITE_GAMMA1);
-    wp[1].white_gamma = mixin(WHITE_GAMMA2);
+    wp[0].white_gamma = c.whiteGamma1;
+    wp[1].white_gamma = c.whiteGamma2;
 }
 
 void get_detailed_timing_section(ubyte* c, detailed_timings* r)
