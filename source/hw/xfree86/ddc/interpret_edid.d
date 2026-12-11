@@ -47,6 +47,7 @@ import   core.stdc.stdio;
 import core.stdc.stdlib;
 import dix.globals;
 import os.os;
+import edid_priv;
 
 enum EXT_TAG =   0x00;
 enum EXT_REV =   0x01;
@@ -265,7 +266,7 @@ int get_cea_detail_timing(ubyte* blk, xf86MonPtr mon, detailed_monitor_section* 
         return dt_num;
 
     for (; dt_offset < (CEA_EXT_MAX_DATA_OFFSET - DET_TIMING_INFO_LEN) &&
-         dt_num < CEA_EXT_DET_TIMING_NUM; mixin(_NEXT_DT_MD_SECTION!("dt_offset"))) {
+        dt_num < CEA_EXT_DET_TIMING_NUM; dt_offset += DET_TIMING_INFO_LEN) {
 
         fetch_detailed_block(blk + dt_offset, &mon.ver, det_mon + dt_num);
         dt_num = dt_num + 1;
@@ -650,7 +651,7 @@ void get_dt_md_section(ubyte* c, edid_version* ver, detailed_monitor_section* de
 
     for (i = 0; i < DET_TIMINGS; i++) {
         fetch_detailed_block(c, ver, det_mon + i);
-        mixin(_NEXT_DT_MD_SECTION!("c")~";");
+        c += DET_TIMING_INFO_LEN;
     }
 }
 

@@ -268,8 +268,6 @@ enum WHITE_GAMMA1 = _WHITE_GAMMA1!("c");
 enum string _WHITE_GAMMA2(string x) = _GAMMA!(x ~ `[14]`);
 enum WHITE_GAMMA2 = _WHITE_GAMMA2!("c");
 
-enum string _NEXT_DT_MD_SECTION(string x) = `(` ~ x ~ ` = (` ~ x ~ ` + DET_TIMING_INFO_LEN))`;
-
 struct cea_speaker_block {
     ubyte FLR;/*:1 !!*/
     ubyte LFE;/*:1 !!*/
