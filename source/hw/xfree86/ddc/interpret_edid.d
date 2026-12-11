@@ -775,10 +775,9 @@ Bool gtf_supported(xf86MonPtr mon)
     if (!mon)
         return False;
 
-    if ((mon.ver.version_ == 1) && (mon.ver.revision < 4)) {
-        if (mon.features.msc & 0x1)
-            return True;
-    } else {
+    if ((mon.ver.version_ == 1) && (mon.ver.revision < 4)) 
+        return gtfSupported(mon.features.msc);
+    else {
         for (i = 0; i < DET_TIMINGS; i++) {
             detailed_monitor_section* det_timing_des = &(mon.det_mon[i]);
             if (det_timing_des && (det_timing_des.type == MonitorDescType.MonitorRanges) && (mon.features.msc & 0x1) &&
@@ -789,12 +788,4 @@ Bool gtf_supported(xf86MonPtr mon)
     }
 
     return False;
-}
-
-bool xf86Monitor_gtf_supported(xf86MonPtr monitor)
-{
-    if (!monitor)
-        return false;
-
-    return mixin(GTF_SUPPORTED!("monitor.features.msc"));
 }

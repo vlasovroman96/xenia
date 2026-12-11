@@ -418,7 +418,7 @@ enum LEVEL_CVT = 2;
 private int MonitorStandardTimingLevel(xf86MonPtr DDC)
 {
     if (DDC.ver.revision >= 2) {
-        if (DDC.ver.revision >= 4 && mixin(CVT_SUPPORTED!("DDC.features.msc"))) {
+        if (DDC.ver.revision >= 4 && cvtSupported(DDC.features.msc)) {
             return LEVEL_CVT;
         }
         return LEVEL_GTF;

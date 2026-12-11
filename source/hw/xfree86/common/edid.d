@@ -27,7 +27,10 @@ enum string DIGITAL(string x) = `` ~ x ~ ``;
 
 /* Msc stuff EDID Ver > 1.1 */
 enum string PREFERRED_TIMING_MODE(string x) = `(` ~ x ~ ` & 0x2)`;
-enum string GTF_SUPPORTED(string x) = `(` ~ x ~ ` & 0x1)`;
+//CVT & GTF support
+bool timingSupported(uint bits) => bits & 0x1;
+alias cvtSupported = timingSupported;
+alias gtfSupported = timingSupported;
 
 struct vendor {
     char[4] name = 0;
@@ -214,13 +217,3 @@ struct _Xf86Monitor {
 alias xf86MonPtr = xf86Monitor*;
 
 // xf86MonPtr ConfiguredMonitor;
-
-/*
- * check whether monitor supports Generalized Timing Formula
- *
- * @param  monitor the monitor information structure to check
- * @return true if GTF is supported by the monitor
- */
-bool xf86Monitor_gtf_supported(xf86MonPtr monitor);
-
-                          /* _EDID_H_ */

@@ -270,9 +270,6 @@ enum WHITE_GAMMA2 = _WHITE_GAMMA2!("c");
 
 enum string _NEXT_DT_MD_SECTION(string x) = `(` ~ x ~ ` = (` ~ x ~ ` + DET_TIMING_INFO_LEN))`;
 
-/* Msc stuff EDID Ver > 1.1 */
-enum string CVT_SUPPORTED(string x) = `(` ~ x ~ ` & 0x1)`;
-
 struct cea_speaker_block {
     ubyte FLR;/*:1 !!*/
     ubyte LFE;/*:1 !!*/
