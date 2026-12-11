@@ -111,10 +111,8 @@ enum string _DISPLAY_TYPE(string x) = `((` ~ x ~ ` & 0x18) >> 3)`;
 enum string _MSC(string x) = `(` ~ x ~ ` & 0x7)`;
 
 /* color characteristics */
-enum string CC_L(string x,string y) = `((` ~ x ~ ` & (0x03 << ` ~ y ~ `)) >> ` ~ y ~ `)`;
-enum string CC_H(string x) = `(` ~ x ~ ` << 2)`;
-enum string I_CC(string x,string y,string z) = `` ~ CC_H!(y) ~ ` | ` ~ CC_L!(x,z) ~ ``;
-enum string F_CC(string x) = `((` ~ x ~ `)/1024.0)`;
+auto chroma(uint low, uint high, uint off) => (high << 2) | ((low & (0x03 << off)) >> off);
+auto normCIE(float x) => x / 1024.0; 
 
 /* extract information from established timing section */
 enum string _VALID_TIMING(string x) = `!(((` ~ x ~ `[0] == 0x01) && (` ~ x ~ `[1] == 0x01)) 
@@ -251,20 +249,8 @@ enum  SCALING_VSTRETCH = 0x01;
 enum string _PREFERRED_REFRESH(string x) = `` ~ x ~ `[17]`;
 enum PREFERRED_REFRESH = _PREFERRED_REFRESH!("c");
 
-enum string WHITEX() = F_CC!(I_CC!((GET!(D_BW_LOW)),(GET!(D_WHITEX)),`2`));
-enum string WHITEY() = F_CC!(I_CC!((GET!(D_BW_LOW)),(GET!(D_WHITEY)),`0`));
-enum string _WHITEX_ADD(string x,string y) = `` ~ F_CC!(I_CC!(`((*(` ~ x ~ ` + ` ~ y ~ `)))`,`(*(` ~ x ~ ` + ` ~ y ~ ` + 1))`,`2`)) ~ ``;
-enum string _WHITEY_ADD(string x,string y) = `` ~ F_CC!(I_CC!(`((*(` ~ x ~ ` + ` ~ y ~ `)))`,`(*(` ~ x ~ ` + ` ~ y ~ ` + 2))`,`0`)) ~ ``;
-enum string _WHITE_INDEX1(string x) = `` ~ x ~ `[5]`;
-enum WHITE_INDEX1 = _WHITE_INDEX1!("c");
-enum string _WHITE_INDEX2(string x) = `` ~ x ~ `[10]`;
-enum WHITE_INDEX2 = _WHITE_INDEX2!("c");
-enum WHITEX1 = _WHITEX_ADD!("c","6");
-enum WHITEY1 = _WHITEY_ADD!("c","6");
-enum WHITEX2 = _WHITEX_ADD!("c","12");
-enum WHITEY2 = _WHITEY_ADD!("c","12");
-auto whiteGamma1(ubyte* c) => gamma(c[9]);
-auto whiteGamma2(ubyte* c) => gamma(c[14]); 
+auto whiteX_Add(ubyte* c, uint off) => chroma(c[off], c[off + 1], 2).normCIE;
+auto whiteY_Add(ubyte* c, uint off) => chroma(c[off], c[off + 2], 0).normCIE;
 
 struct cea_speaker_block {
     ubyte FLR;/*:1 !!*/

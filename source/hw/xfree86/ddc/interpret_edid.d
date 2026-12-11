@@ -514,14 +514,14 @@ void get_display_section(ubyte* c, disp_features* r, edid_version* v)
     r.dpms = mixin(_DPMS!(GET!("FEAT_S")));
     r.display_type = mixin(_DISPLAY_TYPE!(GET!("FEAT_S")));
     r.msc = mixin(_MSC!(GET!("FEAT_S")));
-    r.redx = mixin(F_CC!(I_CC!((GET!("D_RG_LOW")),(GET!("D_REDX")),"6")));
-    r.redy = mixin(F_CC!(I_CC!((GET!("D_RG_LOW")),(GET!("D_REDY")),"4")));
-    r.greenx = mixin(F_CC!(I_CC!((GET!("D_RG_LOW")),(GET!("D_GREENX")),"2")));
-    r.greeny = mixin(F_CC!(I_CC!((GET!("D_RG_LOW")),(GET!("D_GREENY")),"0")));
-    r.bluex = mixin(F_CC!(I_CC!((GET!("D_BW_LOW")),(GET!("D_BLUEX")),"6")));
-    r.bluey = mixin(F_CC!(I_CC!((GET!("D_BW_LOW")),(GET!("D_BLUEY")),"4")));
-    r.whitex = mixin(F_CC!(I_CC!((GET!("D_BW_LOW")),(GET!("D_WHITEX")),"2")));
-    r.whitey = mixin(F_CC!(I_CC!((GET!("D_BW_LOW")),(GET!("D_WHITEY")),"0")));
+    r.redx = chroma(c[D_RG_LOW],c[D_REDX],6).normCIE;
+    r.redy = chroma(c[D_RG_LOW],c[D_REDY],4).normCIE;
+    r.greenx = chroma(c[D_RG_LOW],c[D_GREENX],2).normCIE;
+    r.greeny = chroma(c[D_RG_LOW],c[D_GREENY],0).normCIE;
+    r.bluex = chroma(c[D_BW_LOW],c[D_BLUEX],6).normCIE;
+    r.bluey = chroma(c[D_BW_LOW],c[D_BLUEY],4).normCIE;
+    r.whitex = chroma(c[D_BW_LOW],c[D_WHITEX],2).normCIE;
+    r.whitey = chroma(c[D_BW_LOW],c[D_WHITEY],0).normCIE;
 }
 
 void get_established_timing_section(ubyte* c, established_timings* r)
@@ -720,14 +720,14 @@ void get_monitor_ranges(ubyte* c, monitor_ranges* r)
 
 void get_whitepoint_section(ubyte* c, whitePoints* wp)
 {
-    wp[0].white_x = mixin(WHITEX1);
-    wp[0].white_y = mixin(WHITEY1);
-    wp[1].white_x = mixin(WHITEX2);
-    wp[1].white_y = mixin(WHITEY2);
-    wp[0].index = mixin(WHITE_INDEX1);
-    wp[1].index = mixin(WHITE_INDEX2);
-    wp[0].white_gamma = c.whiteGamma1;
-    wp[1].white_gamma = c.whiteGamma2;
+    wp[0].index = c[5];
+    wp[1].index = c[10];
+    wp[0].white_x = c.whiteX_Add(6);
+    wp[0].white_y = c.whiteY_Add(6);
+    wp[1].white_x = c.whiteX_Add(12);
+    wp[1].white_y = c.whiteY_Add(12);
+    wp[0].white_gamma = c[9].gamma;
+    wp[1].white_gamma = c[14].gamma;
 }
 
 void get_detailed_timing_section(ubyte* c, detailed_timings* r)
