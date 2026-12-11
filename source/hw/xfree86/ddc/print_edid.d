@@ -470,13 +470,13 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                 xf86ErrorF(" reduced");
             xf86ErrorF("\n");
             xf86DrvMsg(scrnIndex, X_INFO, "Supported scalings:");
-            if (r.supported_scaling & SCALING_HSHRINK)
+            if (r.supported_scaling & ScalingHVMask.HShrink)
                 xf86ErrorF(" hshrink");
-            if (r.supported_scaling & SCALING_HSTRETCH)
+            if (r.supported_scaling & ScalingHVMask.HStretch)
                 xf86ErrorF(" hstretch");
-            if (r.supported_scaling & SCALING_VSHRINK)
+            if (r.supported_scaling & ScalingHVMask.VShrink)
                 xf86ErrorF(" vshrink");
-            if (r.supported_scaling & SCALING_VSTRETCH)
+            if (r.supported_scaling & ScalingHVMask.VStretch)
                 xf86ErrorF(" vstretch");
             xf86ErrorF("\n");
             if (r.preferred_refresh)

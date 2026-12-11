@@ -710,7 +710,7 @@ void get_monitor_ranges(ubyte* c, monitor_ranges* r)
         r.supported_aspect = mixin(SUPPORTED_ASPECT);
         r.preferred_aspect = mixin(PREFERRED_ASPECT);
         r.supported_blanking = mixin(SUPPORTED_BLANKING);
-        r.supported_scaling = mixin(SUPPORTED_SCALING);
+        r.supported_scaling = c.supportedScaling;
         r.preferred_refresh = c[PreferedRefreshOff];
     }
     else {

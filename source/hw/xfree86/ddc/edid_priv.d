@@ -240,12 +240,17 @@ enum string _SUPPORTED_BLANKING(string x) = `((` ~ x ~ `[15] & 0x18) >> 3)`;
 enum SUPPORTED_BLANKING = _SUPPORTED_BLANKING!("c");
 enum  CVT_STANDARD = 0x01;
 enum  CVT_REDUCED =  0x02;
-enum string _SUPPORTED_SCALING(string x) = `((` ~ x ~ `[16] & 0xf0) >> 4)`;
-enum SUPPORTED_SCALING = _SUPPORTED_SCALING!("c");
-enum  SCALING_HSHRINK =  0x08;
-enum  SCALING_HSTRETCH = 0x04;
-enum  SCALING_VSHRINK =  0x02;
-enum  SCALING_VSTRETCH = 0x01;
+
+enum SupportedScalingOff = 16;
+ubyte supportedScaling(ubyte* c) => (c[SupportedScalingOff] & 0xF0) >> 4;
+
+enum ScalingHVMask {
+    VStretch = 1 << 0,
+    VShrink = 1 << 1,
+    HStretch = 1 << 2,
+    HShrink = 1 << 3
+}
+
 enum PreferedRefreshOff = 17;
 
 auto whiteX_Add(ubyte* c, uint off) => chroma(c[off], c[off + 1], 2).normCIE;
