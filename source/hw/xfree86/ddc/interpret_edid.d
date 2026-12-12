@@ -711,7 +711,7 @@ void get_monitor_ranges(ubyte* c, monitor_ranges* r)
         r.preferred_aspect = c.preferedAspects;
         r.supported_blanking = c.supportedBlanking;
         r.supported_scaling = c.supportedScaling;
-        r.preferred_refresh = c[PreferedRefreshOff];
+        r.preferred_refresh = c.preferredRefresh;
     }
     else {
         r.max_clock_khz = 0;

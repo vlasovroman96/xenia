@@ -260,7 +260,8 @@ enum ScalingHVMask {
     HShrink = 1 << 3
 }
 
-enum PreferedRefreshOff = 17;
+enum PreferredRefreshOff = 17;
+auto preferredRefresh(ubyte* c) => c[PreferredRefreshOff];
 
 auto whiteX_Add(ubyte* c, uint off) => chroma(c[off], c[off + 1], 2).normCIE;
 auto whiteY_Add(ubyte* c, uint off) => chroma(c[off], c[off + 2], 0).normCIE;
