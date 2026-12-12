@@ -17,3 +17,4 @@ xenia-test-*
 *.lst
 log.txt
 fixer.py
+perf*
