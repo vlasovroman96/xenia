@@ -220,8 +220,9 @@ enum string _HAVE_CVT(string x) = `(` ~ x ~ `[10] == 0x04)`;
 enum HAVE_CVT = _HAVE_CVT!("c");
 enum string _MAX_CLOCK_KHZ(string x) = `(` ~ x ~ `[12] >> 2)`;
 enum string MAX_CLOCK_KHZ = `((`~MAX_CLOCK~`) * 10000) - ((`~_MAX_CLOCK_KHZ!("c")~`) * 250)`;
-enum string _MAXWIDTH(string x) = `((` ~ x ~ `[13] == 0 ? 0 : ` ~ x ~ `[13] + ((` ~ x ~ `[12] & 0x03) << 8)) * 8)`;
-enum MAXWIDTH = _MAXWIDTH!("c");
+
+auto maxWidth(ubyte* c) => 
+    (c[13] == 0) ? 0 : (c[13] + ((c[12] & 0x03) << 8)) << 3;
 
 auto supportedAspects(ubyte* c) => c[14]; 
 enum SupportedAspects {

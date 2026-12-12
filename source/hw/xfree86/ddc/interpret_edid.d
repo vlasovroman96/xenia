@@ -706,7 +706,7 @@ void get_monitor_ranges(ubyte* c, monitor_ranges* r)
     if (HAVE_CVT) {
         r.max_clock_khz = mixin(MAX_CLOCK_KHZ);
         r.max_clock = r.max_clock_khz / 1000;
-        r.maxwidth = mixin(MAXWIDTH);
+        r.maxwidth = c.maxWidth;
         r.supported_aspect = c.supportedAspects;
         r.preferred_aspect = c.preferedAspects;
         r.supported_blanking = c.supportedBlanking;

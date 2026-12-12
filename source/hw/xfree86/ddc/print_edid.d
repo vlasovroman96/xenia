@@ -442,23 +442,23 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                 xf86DrvMsg(scrnIndex, X_INFO, "Maximum pixel width: %d\n",
                            r.maxwidth);
             xf86DrvMsg(scrnIndex, X_INFO, "Supported aspect ratios:");
-            if (r.supported_aspect & SUPPORTED_ASPECT_4_3)
+            if (r.supported_aspect & SupportedAspects._4_3)
                 xf86ErrorF(" 4:3%s",
                            r.preferred_aspect ==
                            PreferedAspects._4_3 ? "*".ptr : "".ptr);
-            if (r.supported_aspect & SUPPORTED_ASPECT_16_9)
+            if (r.supported_aspect & SupportedAspects._16_9)
                 xf86ErrorF(" 16:9%s",
                            r.preferred_aspect ==
                            PreferedAspects._16_9 ? "*".ptr : "".ptr);
-            if (r.supported_aspect & SUPPORTED_ASPECT_16_10)
+            if (r.supported_aspect & SupportedAspects._16_10)
                 xf86ErrorF(" 16:10%s",
                            r.preferred_aspect ==
                            PreferedAspects._16_10 ? "*".ptr : "".ptr);
-            if (r.supported_aspect & SUPPORTED_ASPECT_5_4)
+            if (r.supported_aspect & SupportedAspects._5_4)
                 xf86ErrorF(" 5:4%s",
                            r.preferred_aspect ==
                            PreferedAspects._5_4 ? "*".ptr : "".ptr);
-            if (r.supported_aspect & SUPPORTED_ASPECT_15_9)
+            if (r.supported_aspect & SupportedAspects._15_9)
                 xf86ErrorF(" 15:9%s",
                            r.preferred_aspect ==
                            PreferedAspects._15_9 ? "*".ptr : "".ptr);
