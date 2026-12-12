@@ -222,18 +222,18 @@ enum string _MAX_CLOCK_KHZ(string x) = `(` ~ x ~ `[12] >> 2)`;
 enum string MAX_CLOCK_KHZ = `((`~MAX_CLOCK~`) * 10000) - ((`~_MAX_CLOCK_KHZ!("c")~`) * 250)`;
 enum string _MAXWIDTH(string x) = `((` ~ x ~ `[13] == 0 ? 0 : ` ~ x ~ `[13] + ((` ~ x ~ `[12] & 0x03) << 8)) * 8)`;
 enum MAXWIDTH = _MAXWIDTH!("c");
-enum string _SUPPORTED_ASPECT(string x) = `` ~ x ~ `[14]`;
-enum SUPPORTED_ASPECT = _SUPPORTED_ASPECT!("c");
-enum  SUPPORTED_ASPECT_4_3 =   0x80;
-enum  SUPPORTED_ASPECT_16_9 =  0x40;
-enum  SUPPORTED_ASPECT_16_10 = 0x20;
-enum  SUPPORTED_ASPECT_5_4 =   0x10;
-enum  SUPPORTED_ASPECT_15_9 =  0x08;
+
+auto supportedAspects(ubyte* c) => c[14]; 
+enum SupportedAspects {
+    _4_3 =   0x80,
+    _16_9 =  0x40,
+    _16_10 = 0x20,
+    _5_4 =   0x10,
+    _15_9 =  0x08
+}
 
 enum AspectBlankingOff = 15;
-
 ubyte preferedAspects(ubyte* c) => (c[AspectBlankingOff] & 0xe0) >> 5;
-
 enum PreferedAspects {
     _4_3 =   0,
     _16_9 =  1,
@@ -250,9 +250,7 @@ enum CvtType {
 }
 
 enum SupportedScalingOff = 16;
-
 ubyte supportedScaling(ubyte* c) => (c[SupportedScalingOff] & 0xF0) >> 4;
-
 enum ScalingHVMask {
     VStretch = 1 << 0,
     VShrink = 1 << 1,
