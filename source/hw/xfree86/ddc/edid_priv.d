@@ -190,38 +190,25 @@ enum MISC = _MISC!("c");
 
 MonitorDescType getMonitorDescType(ubyte* c) => cast(MonitorDescType)c[3];
 
-enum string _MIN_V_OFFSET(string x) = `((!!(` ~ x ~ `[4] & 0x01)) * 255)`;
-enum string _MAX_V_OFFSET(string x) = `((!!(` ~ x ~ `[4] & 0x02)) * 255)`;
-enum string _MIN_H_OFFSET(string x) = `((!!(` ~ x ~ `[4] & 0x04)) * 255)`;
-enum string _MAX_H_OFFSET(string x) = `((!!(` ~ x ~ `[4] & 0x08)) * 255)`;
-enum string _MIN_V(string x) = `(` ~ x ~ `[5])`;
-enum string MIN_V =`(`~_MIN_V!("c")~` + `~_MIN_V_OFFSET!("c")~`)`;
-enum string _MAX_V(string x) = `` ~ x ~ `[6]`;
-enum string  MAX_V = `(`~_MAX_V!("c")~` + `~_MAX_V_OFFSET!("c")~`)`;
-enum string _MIN_H(string x) = `` ~ x ~ `[7]`;
-enum string   MIN_H = `(`~_MIN_H!("c")~` + `~_MIN_H_OFFSET!("c")~`)`;
-enum string _MAX_H(string x) = `` ~ x ~ `[8]`;
-enum string   MAX_H = `(`~_MAX_H!("c")~` + `~_MAX_H_OFFSET!("c")~`)`;
-enum string _MAX_CLOCK(string x) = `` ~ x ~ `[9]`;
-enum string MAX_CLOCK = _MAX_CLOCK!("c");
-enum string _HAVE_2ND_GTF(string x) = `(` ~ x ~ `[10] == 0x02)`;
-enum string HAVE_2ND_GTF = _HAVE_2ND_GTF!("c");
-enum string _F_2ND_GTF(string x) = `(` ~ x ~ `[12] * 2)`;
-enum string F_2ND_GTF = _F_2ND_GTF!("c");
-enum string _C_2ND_GTF(string x) = `(` ~ x ~ `[13] / 2)`;
-enum string C_2ND_GTF = _C_2ND_GTF!("c");
-enum string _M_2ND_GTF(string x) = `(` ~ x ~ `[14] + (` ~ x ~ `[15] << 8))`;
-enum string M_2ND_GTF = _M_2ND_GTF!("c");
-enum string _K_2ND_GTF(string x) = `(` ~ x ~ `[16])`;
-enum K_2ND_GTF = _K_2ND_GTF!("c");
-enum string _J_2ND_GTF(string x) = `(` ~ x ~ `[17] / 2)`;
-enum J_2ND_GTF = _J_2ND_GTF!("c");
-enum string _HAVE_CVT(string x) = `(` ~ x ~ `[10] == 0x04)`;
-enum HAVE_CVT = _HAVE_CVT!("c");
-enum string _MAX_CLOCK_KHZ(string x) = `(` ~ x ~ `[12] >> 2)`;
-enum string MAX_CLOCK_KHZ = `((`~MAX_CLOCK~`) * 10000) - ((`~_MAX_CLOCK_KHZ!("c")~`) * 250)`;
+int minVOffset(ubyte* c) => (!!(c[4] & 0x01)) * 255;
+int maxVOffset(ubyte* c) => (!!(c[4] & 0x02)) * 255;
+int minHOffset(ubyte* c) => (!!(c[4] & 0x04)) * 255;
+int maxHOffset(ubyte* c) => (!!(c[4] & 0x08)) * 255;
 
-auto maxWidth(ubyte* c) => 
+int minV(ubyte* c) => c[5] + minVOffset(c);
+int maxV(ubyte* c) => c[6] + maxVOffset(c);
+int minH(ubyte* c) => c[7] + minHOffset(c);
+int maxH(ubyte* c) => c[8] + maxHOffset(c);
+ubyte maxClock(ubyte* c) => c[9];
+bool have2NdGtf(ubyte* c) => c[10] == 0x02;
+int f2NdGtf(ubyte* c) => c[12] << 1;
+int c2NdGtf(ubyte* c) => c[13] / 2;
+int m2NdGtf(ubyte* c) => c[14] + (c[15] << 8);
+ubyte k2NdGtf(ubyte* c) => c[16];
+int j2NdGtf(ubyte* c) => c[17] / 2;
+bool haveCvt(ubyte* c) => c[10] == 0x04;
+int maxClockKhz(ubyte* c) => (maxClock(c) * 10_000) - (c[12] >> 2) * 250;
+auto maxWidth(ubyte* c) =>
     (c[13] == 0) ? 0 : (c[13] + ((c[12] & 0x03) << 8)) << 3;
 
 auto supportedAspects(ubyte* c) => c[14]; 

@@ -683,28 +683,28 @@ void get_dst_timing_section(ubyte* c, std_timings* t, edid_version* v)
 
 void get_monitor_ranges(ubyte* c, monitor_ranges* r)
 {
-    r.min_v = mixin(MIN_V);
-    r.max_v = mixin(MAX_V);
-    r.min_h = mixin(MIN_H);
-    r.max_h = mixin(MAX_H);
+    r.min_v = c.minV;
+    r.max_v = c.maxV;
+    r.min_h = c.minH;
+    r.max_h = c.maxH;
     r.max_clock = 0;
-    if (mixin(MAX_CLOCK) != 0xff)      /* is specified? */
-        r.max_clock = mixin(MAX_CLOCK) * 10 + 5;
+    if (c.maxClock != 0xff)      /* is specified? */
+        r.max_clock = c.maxClock * 10 + 5;
 
     r.display_range_timing_flags = cast(DR_timing_flags)c[10];
 
-    if (HAVE_2ND_GTF) {
-        r.gtf_2nd_f = mixin(F_2ND_GTF);
-        r.gtf_2nd_c = mixin(C_2ND_GTF);
-        r.gtf_2nd_m = mixin(M_2ND_GTF);
-        r.gtf_2nd_k = mixin(K_2ND_GTF);
-        r.gtf_2nd_j = mixin(J_2ND_GTF);
+    if (c.have2NdGtf) {
+        r.gtf_2nd_f = c.f2NdGtf;
+        r.gtf_2nd_c = c.c2NdGtf;
+        r.gtf_2nd_m = c.m2NdGtf;
+        r.gtf_2nd_k = c.k2NdGtf;
+        r.gtf_2nd_j = c.j2NdGtf;
     }
     else {
         r.gtf_2nd_f = 0;
     }
-    if (HAVE_CVT) {
-        r.max_clock_khz = mixin(MAX_CLOCK_KHZ);
+    if (c.haveCvt) {
+        r.max_clock_khz = c.maxClockKhz;
         r.max_clock = r.max_clock_khz / 1000;
         r.maxwidth = c.maxWidth;
         r.supported_aspect = c.supportedAspects;

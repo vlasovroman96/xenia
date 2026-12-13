@@ -18,3 +18,4 @@ xenia-test-*
 log.txt
 fixer.py
 perf*
+*.diff
