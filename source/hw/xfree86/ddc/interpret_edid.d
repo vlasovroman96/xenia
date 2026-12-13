@@ -206,11 +206,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     m.scrnIndex = scrnIndex;
     m.rawData = block;
 
-pragma(msg, SECTION!("VENDOR_SECTION", "block"));
-;
-    get_vendor_section(mixin(SECTION!("VENDOR_SECTION", "block")), &(m.vendor_));
-    pragma(msg, typeof(m));
-    pragma(msg, typeof(m.vendor_));
+    get_vendor_section(block, &(m.vendor_));
     get_version_section(mixin(SECTION!("VERSION_SECTION", "block")), &((m.ver)));
     if (!validate_version(scrnIndex, &(m.ver)))
         goto error;
@@ -473,18 +469,15 @@ xf86MonPtr xf86InterpretEEDID(int scrnIndex, ubyte* block)
     return xf86InterpretEDID(scrnIndex, block);
 }
 
+@trusted
+void get_vendor_section(ubyte* c, vendor* r) {
+    EdidParser ep = {c[0..128]};
 
-void get_vendor_section(ubyte* c, vendor* r)
-{
-    r.name[0] = mixin(_L1!(GET_ARRAY!("V_MANUFACTURER")));
-    r.name[1] = mixin(_L2!(GET_ARRAY!("V_MANUFACTURER")));
-    r.name[2] = mixin(_L3!(GET_ARRAY!("V_MANUFACTURER")));
-    r.name[3] = '\0';
-
-    r.prod_id = mixin(_PROD_ID!(GET_ARRAY!("V_PROD_ID")));
-    r.serial = mixin(_SERIAL_NO!(GET_ARRAY!("V_SERIAL")));
-    r.week = mixin(_YEAR!(GET!("V_YEAR")));
-    r.year = mixin(GET!("V_WEEK")) & 0xFF;
+    r.name = ep.edid.name;
+    r.prod_id = ep.edid.prodId;
+    r.serial = ep.edid.serial;
+    r.week = ep.edid.week;
+    r.year = ep.edid.year;
 }
 
 void get_version_section(ubyte* c, edid_version* r)

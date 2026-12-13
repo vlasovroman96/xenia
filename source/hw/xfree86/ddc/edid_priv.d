@@ -18,12 +18,42 @@ import hw.xfree86.common.edid;
 /* read complete EDID record */
 enum EDID1_LEN = 128;
 
-/* header: 0x00 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0x00  */
-enum HEADER_SECTION = 0;
-enum HEADER_LENGTH = 8;
+struct EdidRec {
+    /* header: 0x00 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0x00  */
+    ubyte[8] header;
+    ubyte[2] manufacturer;
+    ubyte[2] prodId_;
+    ubyte[4] serial_;
+    ubyte week_;
+    ubyte year_;
+    ubyte[110] data;
 
+    alias data this;
+
+@nogc nothrow:
+    /* extract information from vendor section */
+    char[4] name() {
+        char[4] l;
+        l[0] = ((manufacturer[0] & 0x7C) >> 2) + cast(char)'@';
+        l[1] = ((manufacturer[0] & 0x03) << 3) + ((manufacturer[1] & 0xE0) >> 5) + cast(char)'@';
+        l[2] = (manufacturer[1] & 0x1F) + cast(char)'@';
+        l[3] = '\0';
+        return l;
+    }
+
+    int prodId() => prodId_[0] + (prodId_[1] << 8);
+    uint serial() => serial_[0] + (serial_[1] << 8) + (serial_[2] << 16) + (serial_[3] << 24);
+    int week() => week_ & 0xFF;
+    int year() => (year_ & 0xFF) + 1990;
+}
+
+union EdidParser {
+    ubyte[128] data;
+
+    EdidRec edid;
+}
 /* vendor section */
-enum VENDOR_SECTION = (HEADER_SECTION + HEADER_LENGTH);
+enum VENDOR_SECTION = 8;
 enum V_MANUFACTURER = 0;
 enum V_PROD_ID = (V_MANUFACTURER + 2);
 enum V_SERIAL = (V_PROD_ID + 2);
@@ -88,14 +118,6 @@ static assert(0, "EDID1 length != 128!");
 enum string SECTION(string x,string y) = `cast(ubyte*)(` ~ x ~ ` + ` ~ y ~ `)`;
 enum string GET_ARRAY(string y) = `(cast(ubyte*)(c + ` ~ y ~ `))`;
 enum string GET(string y) = `*cast(ubyte*)(c + ` ~ y ~ `)`;
-
-/* extract information from vendor section */
-enum string _PROD_ID(string x) = `` ~ x ~ `[0] + (` ~ x ~ `[1] << 8)`;
-enum string _SERIAL_NO(string x) = `` ~ x ~ `[0] + (` ~ x ~ `[1] << 8) + (` ~ x ~ `[2] << 16) + (` ~ x ~ `[3] << 24)`;
-enum string _YEAR(string x) = `(` ~ x ~ ` & 0xFF) + 1990`;
-enum string _L1(string x) = `((` ~ x ~ `[0] & 0x7C) >> 2) + cast(char)'@'`;
-enum string _L2(string x) = `((` ~ x ~ `[0] & 0x03) << 3) + ((` ~ x ~ `[1] & 0xE0) >> 5) + cast(char)'@'`;
-enum string _L3(string x) = `(` ~ x ~ `[1] & 0x1F) + cast(char)'@'`;
 
 /* extract information from display section */
 ubyte inputType(ubyte* c) => (c[D_INPUT] & 0x80) >> 7;
