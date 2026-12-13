@@ -597,7 +597,7 @@ const(ubyte)[18] empty_block;
 
 void fetch_detailed_block(ubyte* c, edid_version* ver, detailed_monitor_section* det_mon)
 {
-    if (ver.version_ == 1 && ver.revision >= 1 && mixin(_IS_MONITOR_DESC!("c"))) {
+    if (ver.version_ == 1 && ver.revision >= 1 && c.isMonitorDesc) {
         MonitorDescType dt = c.getMonitorDescType;
         if( dt == MonitorDescType.AddDummy || dt >= MonitorDescType.AddEstTimings) {
             det_mon.type = dt;
@@ -732,24 +732,24 @@ void get_whitepoint_section(ubyte* c, whitePoints* wp)
 
 void get_detailed_timing_section(ubyte* c, detailed_timings* r)
 {
-    r.clock = mixin(PIXEL_CLOCK);
-    r.h_active = mixin(H_ACTIVE);
-    r.h_blanking = mixin(H_BLANK);
-    r.v_active = mixin(V_ACTIVE);
-    r.v_blanking = mixin(V_BLANK);
-    r.h_sync_off = mixin(H_SYNC_OFF);
-    r.h_sync_width = mixin(H_SYNC_WIDTH);
-    r.v_sync_off = mixin(V_SYNC_OFF);
-    r.v_sync_width = mixin(V_SYNC_WIDTH);
-    r.h_size = mixin(H_SIZE);
-    r.v_size = mixin(V_SIZE);
-    r.h_border = mixin(H_BORDER);
-    r.v_border = mixin(V_BORDER);
-    r.interlaced = mixin(INTERLACED);
-    r.stereo = mixin(STEREO);
-    r.stereo_1 = mixin(STEREO1);
-    r.sync = mixin(SYNC_T);
-    r.misc = mixin(MISC);
+    r.clock = c.pixelClock;
+    r.h_active = c.hActive;
+    r.h_blanking = c.hBlank;
+    r.v_active = c.vActive;
+    r.v_blanking = c.vBlank;
+    r.h_sync_off = c.hSyncOff;
+    r.h_sync_width = c.hSyncWidth;
+    r.v_sync_off = c.vSyncOff;
+    r.v_sync_width = c.vSyncWidth;
+    r.h_size = c.hSize;
+    r.v_size = c.vSize;
+    r.h_border = c.hBorder;
+    r.v_border = c.vBorder;
+    r.interlaced = c.interlaced;
+    r.stereo = c.stereo;
+    r.stereo_1 = c.stereo1;
+    r.sync = c.sync_t;
+    r.misc = c.misc;
 }
 
 enum MAX_EDID_MINOR = 4;

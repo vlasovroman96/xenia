@@ -150,43 +150,25 @@ enum string _NEXT_STD_TIMING(string x) = `(` ~ x ~ ` = (` ~ x ~ ` + STD_TIMING_I
  * Checking the reserved pad fields for zeroes fails on some monitors with
  * broken empty ASCII strings.  Only the first two bytes are reliable.
  */
-enum string _IS_MONITOR_DESC(string x) = `(` ~ x ~ `[0] == 0 && ` ~ x ~ `[1] == 0)`;
-enum string _PIXEL_CLOCK(string x) = `(` ~ x ~ `[0] + (` ~ x ~ `[1] << 8)) * 10000`;
-enum PIXEL_CLOCK = _PIXEL_CLOCK!("c");
-enum string _H_ACTIVE(string x) = `(` ~ x ~ `[2] + ((` ~ x ~ `[4] & 0xF0) << 4))`;
-enum H_ACTIVE = _H_ACTIVE!("c");
-enum string _H_BLANK(string x) = `(` ~ x ~ `[3] + ((` ~ x ~ `[4] & 0x0F) << 8))`;
-enum H_BLANK = _H_BLANK!("c");
-enum string _V_ACTIVE(string x) = `(` ~ x ~ `[5] + ((` ~ x ~ `[7] & 0xF0) << 4))`;
-enum V_ACTIVE = _V_ACTIVE!("c");
-enum string _V_BLANK(string x) = `(` ~ x ~ `[6] + ((` ~ x ~ `[7] & 0x0F) << 8))`;
-enum V_BLANK = _V_BLANK!("c");
-enum string _H_SYNC_OFF(string x) = `(` ~ x ~ `[8] + ((` ~ x ~ `[11] & 0xC0) << 2))`;
-enum H_SYNC_OFF = _H_SYNC_OFF!("c");
-enum string _H_SYNC_WIDTH(string x) = `(` ~ x ~ `[9] + ((` ~ x ~ `[11] & 0x30) << 4))`;
-enum H_SYNC_WIDTH = _H_SYNC_WIDTH!("c");
-enum string _V_SYNC_OFF(string x) = `((` ~ x ~ `[10] >> 4) + ((` ~ x ~ `[11] & 0x0C) << 2))`;
-enum V_SYNC_OFF = _V_SYNC_OFF!("c");
-enum string _V_SYNC_WIDTH(string x) = `((` ~ x ~ `[10] & 0x0F) + ((` ~ x ~ `[11] & 0x03) << 4))`;
-enum V_SYNC_WIDTH = _V_SYNC_WIDTH!("c");
-enum string _H_SIZE(string x) = `(` ~ x ~ `[12] + ((` ~ x ~ `[14] & 0xF0) << 4))`;
-enum H_SIZE = _H_SIZE!("c");
-enum string _V_SIZE(string x) = `(` ~ x ~ `[13] + ((` ~ x ~ `[14] & 0x0F) << 8))`;
-enum V_SIZE = _V_SIZE!("c");
-enum string _H_BORDER(string x) = `(` ~ x ~ `[15])`;
-enum H_BORDER = _H_BORDER!("c");
-enum string _V_BORDER(string x) = `(` ~ x ~ `[16])`;
-enum V_BORDER = _V_BORDER!("c");
-enum string _INTERLACED(string x) = `((` ~ x ~ `[17] & 0x80) >> 7)`;
-enum INTERLACED = _INTERLACED!("c");
-enum string _STEREO(string x) = `((` ~ x ~ `[17] & 0x60) >> 5)`;
-enum STEREO = _STEREO!("c");
-enum string _STEREO1(string x) = `(` ~ x ~ `[17] & 0x1)`;
-enum STEREO1 = _STEREO!("c");
-enum string _SYNC_T(string x) = `((` ~ x ~ `[17] & 0x18) >> 3)`;
-enum SYNC_T = _SYNC_T!("c");
-enum string _MISC(string x) = `((` ~ x ~ `[17] & 0x06) >> 1)`;
-enum MISC = _MISC!("c");
+bool isMonitorDesc(ubyte* c) => (c[0] == 0) && (c[1] == 0);
+int pixelClock(ubyte* c) => (c[0] + (c[1] << 8)) * 10_000;
+int hActive(ubyte* c) => c[2] + ((c[4] & 0xF0) << 4);
+int hBlank(ubyte* c) => c[3] + ((c[4] & 0x0F) << 8);
+int vActive(ubyte* c) => c[5] + ((c[7] & 0xF0) << 4);
+int vBlank(ubyte* c) => c[6] + ((c[7] & 0x0F) << 8);
+int hSyncOff(ubyte* c) => c[8] + ((c[11] & 0xC0) << 2);
+int hSyncWidth(ubyte* c) => c[9] + ((c[11] & 0x30) << 4);
+int vSyncOff(ubyte* c) => (c[10] >> 0x04) + ((c[11] & 0x0C) << 2);
+int vSyncWidth(ubyte* c) => (c[10] & 0x0F) + ((c[11] & 0x03) << 4);
+int hSize(ubyte* c) => c[12] + ((c[14] & 0xF0) << 4);
+int vSize(ubyte* c) => c[13] + ((c[14] & 0x0F) << 8);
+int hBorder(ubyte* c) => c[15];
+int vBorder(ubyte* c) => c[16];
+int interlaced(ubyte* c) => (c[17] & 0x80) >> 7;
+int stereo(ubyte* c) => (c[17] & 0x60) >> 5;
+int stereo1(ubyte* c) => (c[17] & 0x1);
+int sync_t(ubyte* c) => (c[17] & 0x18) >> 3;
+int misc(ubyte* c) => (c[17] & 0x06) >> 1;
 
 MonitorDescType getMonitorDescType(ubyte* c) => cast(MonitorDescType)c[3];
 
