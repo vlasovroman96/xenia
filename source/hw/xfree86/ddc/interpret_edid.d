@@ -580,16 +580,16 @@ void get_std_timing_section(ubyte* c, std_timings* r, edid_version* v)
     int i = void;
 
     for (i = 0; i < STD_TIMINGS; i++) {
-        if (mixin(_VALID_TIMING!("c"))) {
-            r[i].hsize = mixin(_HSIZE1!("c"));
-            mixin(_VSIZE1!("c","r[i].vsize","v"));
-            r[i].refresh = mixin(_REFRESH_R!("c"));
-            r[i].id = mixin(STD_TIMING_ID);
+        if (c.validTiming) {
+            r[i].hsize = c.hSize1;
+            r[i].vsize = c.vSize1(v);
+            r[i].refresh = c.refreshR;
+            r[i].id = c.stdTimingId;
         }
         else {
             r[i].hsize = r[i].vsize = r[i].refresh = r[i].id = 0;
         }
-        mixin(_NEXT_STD_TIMING!("c"));
+        c += STD_TIMING_INFO_LEN;
     }
 }
 
@@ -673,11 +673,11 @@ void get_dst_timing_section(ubyte* c, std_timings* t, edid_version* v)
 
     c = c + 5;
     for (j = 0; j < 5; j++) {
-        t[j].hsize = mixin(_HSIZE1!("c"));
-        mixin(_VSIZE1!("c","t[j].vsize","v"));
-        t[j].refresh = mixin(_REFRESH_R!("c"));
-        t[j].id = mixin(STD_TIMING_ID);
-        mixin(_NEXT_STD_TIMING!("c"));
+        t[j].hsize = c.hSize1;
+        t[j].vsize = c.vSize1(v);
+        t[j].refresh = c.refreshR;
+        t[j].id = c.stdTimingId;
+        c += STD_TIMING_INFO_LEN;
     }
 }
 

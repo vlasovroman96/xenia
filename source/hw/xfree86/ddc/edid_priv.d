@@ -115,32 +115,35 @@ auto chroma(uint low, uint high, uint off) => (high << 2) | ((low & (0x03 << off
 auto normCIE(float x) => x / 1024.0; 
 
 /* extract information from established timing section */
-enum string _VALID_TIMING(string x) = `!(((` ~ x ~ `[0] == 0x01) && (` ~ x ~ `[1] == 0x01)) 
-                        || ((` ~ x ~ `[0] == 0x00) && (` ~ x ~ `[1] == 0x00)) 
-                        || ((` ~ x ~ `[0] == 0x20) && (` ~ x ~ `[1] == 0x20)) )`;
-enum string _HSIZE1(string x) = `((` ~ x ~ `[0] + 31) * 8)`;
-enum string RATIO(string x) = `((` ~ x ~ `[1] & 0xC0) >> 6)`;
-enum RATIO1_1 = 0;
+bool validTiming(ubyte* c) => !(((c[0] == 0x01) && (c[1] == 0x01)) 
+                        || ((c[0] == 0x00) && (c[1] == 0x00)) 
+                        || ((c[0] == 0x20) && (c[1] == 0x20)));
+
+ushort hSize1(ubyte* c) => (c[0] + 31) << 3;
+ubyte ratio(ubyte* c) => (c[1] & 0xC0) >> 6;
+
+enum Ratios{
+    _1_1 = 0,
 /* EDID Ver. 1.3 redefined this */
-enum RATIO16_10 = RATIO1_1;
-enum RATIO4_3 = 1;
-enum RATIO5_4 = 2;
-enum RATIO16_9 = 3;
-enum string _VSIZE1(string x,string y,string r) = `switch(` ~ RATIO!(x) ~ `){ 
-  case RATIO1_1: ` ~ y ~ ` =  ((v.version_ > 1 || v.revision > 2) 
-		       ? (` ~ _HSIZE1!(x) ~ ` * 10) / 16 : ` ~ _HSIZE1!(x) ~ `); break; 
-  case RATIO4_3: ` ~ y ~ ` = ` ~ _HSIZE1!(x) ~ ` * 3 / 4; break; 
-  case RATIO5_4: ` ~ y ~ ` = ` ~ _HSIZE1!(x) ~ ` * 4 / 5; break; 
-  case RATIO16_9: ` ~ y ~ ` = ` ~ _HSIZE1!(x) ~ ` * 9 / 16; break; 
-  default: break;}`;
-enum string _REFRESH_R(string x) = `(` ~ x ~ `[1] & 0x3F) + 60`;
-enum _ID_LOW(string x) =  `(`~x ~ `[0])`;
-enum ID_LOW = _ID_LOW!"c";
-enum string _ID_HIGH(string x) = `(` ~ x ~ `[1] << 8)`;
-enum ID_HIGH = _ID_HIGH!("c");
-enum STD_TIMING_ID =`
-   (`~ID_LOW~` | `~ID_HIGH~`)`;
-enum string _NEXT_STD_TIMING(string x) = `(` ~ x ~ ` = (` ~ x ~ ` + STD_TIMING_INFO_LEN));`;
+    _16_10 = _1_1,
+    _4_3 = 1,
+    _5_4 = 2,
+    _16_9 = 3
+}
+
+int vSize1(ubyte* c, edid_version* v) {
+    with(Ratios) final switch(c.ratio) { 
+        case _1_1: return (v.version_ > 1 || v.revision > 2) 
+                    ? (c.hSize1 * 10 / 16) : c.hSize1;
+        case _4_3: return c.hSize1 * 3 / 4;
+        case _5_4: return c.hSize1 * 4 / 5;
+        case _16_9: return c.hSize1 * 9 / 16;
+    }
+}
+ubyte refreshR(ubyte* c) => (c[1] & 0x3F) + 60;
+ubyte idLow(ubyte* c) => c[0];
+ushort idHigh(ubyte* c) => c[1] << 8;
+ushort stdTimingId(ubyte* c) => idLow(c) | idHigh(c);
 
 /* EDID Ver. >= 1.2 */
 /**
