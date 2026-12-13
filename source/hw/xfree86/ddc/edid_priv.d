@@ -52,17 +52,9 @@ union EdidParser {
 
     EdidRec edid;
 }
-/* vendor section */
-enum VENDOR_SECTION = 8;
-enum V_MANUFACTURER = 0;
-enum V_PROD_ID = (V_MANUFACTURER + 2);
-enum V_SERIAL = (V_PROD_ID + 2);
-enum V_WEEK = (V_SERIAL + 4);
-enum V_YEAR = (V_WEEK + 1);
-enum VENDOR_LENGTH = (V_YEAR + 1);
 
 /* EDID version */
-enum VERSION_SECTION = (VENDOR_SECTION + VENDOR_LENGTH);
+enum VERSION_SECTION = (8 + 10);
 enum V_VERSION = 0;
 enum V_REVISION = (V_VERSION + 1);
 enum VERSION_LENGTH = (V_REVISION + 1);
