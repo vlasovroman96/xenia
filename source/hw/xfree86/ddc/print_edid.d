@@ -104,7 +104,7 @@ private const(char)*[7] digital_interfaces = [
 
 private void print_input_features(int scrnIndex, disp_features* c, edid_version* v)
 {
-    if (mixin(DIGITAL!("c.input_type"))) {
+    if (c.input_type) {
         xf86DrvMsg(scrnIndex, X_INFO, "Digital Display Input\n");
         if (v.revision == 2 || v.revision == 3) {
             if (c.input_dfp)

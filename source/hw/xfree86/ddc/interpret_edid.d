@@ -495,25 +495,27 @@ void get_version_section(ubyte* c, edid_version* r)
 
 void get_display_section(ubyte* c, disp_features* r, edid_version* v)
 {
-    r.input_type = mixin(_INPUT_TYPE!(GET!("D_INPUT")));
-    if (!mixin(DIGITAL!("r.input_type"))) {
-        r.input_voltage = mixin(_INPUT_VOLTAGE!(GET!("D_INPUT")));
-        r.input_setup = mixin(_SETUP!(GET!("D_INPUT")));
-        r.input_sync = mixin(_SYNC!(GET!("D_INPUT")));
+    r.input_type = c.inputType;
+    if (!r.input_type) {
+        r.input_voltage = c.inputVoltage;
+        r.input_setup = c.setup;
+        r.input_sync = c.sync;
     }
     else if (v.revision == 2 || v.revision == 3) {
-        r.input_dfp = mixin(_DFP!(GET!("D_INPUT")));
+        r.input_dfp = c.dfp;
+
     }
     else if (v.revision >= 4) {
-        r.input_bpc = mixin(_BPC!(GET!("D_INPUT")));
-        r.input_interface = mixin(_DIGITAL_INTERFACE!(GET!("D_INPUT")));
+        r.input_bpc = c.bpc;
+        r.input_interface = c.digitalInterface;
+
     }
-    r.hsize = mixin(GET!("D_HSIZE"));
-    r.vsize = mixin(GET!("D_VSIZE"));
+    r.hsize = c[D_HSIZE];
+    r.vsize = c[D_VSIZE];
     r.gamma = gamma(c[D_GAMMA]);
-    r.dpms = mixin(_DPMS!(GET!("FEAT_S")));
-    r.display_type = mixin(_DISPLAY_TYPE!(GET!("FEAT_S")));
-    r.msc = mixin(_MSC!(GET!("FEAT_S")));
+    r.dpms = c.dpms;
+    r.display_type = c.displayType;
+    r.msc = c.msc;
     r.redx = chroma(c[D_RG_LOW],c[D_REDX],6).normCIE;
     r.redy = chroma(c[D_RG_LOW],c[D_REDY],4).normCIE;
     r.greenx = chroma(c[D_RG_LOW],c[D_GREENX],2).normCIE;

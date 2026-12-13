@@ -98,17 +98,17 @@ enum string _L2(string x) = `((` ~ x ~ `[0] & 0x03) << 3) + ((` ~ x ~ `[1] & 0xE
 enum string _L3(string x) = `(` ~ x ~ `[1] & 0x1F) + cast(char)'@'`;
 
 /* extract information from display section */
-enum string _INPUT_TYPE(string x) = `((` ~ x ~ ` & 0x80) >> 7)`;
-enum string _INPUT_VOLTAGE(string x) = `((` ~ x ~ ` & 0x60) >> 5)`;
-enum string _SETUP(string x) = `((` ~ x ~ ` & 0x10) >> 4)`;
-enum string _SYNC(string x) = `(` ~ x ~ `  & 0x0F)`;
-enum string _DFP(string x) = `(` ~ x ~ ` & 0x01)`;
-enum string _BPC(string x) = `((` ~ x ~ ` & 0x70) >> 4)`;
-enum string _DIGITAL_INTERFACE(string x) = `(` ~ x ~ ` & 0x0F)`;
+ubyte inputType(ubyte* c) => (c[D_INPUT] & 0x80) >> 7;
+ubyte inputVoltage(ubyte* c) => (c[D_INPUT] & 0x60) >> 5;
+ubyte setup(ubyte* c) => (c[D_INPUT] & 0x10) >> 4;
+ubyte sync(ubyte* c) => c[D_INPUT] & 0x0F;
+bool dfp(ubyte* c) => c[D_INPUT] & 0x01;
+ubyte bpc(ubyte* c) => (c[D_INPUT] & 0x70) >> 4;
+ubyte digitalInterface(ubyte* c) => c[D_INPUT] & 0x0F;
 auto gamma(ubyte val) => val == 0xFF ? 0.0 : (val + 100.0) / 100.0;
-enum string _DPMS(string x) = `((` ~ x ~ ` & 0xE0) >> 5)`;
-enum string _DISPLAY_TYPE(string x) = `((` ~ x ~ ` & 0x18) >> 3)`;
-enum string _MSC(string x) = `(` ~ x ~ ` & 0x7)`;
+uint dpms(ubyte* c) => (c[FEAT_S] & 0xE0) >> 5;
+uint displayType(ubyte* c) => (c[FEAT_S] & 0x18) >> 3;
+uint msc(ubyte* c) => c[FEAT_S] & 0x7;
 
 /* color characteristics */
 auto chroma(uint low, uint high, uint off) => (high << 2) | ((low & (0x03 << off)) >> off);

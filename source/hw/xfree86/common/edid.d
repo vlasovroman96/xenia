@@ -22,9 +22,6 @@ public import x11.Xdefs;
 enum STD_TIMINGS = 8;
 enum DET_TIMINGS = 4;
 
-/* input type */
-enum string DIGITAL(string x) = `` ~ x ~ ``;
-
 /* Msc stuff EDID Ver > 1.1 */
 enum string PREFERRED_TIMING_MODE(string x) = `(` ~ x ~ ` & 0x2)`;
 //CVT & GTF support
