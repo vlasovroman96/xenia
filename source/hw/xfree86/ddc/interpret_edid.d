@@ -210,7 +210,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     get_version_section(block, &(m.ver));
     if (!validate_version(scrnIndex, &(m.ver)))
         goto error;
-    get_display_section(mixin(SECTION!("DISPLAY_SECTION", "block")), &m.features, &m.ver);
+    get_display_section(block, &m.features, &m.ver);
     get_established_timing_section(mixin(SECTION!("ESTABLISHED_TIMING_SECTION", "block")),
                                    &m.timings1);
     get_std_timing_section(mixin(SECTION!("STD_TIMING_SECTION", "block")), m.timings2.ptr,
@@ -489,35 +489,36 @@ void get_version_section(ubyte* c, edid_version* r)
 
 void get_display_section(ubyte* c, disp_features* r, edid_version* v)
 {
-    r.input_type = c.inputType;
+    EdidParser ep = {c[0..128]};
+    r.input_type = ep.edid.inputType;
     if (!r.input_type) {
-        r.input_voltage = c.inputVoltage;
-        r.input_setup = c.setup;
-        r.input_sync = c.sync;
+        r.input_voltage = ep.edid.inputVoltage;
+        r.input_setup = ep.edid.setup;
+        r.input_sync = ep.edid.sync;
     }
     else if (v.revision == 2 || v.revision == 3) {
-        r.input_dfp = c.dfp;
+        r.input_dfp = ep.edid.dfp;
 
     }
     else if (v.revision >= 4) {
-        r.input_bpc = c.bpc;
-        r.input_interface = c.digitalInterface;
+        r.input_bpc = ep.edid.bpc;
+        r.input_interface = ep.edid.digitalInterface;
 
     }
-    r.hsize = c[D_HSIZE];
-    r.vsize = c[D_VSIZE];
-    r.gamma = gamma(c[D_GAMMA]);
-    r.dpms = c.dpms;
-    r.display_type = c.displayType;
-    r.msc = c.msc;
-    r.redx = chroma(c[D_RG_LOW],c[D_REDX],6).normCIE;
-    r.redy = chroma(c[D_RG_LOW],c[D_REDY],4).normCIE;
-    r.greenx = chroma(c[D_RG_LOW],c[D_GREENX],2).normCIE;
-    r.greeny = chroma(c[D_RG_LOW],c[D_GREENY],0).normCIE;
-    r.bluex = chroma(c[D_BW_LOW],c[D_BLUEX],6).normCIE;
-    r.bluey = chroma(c[D_BW_LOW],c[D_BLUEY],4).normCIE;
-    r.whitex = chroma(c[D_BW_LOW],c[D_WHITEX],2).normCIE;
-    r.whitey = chroma(c[D_BW_LOW],c[D_WHITEY],0).normCIE;
+    r.hsize = ep.edid.hSize;
+    r.vsize = ep.edid.vSize;
+    r.gamma = ep.edid.gamma;
+    r.dpms = ep.edid.dpms;
+    r.display_type = ep.edid.displayType;
+    r.msc = ep.edid.msc;
+    r.redx = ep.edid.redX;
+    r.redy = ep.edid.redY;
+    r.greenx = ep.edid.greenX;
+    r.greeny = ep.edid.greenY;
+    r.bluex = ep.edid.blueX;
+    r.bluey = ep.edid.blueY;
+    r.whitex = ep.edid.whiteX;
+    r.whitey = ep.edid.whiteY;
 }
 
 void get_established_timing_section(ubyte* c, established_timings* r)

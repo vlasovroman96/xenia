@@ -28,8 +28,23 @@ struct EdidRec {
     ubyte year_;
     ubyte version_;
     ubyte revision;
+    ubyte input;
+    ubyte hSize;
+    ubyte vSize;
+    ubyte gamma_;
+    ubyte feat;
+    ubyte rgLow;
+    ubyte bwLow;
+    ubyte redX_;
+    ubyte redY_;
+    ubyte greenX_;
+    ubyte greenY_;
+    ubyte blueX_;
+    ubyte blueY_;
+    ubyte whiteX_;
+    ubyte whiteY_;
 
-    ubyte[108] data;
+    ubyte[93] data;
 
     alias data this;
 
@@ -48,6 +63,28 @@ struct EdidRec {
     uint serial() => serial_[0] + (serial_[1] << 8) + (serial_[2] << 16) + (serial_[3] << 24);
     int week() => week_ & 0xFF;
     int year() => (year_ & 0xFF) + 1990;
+
+    /* extract information from display section */
+    ubyte inputType() => (input & 0x80) >> 7;
+    ubyte inputVoltage() => (input & 0x60) >> 5;
+    ubyte setup() => (input & 0x10) >> 4;
+    ubyte sync() => input & 0x0F;
+    bool dfp() => input & 0x01;
+    ubyte bpc() => (input & 0x70) >> 4;
+    ubyte digitalInterface() => input & 0x0F;
+    float gamma() => .gamma(this.gamma_);
+    uint dpms() => (feat & 0xE0) >> 5;
+    uint displayType() => (feat & 0x18) >> 3;
+    uint msc() => feat & 0x7;
+
+    float redX() => chroma(rgLow, redX_, 6).normCIE;
+    float redY() => chroma(rgLow, redY_, 4).normCIE;
+    float greenX() => chroma(rgLow, greenX_, 2).normCIE;
+    float greenY() => chroma(rgLow, greenY_, 0).normCIE;
+    float blueX() => chroma(bwLow, blueX_, 6).normCIE;
+    float blueY() => chroma(bwLow, blueY_, 4).normCIE;
+    float whiteX() => chroma(bwLow, whiteX_, 2).normCIE;
+    float whiteY() => chroma(bwLow, whiteY_, 0).normCIE;
 }
 
 union EdidParser {
@@ -56,40 +93,15 @@ union EdidParser {
     EdidRec edid;
 }
 
-/* EDID version */
-enum VERSION_SECTION = (8 + 10);
-enum V_VERSION = 0;
-enum V_REVISION = (V_VERSION + 1);
-enum VERSION_LENGTH = (V_REVISION + 1);
-
-/* display information */
-enum DISPLAY_SECTION = (VERSION_SECTION + VERSION_LENGTH);
-enum D_INPUT = 0;
-enum D_HSIZE = (D_INPUT + 1);
-enum D_VSIZE = (D_HSIZE + 1);
-enum D_GAMMA = (D_VSIZE + 1);
-enum FEAT_S = (D_GAMMA + 1);
-enum D_RG_LOW = (FEAT_S + 1);
-enum D_BW_LOW = (D_RG_LOW + 1);
-enum D_REDX = (D_BW_LOW + 1);
-enum D_REDY = (D_REDX + 1);
-enum D_GREENX = (D_REDY + 1);
-enum D_GREENY = (D_GREENX + 1);
-enum D_BLUEX = (D_GREENY + 1);
-enum D_BLUEY = (D_BLUEX + 1);
-enum D_WHITEX = (D_BLUEY + 1);
-enum D_WHITEY = (D_WHITEX + 1);
-enum DISPLAY_LENGTH = (D_WHITEY + 1);
-
 /* supported VESA and other standard timings */
-enum ESTABLISHED_TIMING_SECTION = (DISPLAY_SECTION + DISPLAY_LENGTH);
+enum ESTABLISHED_TIMING_SECTION = (35);
 enum E_T1 = 0;
 enum E_T2 = (E_T1 + 1);
 enum E_TMANU = (E_T2 + 1);
 enum E_TIMING_LENGTH = (E_TMANU + 1);
 
 /* non predefined standard timings supported by display */
-enum STD_TIMING_SECTION = (ESTABLISHED_TIMING_SECTION + E_TIMING_LENGTH);
+enum STD_TIMING_SECTION = (38);
 enum STD_TIMING_INFO_LEN = 2;
 enum STD_TIMING_INFO_NUM = STD_TIMINGS;
 enum STD_TIMING_LENGTH = (STD_TIMING_INFO_LEN * STD_TIMING_INFO_NUM);
@@ -114,18 +126,8 @@ enum string SECTION(string x,string y) = `cast(ubyte*)(` ~ x ~ ` + ` ~ y ~ `)`;
 enum string GET_ARRAY(string y) = `(cast(ubyte*)(c + ` ~ y ~ `))`;
 enum string GET(string y) = `*cast(ubyte*)(c + ` ~ y ~ `)`;
 
-/* extract information from display section */
-ubyte inputType(ubyte* c) => (c[D_INPUT] & 0x80) >> 7;
-ubyte inputVoltage(ubyte* c) => (c[D_INPUT] & 0x60) >> 5;
-ubyte setup(ubyte* c) => (c[D_INPUT] & 0x10) >> 4;
-ubyte sync(ubyte* c) => c[D_INPUT] & 0x0F;
-bool dfp(ubyte* c) => c[D_INPUT] & 0x01;
-ubyte bpc(ubyte* c) => (c[D_INPUT] & 0x70) >> 4;
-ubyte digitalInterface(ubyte* c) => c[D_INPUT] & 0x0F;
-auto gamma(ubyte val) => val == 0xFF ? 0.0 : (val + 100.0) / 100.0;
-uint dpms(ubyte* c) => (c[FEAT_S] & 0xE0) >> 5;
-uint displayType(ubyte* c) => (c[FEAT_S] & 0x18) >> 3;
-uint msc(ubyte* c) => c[FEAT_S] & 0x7;
+//needs for get_whitepoint_section
+auto gamma(float val) => val == 0xFF ? 0.0 : (val + 100.0) / 100.0;
 
 /* color characteristics */
 auto chroma(uint low, uint high, uint off) => (high << 2) | ((low & (0x03 << off)) >> off);
