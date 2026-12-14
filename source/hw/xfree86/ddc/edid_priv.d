@@ -26,7 +26,10 @@ struct EdidRec {
     ubyte[4] serial_;
     ubyte week_;
     ubyte year_;
-    ubyte[110] data;
+    ubyte version_;
+    ubyte revision;
+
+    ubyte[108] data;
 
     alias data this;
 

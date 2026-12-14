@@ -207,7 +207,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     m.rawData = block;
 
     get_vendor_section(block, &(m.vendor_));
-    get_version_section(mixin(SECTION!("VERSION_SECTION", "block")), &((m.ver)));
+    get_version_section(block, &(m.ver));
     if (!validate_version(scrnIndex, &(m.ver)))
         goto error;
     get_display_section(mixin(SECTION!("DISPLAY_SECTION", "block")), &m.features, &m.ver);
@@ -482,8 +482,9 @@ void get_vendor_section(ubyte* c, vendor* r) {
 
 void get_version_section(ubyte* c, edid_version* r)
 {
-    r.version_ = mixin(GET!("V_VERSION"));
-    r.revision = mixin(GET!("V_REVISION"));
+    EdidParser ep = {c[0..128]};
+    r.version_ = ep.edid.version_;
+    r.revision = ep.edid.revision;
 }
 
 void get_display_section(ubyte* c, disp_features* r, edid_version* v)
