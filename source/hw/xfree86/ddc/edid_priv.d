@@ -46,8 +46,9 @@ struct EdidRec {
     ubyte t1;
     ubyte t2;
     ubyte tManu;
+    ubyte[2][8] stdTimings; 
 
-    ubyte[90] data;
+    ubyte[74] data;
 
     alias data this;
 
@@ -96,14 +97,8 @@ union EdidParser {
     EdidRec edid;
 }
 
-/* non predefined standard timings supported by display */
-enum STD_TIMING_SECTION = (38);
-enum STD_TIMING_INFO_LEN = 2;
-enum STD_TIMING_INFO_NUM = STD_TIMINGS;
-enum STD_TIMING_LENGTH = (STD_TIMING_INFO_LEN * STD_TIMING_INFO_NUM);
-
 /* detailed timing info of non standard timings */
-enum DET_TIMING_SECTION = (STD_TIMING_SECTION + STD_TIMING_LENGTH);
+enum DET_TIMING_SECTION = (54);
 enum DET_TIMING_INFO_LEN = 18;
 enum MONITOR_DESC_LEN = DET_TIMING_INFO_LEN;
 enum DET_TIMING_INFO_NUM = DET_TIMINGS;

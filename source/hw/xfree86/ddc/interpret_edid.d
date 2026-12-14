@@ -213,8 +213,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     get_display_section(block, &m.features, &m.ver);
     get_established_timing_section(block,
                                    &m.timings1);
-    get_std_timing_section(mixin(SECTION!("STD_TIMING_SECTION", "block")), m.timings2.ptr,
-                           &m.ver);
+    get_std_timing_section(block, m.timings2.ptr, &m.ver);
     get_dt_md_section(mixin(SECTION!("DET_TIMING_SECTION", "block")), &m.ver, m.det_mon.ptr);
     m.no_sections = cast(int) *cast(char*) mixin(SECTION!("NO_EDID", "block"));
 
@@ -575,19 +574,18 @@ void get_cvt_timing_section(ubyte* c, cvt_timings* r)
 
 void get_std_timing_section(ubyte* c, std_timings* r, edid_version* v)
 {
-    int i = void;
+    EdidParser ep = {c[0..128]};
 
-    for (i = 0; i < STD_TIMINGS; i++) {
-        if (c.validTiming) {
-            r[i].hsize = c.hSize1;
-            r[i].vsize = c.vSize1(v);
-            r[i].refresh = c.refreshR;
-            r[i].id = c.stdTimingId;
+    foreach (i, ref timingInfo; ep.edid.stdTimings) {
+        if (timingInfo.ptr.validTiming) {
+            r[i].hsize = timingInfo.ptr.hSize1;
+            r[i].vsize = timingInfo.ptr.vSize1(v);
+            r[i].refresh = timingInfo.ptr.refreshR;
+            r[i].id = timingInfo.ptr.stdTimingId;
         }
         else {
             r[i].hsize = r[i].vsize = r[i].refresh = r[i].id = 0;
         }
-        c += STD_TIMING_INFO_LEN;
     }
 }
 
@@ -675,7 +673,7 @@ void get_dst_timing_section(ubyte* c, std_timings* t, edid_version* v)
         t[j].vsize = c.vSize1(v);
         t[j].refresh = c.refreshR;
         t[j].id = c.stdTimingId;
-        c += STD_TIMING_INFO_LEN;
+        c += 2;
     }
 }
 
