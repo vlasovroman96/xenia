@@ -43,8 +43,11 @@ struct EdidRec {
     ubyte blueY_;
     ubyte whiteX_;
     ubyte whiteY_;
+    ubyte t1;
+    ubyte t2;
+    ubyte tManu;
 
-    ubyte[93] data;
+    ubyte[90] data;
 
     alias data this;
 
@@ -92,13 +95,6 @@ union EdidParser {
 
     EdidRec edid;
 }
-
-/* supported VESA and other standard timings */
-enum ESTABLISHED_TIMING_SECTION = (35);
-enum E_T1 = 0;
-enum E_T2 = (E_T1 + 1);
-enum E_TMANU = (E_T2 + 1);
-enum E_TIMING_LENGTH = (E_TMANU + 1);
 
 /* non predefined standard timings supported by display */
 enum STD_TIMING_SECTION = (38);

@@ -211,7 +211,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     if (!validate_version(scrnIndex, &(m.ver)))
         goto error;
     get_display_section(block, &m.features, &m.ver);
-    get_established_timing_section(mixin(SECTION!("ESTABLISHED_TIMING_SECTION", "block")),
+    get_established_timing_section(block,
                                    &m.timings1);
     get_std_timing_section(mixin(SECTION!("STD_TIMING_SECTION", "block")), m.timings2.ptr,
                            &m.ver);
@@ -523,9 +523,10 @@ void get_display_section(ubyte* c, disp_features* r, edid_version* v)
 
 void get_established_timing_section(ubyte* c, established_timings* r)
 {
-    r.t1 = mixin(GET!("E_T1"));
-    r.t2 = mixin(GET!("E_T2"));
-    r.t_manu = mixin(GET!("E_TMANU"));
+    EdidParser ep = {c[0..128]};
+    r.t1 = ep.edid.t1;
+    r.t2 = ep.edid.t2;
+    r.t_manu = ep.edid.tManu;
 }
 
 void get_cvt_timing_section(ubyte* c, cvt_timings* r)
