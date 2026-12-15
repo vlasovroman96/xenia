@@ -46,7 +46,34 @@ struct EdidRec {
     ubyte t1;
     ubyte t2;
     ubyte tManu;
-    ubyte[2][8] stdTimings; 
+
+    struct StdTiming {
+        ubyte[2] bytes;
+
+    @nogc nothrow:
+        ushort hSize1() => (bytes[0] + 31) << 3;
+        ubyte ratio() => (bytes[1] & 0xC0) >> 6;
+
+        int vSize1(edid_version* v) {
+            with(Ratios) final switch(this.ratio) { 
+                case _1_1: return (v.version_ > 1 || v.revision > 2) 
+                            ? (this.hSize1 * 10 / 16) : this.hSize1;
+                case _4_3: return this.hSize1 * 3 / 4;
+                case _5_4: return this.hSize1 * 4 / 5;
+                case _16_9: return this.hSize1 * 9 / 16;
+            }
+        }
+
+        ubyte refreshR() => (bytes[1] & 0x3F) + 60;
+        ubyte idLow() => bytes[0];
+        ushort idHigh() => bytes[1] << 8;
+        ushort stdTimingId() => idLow() | idHigh();
+        bool isValid() => !(((bytes[0] == 0x01) && (bytes[1] == 0x01)) 
+                        || ((bytes[0] == 0x00) && (bytes[1] == 0x00)) 
+                        || ((bytes[0] == 0x20) && (bytes[1] == 0x20)));
+    }
+
+    StdTiming[8] stdTimings; 
 
     /* EDID Ver. >= 1.2 */
     /**
@@ -168,15 +195,7 @@ auto gamma(float val) => val == 0xFF ? 0.0 : (val + 100.0) / 100.0;
 auto chroma(uint low, uint high, uint off) => (high << 2) | ((low & (0x03 << off)) >> off);
 auto normCIE(float x) => x / 1024.0; 
 
-/* extract information from established timing section */
-bool validTiming(ubyte* c) => !(((c[0] == 0x01) && (c[1] == 0x01)) 
-                        || ((c[0] == 0x00) && (c[1] == 0x00)) 
-                        || ((c[0] == 0x20) && (c[1] == 0x20)));
-
-ushort hSize1(ubyte* c) => (c[0] + 31) << 3;
-ubyte ratio(ubyte* c) => (c[1] & 0xC0) >> 6;
-
-enum Ratios{
+enum Ratios {
     _1_1 = 0,
 /* EDID Ver. 1.3 redefined this */
     _16_10 = _1_1,
@@ -184,20 +203,6 @@ enum Ratios{
     _5_4 = 2,
     _16_9 = 3
 }
-
-int vSize1(ubyte* c, edid_version* v) {
-    with(Ratios) final switch(c.ratio) { 
-        case _1_1: return (v.version_ > 1 || v.revision > 2) 
-                    ? (c.hSize1 * 10 / 16) : c.hSize1;
-        case _4_3: return c.hSize1 * 3 / 4;
-        case _5_4: return c.hSize1 * 4 / 5;
-        case _16_9: return c.hSize1 * 9 / 16;
-    }
-}
-ubyte refreshR(ubyte* c) => (c[1] & 0x3F) + 60;
-ubyte idLow(ubyte* c) => c[0];
-ushort idHigh(ubyte* c) => c[1] << 8;
-ushort stdTimingId(ubyte* c) => idLow(c) | idHigh(c);
 
 enum SupportedAspects {
     _4_3 =   0x80,

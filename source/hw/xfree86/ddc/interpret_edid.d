@@ -577,11 +577,11 @@ void get_std_timing_section(ubyte* c, std_timings* r, edid_version* v)
     EdidParser ep = {c[0..128]};
 
     foreach (i, ref timingInfo; ep.edid.stdTimings) {
-        if (timingInfo.ptr.validTiming) {
-            r[i].hsize = timingInfo.ptr.hSize1;
-            r[i].vsize = timingInfo.ptr.vSize1(v);
-            r[i].refresh = timingInfo.ptr.refreshR;
-            r[i].id = timingInfo.ptr.stdTimingId;
+        if (timingInfo.isValid) {
+            r[i].hsize = timingInfo.hSize1;
+            r[i].vsize = timingInfo.vSize1(v);
+            r[i].refresh = timingInfo.refreshR;
+            r[i].id = timingInfo.stdTimingId;
         }
         else {
             r[i].hsize = r[i].vsize = r[i].refresh = r[i].id = 0;
@@ -668,10 +668,11 @@ void get_dst_timing_section(ubyte* c, std_timings* t, edid_version* v)
 
     c = c + 5;
     for (j = 0; j < 5; j++) {
-        t[j].hsize = c.hSize1;
-        t[j].vsize = c.vSize1(v);
-        t[j].refresh = c.refreshR;
-        t[j].id = c.stdTimingId;
+        auto te = cast(EdidRec.StdTiming*)c;
+        t[j].hsize = te.hSize1;
+        t[j].vsize = te.vSize1(v);
+        t[j].refresh = te.refreshR;
+        t[j].id = te.stdTimingId;
         c += 2;
     }
 }
