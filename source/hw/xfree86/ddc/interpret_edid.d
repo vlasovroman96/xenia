@@ -211,7 +211,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     parser.parseVersion(m.ver);
     if (!validate_version(scrnIndex, &(m.ver)))
         goto error;
-    get_display_section(block, &m.features, &m.ver);
+    parser.parseDisplay(m.features, m.ver);
     get_established_timing_section(block,
                                    &m.timings1);
     get_std_timing_section(block, m.timings2.ptr, &m.ver);
@@ -467,40 +467,6 @@ cea_data_block* xf86MonitorFindHDMIBlock(xf86MonPtr mon)
 xf86MonPtr xf86InterpretEEDID(int scrnIndex, ubyte* block)
 {
     return xf86InterpretEDID(scrnIndex, block);
-}
-
-void get_display_section(ubyte* c, disp_features* r, edid_version* v)
-{
-    EdidParser ep = {c[0..128]};
-    r.input_type = ep.edid.inputType;
-    if (!r.input_type) {
-        r.input_voltage = ep.edid.inputVoltage;
-        r.input_setup = ep.edid.setup;
-        r.input_sync = ep.edid.sync;
-    }
-    else if (v.revision == 2 || v.revision == 3) {
-        r.input_dfp = ep.edid.dfp;
-
-    }
-    else if (v.revision >= 4) {
-        r.input_bpc = ep.edid.bpc;
-        r.input_interface = ep.edid.digitalInterface;
-
-    }
-    r.hsize = ep.edid.hSize;
-    r.vsize = ep.edid.vSize;
-    r.gamma = ep.edid.gamma;
-    r.dpms = ep.edid.dpms;
-    r.display_type = ep.edid.displayType;
-    r.msc = ep.edid.msc;
-    r.redx = ep.edid.redX;
-    r.redy = ep.edid.redY;
-    r.greenx = ep.edid.greenX;
-    r.greeny = ep.edid.greenY;
-    r.bluex = ep.edid.blueX;
-    r.bluey = ep.edid.blueY;
-    r.whitex = ep.edid.whiteX;
-    r.whitey = ep.edid.whiteY;
 }
 
 void get_established_timing_section(ubyte* c, established_timings* r)

@@ -196,6 +196,38 @@ union EdidParser {
         v.version_ = edid.version_;
         v.revision = edid.revision;
     }
+
+    void parseDisplay(ref disp_features f, ref edid_version v) {
+        f.input_type = edid.inputType;
+        if (!f.input_type) {
+            f.input_voltage = edid.inputVoltage;
+            f.input_setup = edid.setup;
+            f.input_sync = edid.sync;
+        }
+        else if (v.revision == 2 || v.revision == 3) {
+            f.input_dfp = edid.dfp;
+
+        }
+        else if (v.revision >= 4) {
+            f.input_bpc = edid.bpc;
+            f.input_interface = edid.digitalInterface;
+
+        }
+        f.hsize = edid.hSize;
+        f.vsize = edid.vSize;
+        f.gamma = edid.gamma;
+        f.dpms = edid.dpms;
+        f.display_type = edid.displayType;
+        f.msc = edid.msc;
+        f.redx = edid.redX;
+        f.redy = edid.redY;
+        f.greenx = edid.greenX;
+        f.greeny = edid.greenY;
+        f.bluex = edid.blueX;
+        f.bluey = edid.blueY;
+        f.whitex = edid.whiteX;
+        f.whitey = edid.whiteY;
+    }
 }
 
 //needs for get_whitepoint_section
