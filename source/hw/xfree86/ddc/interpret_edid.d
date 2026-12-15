@@ -786,3 +786,11 @@ Bool gtf_supported(xf86MonPtr mon)
 
     return False;
 }
+
+bool xf86Monitor_gtf_supported(xf86MonPtr monitor)
+{
+    if (!monitor)
+        return false;
+
+    return gtfSupported(monitor.features.msc);
+}
