@@ -231,26 +231,26 @@ auto whiteX_Add(ubyte* c, uint off) => chroma(c[off], c[off + 1], 2).normCIE;
 auto whiteY_Add(ubyte* c, uint off) => chroma(c[off], c[off + 2], 0).normCIE;
 
 struct cea_speaker_block {
-    ubyte FLR;/*:1 !!*/
-    ubyte LFE;/*:1 !!*/
-    ubyte FC;/*:1 !!*/
-    ubyte RLR;/*:1 !!*/
-    ubyte RC;/*:1 !!*/
-    ubyte FLRC;/*:1 !!*/
-    ubyte RLRC;/*:1 !!*/
-    ubyte FLRW;/*:1 !!*/
-    ubyte FLRH;/*:1 !!*/
-    ubyte TC;/*:1 !!*/
-    ubyte FCH;/*:1 !!*/
-    ubyte Resv;/*:5 !!*/
+    ubyte FLR : 1;
+    ubyte LFE : 1;
+    ubyte FC : 1;
+    ubyte RLR : 1;
+    ubyte RC : 1;
+    ubyte FLRC : 1;
+    ubyte RLRC : 1;
+    ubyte FLRW : 1;
+    ubyte FLRH : 1;
+    ubyte TC : 1;
+    ubyte FCH : 1;
+    ubyte Resv : 5;
     ubyte ResvByte;
 }
 
 struct cea_vendor_block_hdmi {
-    ubyte portB;/*:4 !!*/
-    ubyte portA;/*:4 !!*/
-    ubyte portD;/*:4 !!*/
-    ubyte portC;/*:4 !!*/
+    ubyte portB : 4;
+    ubyte portA : 4;
+    ubyte portD : 4;
+    ubyte portC : 4;
     ubyte support_flags;
     ubyte max_tmds_clock;
     ubyte latency_present;
@@ -281,8 +281,8 @@ struct cea_audio_block {
 }
 
 struct cea_data_block {
-    ubyte len;/*:5 !!*/
-    ubyte tag;/*:3 !!*/
+    ubyte len : 5;
+    ubyte tag : 3;
     union _U {
         cea_video_block video;
         cea_audio_block audio;
