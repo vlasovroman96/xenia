@@ -191,6 +191,11 @@ union EdidParser {
         r.week = edid.week;
         r.year = edid.year;
     }
+
+    void parseVersion(ref edid_version v) {
+        v.version_ = edid.version_;
+        v.revision = edid.revision;
+    }
 }
 
 //needs for get_whitepoint_section
