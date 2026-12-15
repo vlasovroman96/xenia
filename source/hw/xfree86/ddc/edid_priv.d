@@ -104,10 +104,10 @@ struct EdidRec {
         int sync_t() => (md[17] & 0x18) >> 3;
         int misc() => (md[17] & 0x06) >> 1;
         auto supportedAspects() => md[14]; 
-        ubyte preferedAspects() => (md[AspectBlankingOff] & 0xe0) >> 5;
-        ubyte supportedBlanking() => (md[AspectBlankingOff] & 0x18) >> 3;
-        ubyte supportedScaling() => (md[SupportedScalingOff] & 0xF0) >> 4;
-        auto preferredRefresh() => md[PreferredRefreshOff];
+        ubyte preferedAspects() => (md[15] & 0xe0) >> 5;
+        ubyte supportedBlanking() => (md[15] & 0x18) >> 3;
+        ubyte supportedScaling() => (md[16] & 0xF0) >> 4;
+        auto preferredRefresh() => md[17];
 
         int minVOffset() => (!!(dt[4] & 0x01)) * 255;
         int maxVOffset() => (!!(dt[4] & 0x02)) * 255;
@@ -207,7 +207,6 @@ enum SupportedAspects {
     _15_9 =  0x08
 }
 
-enum AspectBlankingOff = 15;
 enum PreferedAspects {
     _4_3 =   0,
     _16_9 =  1,
@@ -221,15 +220,12 @@ enum CvtType {
     Reduced = 1 << 1
 }
 
-enum SupportedScalingOff = 16;
 enum ScalingHVMask {
     VStretch = 1 << 0,
     VShrink = 1 << 1,
     HStretch = 1 << 2,
     HShrink = 1 << 3
 }
-
-enum PreferredRefreshOff = 17;
 
 auto whiteX_Add(ubyte* c, uint off) => chroma(c[off], c[off + 1], 2).normCIE;
 auto whiteY_Add(ubyte* c, uint off) => chroma(c[off], c[off + 2], 0).normCIE;
