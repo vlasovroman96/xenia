@@ -11,12 +11,8 @@ extern(C): __gshared:
  *
  * Copyright 1998 by Egbert Eich <Egbert.Eich@Physik.TU-Darmstadt.DE>
  */
-
  
 import hw.xfree86.common.edid;
-
-/* read complete EDID record */
-enum EDID1_LEN = 128;
 
 struct EdidRec {
     /* header: 0x00 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0x00  */
@@ -112,7 +108,6 @@ struct EdidRec {
         ubyte supportedBlanking() => (md[AspectBlankingOff] & 0x18) >> 3;
         ubyte supportedScaling() => (md[SupportedScalingOff] & 0xF0) >> 4;
         auto preferredRefresh() => md[PreferredRefreshOff];
-
 
         int minVOffset() => (!!(dt[4] & 0x01)) * 255;
         int maxVOffset() => (!!(dt[4] & 0x02)) * 255;
@@ -220,7 +215,6 @@ enum PreferedAspects {
     _5_4 =   3,
     _15_9 =  4
 }
-
 
 enum CvtType {
     Standard = 1 << 0,

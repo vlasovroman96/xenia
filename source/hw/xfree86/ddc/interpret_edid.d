@@ -247,7 +247,7 @@ xf86MonPtr xf86InterpretEDID(int scrnIndex, ubyte* block)
     if (!block)
         return null;
 
-    return parseEDID(scrnIndex, block, EDID1_LEN, false);
+    return parseEDID(scrnIndex, block, EdidRec.sizeof, false);
 }
 
 int get_cea_detail_timing(ubyte* blk, xf86MonPtr mon, detailed_monitor_section* det_mon)
@@ -294,7 +294,7 @@ void xf86ForEachDetailedBlock(xf86MonPtr mon, handle_detailed_fn fn, void* data)
         fn(mon.det_mon.ptr + i, data);
 
     for (i = 0; i < mon.no_sections; i++) {
-        ext = mon.rawData + EDID1_LEN * (i + 1);
+        ext = mon.rawData + EdidRec.sizeof * (i + 1);
         switch (ext[EXT_TAG]) {
         case CEA_EXT:
             handle_cea_detail_block(ext, mon, fn, data);
@@ -362,7 +362,7 @@ void xf86ForEachVideoBlock(xf86MonPtr mon, handle_video_fn fn, void* data)
         return;
 
     for (i = 0; i < mon.no_sections; i++) {
-        ext = mon.rawData + EDID1_LEN * (i + 1);
+        ext = mon.rawData + EdidRec.sizeof * (i + 1);
         switch (ext[EXT_TAG]) {
         case CEA_EXT:
             handle_cea_video_block(ext, fn, data);
@@ -420,7 +420,7 @@ void cea_for_each_db(xf86MonPtr mon, handle_cea_db_fn fn, void* data)
         int start = void, end = void, offset = void;
         ubyte* ext = void;
 
-        ext = mon.rawData + EDID1_LEN * (i + 1);
+        ext = mon.rawData + EdidRec.sizeof * (i + 1);
         if (ext[EXT_TAG] != CEA_EXT)
             continue;
 
