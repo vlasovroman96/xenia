@@ -206,7 +206,8 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     m.scrnIndex = scrnIndex;
     m.rawData = block;
 
-    get_vendor_section(block, &(m.vendor_));
+    EdidParser parser = {block[0..128]};
+    parser.parseVendor(m.vendor_);
     get_version_section(block, &(m.ver));
     if (!validate_version(scrnIndex, &(m.ver)))
         goto error;
@@ -466,17 +467,6 @@ cea_data_block* xf86MonitorFindHDMIBlock(xf86MonPtr mon)
 xf86MonPtr xf86InterpretEEDID(int scrnIndex, ubyte* block)
 {
     return xf86InterpretEDID(scrnIndex, block);
-}
-
-@trusted
-void get_vendor_section(ubyte* c, vendor* r) {
-    EdidParser ep = {c[0..128]};
-
-    r.name = ep.edid.name;
-    r.prod_id = ep.edid.prodId;
-    r.serial = ep.edid.serial;
-    r.week = ep.edid.week;
-    r.year = ep.edid.year;
 }
 
 void get_version_section(ubyte* c, edid_version* r)

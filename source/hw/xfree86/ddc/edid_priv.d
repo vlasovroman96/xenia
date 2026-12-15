@@ -182,6 +182,15 @@ union EdidParser {
     ubyte[128] data;
 
     EdidRec edid;
+
+@nogc nothrow:
+    void parseVendor(ref vendor r) {
+        r.name = edid.name;
+        r.prod_id = edid.prodId;
+        r.serial = edid.serial;
+        r.week = edid.week;
+        r.year = edid.year;
+    }
 }
 
 //needs for get_whitepoint_section
