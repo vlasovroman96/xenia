@@ -260,8 +260,8 @@ int get_cea_detail_timing(ubyte* blk, xf86MonPtr mon, detailed_monitor_section* 
     if (dt_offset < CEA_EXT_MIN_DATA_OFFSET)
         return dt_num;
 
-    for (; dt_offset < (CEA_EXT_MAX_DATA_OFFSET - DET_TIMING_INFO_LEN) &&
-        dt_num < CEA_EXT_DET_TIMING_NUM; dt_offset += DET_TIMING_INFO_LEN) {
+    for (; dt_offset < (CEA_EXT_MAX_DATA_OFFSET - EdidRec.DetBlock.sizeof) &&
+        dt_num < CEA_EXT_DET_TIMING_NUM; dt_offset += EdidRec.DetBlock.sizeof) {
         auto block = cast(EdidRec.DetBlock*)(blk + dt_offset);
         fetch_detailed_block(*block, &mon.ver, det_mon + dt_num);
         dt_num = dt_num + 1;

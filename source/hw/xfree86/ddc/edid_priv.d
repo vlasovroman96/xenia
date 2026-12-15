@@ -161,26 +161,6 @@ union EdidParser {
     EdidRec edid;
 }
 
-/* detailed timing info of non standard timings */
-enum DET_TIMING_SECTION = (54);
-enum DET_TIMING_INFO_LEN = 18;
-enum MONITOR_DESC_LEN = DET_TIMING_INFO_LEN;
-enum DET_TIMING_INFO_NUM = DET_TIMINGS;
-enum DET_TIMING_LENGTH = (DET_TIMING_INFO_LEN * DET_TIMING_INFO_NUM);
-
-/* number of EDID sections to follow */
-enum NO_EDID = (DET_TIMING_SECTION + DET_TIMING_LENGTH);
-/* one byte checksum */
-enum CHECKSUM = (NO_EDID + 1);
-
-static if ((CHECKSUM != (EDID1_LEN - 1))) {
-static assert(0, "EDID1 length != 128!");
-}
-
-enum string SECTION(string x,string y) = `cast(ubyte*)(` ~ x ~ ` + ` ~ y ~ `)`;
-enum string GET_ARRAY(string y) = `(cast(ubyte*)(c + ` ~ y ~ `))`;
-enum string GET(string y) = `*cast(ubyte*)(c + ` ~ y ~ `)`;
-
 //needs for get_whitepoint_section
 auto gamma(float val) => val == 0xFF ? 0.0 : (val + 100.0) / 100.0;
 
