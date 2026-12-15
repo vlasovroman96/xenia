@@ -48,9 +48,73 @@ struct EdidRec {
     ubyte tManu;
     ubyte[2][8] stdTimings; 
 
-    ubyte[74] data;
+    /* EDID Ver. >= 1.2 */
+    /**
+     * Returns true if the pointer is the start of a monitor descriptor block
+     * instead of a detailed timing descriptor.
+     *
+     * Checking the reserved pad fields for zeroes fails on some monitors with
+     * broken empty ASCII strings.  Only the first two bytes are reliable.
+     */
+    union DetBlock {
+        ubyte[18] md;
+        ubyte[18] dt;
+@nogc nothrow:
+        MonitorDescType getMonitorDescType() => cast(MonitorDescType)md[3];
+        bool isMonitorDesc() => (md[0] == 0) && (md[1] == 0);
+        int pixelClock() => (md[0] + (md[1] << 8)) * 10_000;
+        int hActive() => md[2] + ((md[4] & 0xF0) << 4);
+        int hBlank() => md[3] + ((md[4] & 0x0F) << 8);
+        int vActive() => md[5] + ((md[7] & 0xF0) << 4);
+        int vBlank() => md[6] + ((md[7] & 0x0F) << 8);
+        int hSyncOff() => md[8] + ((md[11] & 0xC0) << 2);
+        int hSyncWidth() => md[9] + ((md[11] & 0x30) << 4);
+        int vSyncOff() => (md[10] >> 0x04) + ((md[11] & 0x0C) << 2);
+        int vSyncWidth() => (md[10] & 0x0F) + ((md[11] & 0x03) << 4);
+        int hSizeMd() => md[12] + ((md[14] & 0xF0) << 4);
+        int vSizeMd() => md[13] + ((md[14] & 0x0F) << 8);
+        int hBorder() => md[15];
+        int vBorder() => md[16];
+        int interlaced() => (md[17] & 0x80) >> 7;
+        int stereo() => (md[17] & 0x60) >> 5;
+        int stereo1() => (md[17] & 0x1);
+        int sync_t() => (md[17] & 0x18) >> 3;
+        int misc() => (md[17] & 0x06) >> 1;
+        auto supportedAspects() => md[14]; 
+        ubyte preferedAspects() => (md[AspectBlankingOff] & 0xe0) >> 5;
+        ubyte supportedBlanking() => (md[AspectBlankingOff] & 0x18) >> 3;
+        ubyte supportedScaling() => (md[SupportedScalingOff] & 0xF0) >> 4;
+        auto preferredRefresh() => md[PreferredRefreshOff];
 
-    alias data this;
+
+        int minVOffset() => (!!(dt[4] & 0x01)) * 255;
+        int maxVOffset() => (!!(dt[4] & 0x02)) * 255;
+        int minHOffset() => (!!(dt[4] & 0x04)) * 255;
+        int maxHOffset() => (!!(dt[4] & 0x08)) * 255;
+
+        int minV() => dt[5] + minVOffset();
+        int maxV() => dt[6] + maxVOffset();
+        int minH() => dt[7] + minHOffset();
+        int maxH() => dt[8] + maxHOffset();
+        ubyte maxClock() => dt[9];
+        bool have2NdGtf() => dt[10] == 0x02;
+        int f2NdGtf() => dt[12] << 1;
+        int c2NdGtf() => dt[13] / 2;
+        int m2NdGtf() => dt[14] + (dt[15] << 8);
+        ubyte k2NdGtf() => dt[16];
+        int j2NdGtf() => dt[17] / 2;
+        bool haveCvt() => dt[10] == 0x04;
+        int maxClockKhz() => (maxClock() * 10_000) - (dt[12] >> 2) * 250;
+        auto maxWidth() =>
+            (dt[13] == 0) ? 0 : (dt[13] + ((dt[12] & 0x03) << 8)) << 3;
+
+        
+    }
+
+    DetBlock[4] detBlocks;
+
+    ubyte extensionCount;
+    ubyte checksum;
 
 @nogc nothrow:
     /* extract information from vendor section */
@@ -155,58 +219,6 @@ ubyte idLow(ubyte* c) => c[0];
 ushort idHigh(ubyte* c) => c[1] << 8;
 ushort stdTimingId(ubyte* c) => idLow(c) | idHigh(c);
 
-/* EDID Ver. >= 1.2 */
-/**
- * Returns true if the pointer is the start of a monitor descriptor block
- * instead of a detailed timing descriptor.
- *
- * Checking the reserved pad fields for zeroes fails on some monitors with
- * broken empty ASCII strings.  Only the first two bytes are reliable.
- */
-bool isMonitorDesc(ubyte* c) => (c[0] == 0) && (c[1] == 0);
-int pixelClock(ubyte* c) => (c[0] + (c[1] << 8)) * 10_000;
-int hActive(ubyte* c) => c[2] + ((c[4] & 0xF0) << 4);
-int hBlank(ubyte* c) => c[3] + ((c[4] & 0x0F) << 8);
-int vActive(ubyte* c) => c[5] + ((c[7] & 0xF0) << 4);
-int vBlank(ubyte* c) => c[6] + ((c[7] & 0x0F) << 8);
-int hSyncOff(ubyte* c) => c[8] + ((c[11] & 0xC0) << 2);
-int hSyncWidth(ubyte* c) => c[9] + ((c[11] & 0x30) << 4);
-int vSyncOff(ubyte* c) => (c[10] >> 0x04) + ((c[11] & 0x0C) << 2);
-int vSyncWidth(ubyte* c) => (c[10] & 0x0F) + ((c[11] & 0x03) << 4);
-int hSize(ubyte* c) => c[12] + ((c[14] & 0xF0) << 4);
-int vSize(ubyte* c) => c[13] + ((c[14] & 0x0F) << 8);
-int hBorder(ubyte* c) => c[15];
-int vBorder(ubyte* c) => c[16];
-int interlaced(ubyte* c) => (c[17] & 0x80) >> 7;
-int stereo(ubyte* c) => (c[17] & 0x60) >> 5;
-int stereo1(ubyte* c) => (c[17] & 0x1);
-int sync_t(ubyte* c) => (c[17] & 0x18) >> 3;
-int misc(ubyte* c) => (c[17] & 0x06) >> 1;
-
-MonitorDescType getMonitorDescType(ubyte* c) => cast(MonitorDescType)c[3];
-
-int minVOffset(ubyte* c) => (!!(c[4] & 0x01)) * 255;
-int maxVOffset(ubyte* c) => (!!(c[4] & 0x02)) * 255;
-int minHOffset(ubyte* c) => (!!(c[4] & 0x04)) * 255;
-int maxHOffset(ubyte* c) => (!!(c[4] & 0x08)) * 255;
-
-int minV(ubyte* c) => c[5] + minVOffset(c);
-int maxV(ubyte* c) => c[6] + maxVOffset(c);
-int minH(ubyte* c) => c[7] + minHOffset(c);
-int maxH(ubyte* c) => c[8] + maxHOffset(c);
-ubyte maxClock(ubyte* c) => c[9];
-bool have2NdGtf(ubyte* c) => c[10] == 0x02;
-int f2NdGtf(ubyte* c) => c[12] << 1;
-int c2NdGtf(ubyte* c) => c[13] / 2;
-int m2NdGtf(ubyte* c) => c[14] + (c[15] << 8);
-ubyte k2NdGtf(ubyte* c) => c[16];
-int j2NdGtf(ubyte* c) => c[17] / 2;
-bool haveCvt(ubyte* c) => c[10] == 0x04;
-int maxClockKhz(ubyte* c) => (maxClock(c) * 10_000) - (c[12] >> 2) * 250;
-auto maxWidth(ubyte* c) =>
-    (c[13] == 0) ? 0 : (c[13] + ((c[12] & 0x03) << 8)) << 3;
-
-auto supportedAspects(ubyte* c) => c[14]; 
 enum SupportedAspects {
     _4_3 =   0x80,
     _16_9 =  0x40,
@@ -216,7 +228,6 @@ enum SupportedAspects {
 }
 
 enum AspectBlankingOff = 15;
-ubyte preferedAspects(ubyte* c) => (c[AspectBlankingOff] & 0xe0) >> 5;
 enum PreferedAspects {
     _4_3 =   0,
     _16_9 =  1,
@@ -225,7 +236,6 @@ enum PreferedAspects {
     _15_9 =  4
 }
 
-ubyte supportedBlanking(ubyte* c) => (c[AspectBlankingOff] & 0x18) >> 3;
 
 enum CvtType {
     Standard = 1 << 0,
@@ -233,7 +243,6 @@ enum CvtType {
 }
 
 enum SupportedScalingOff = 16;
-ubyte supportedScaling(ubyte* c) => (c[SupportedScalingOff] & 0xF0) >> 4;
 enum ScalingHVMask {
     VStretch = 1 << 0,
     VShrink = 1 << 1,
@@ -242,7 +251,6 @@ enum ScalingHVMask {
 }
 
 enum PreferredRefreshOff = 17;
-auto preferredRefresh(ubyte* c) => c[PreferredRefreshOff];
 
 auto whiteX_Add(ubyte* c, uint off) => chroma(c[off], c[off + 1], 2).normCIE;
 auto whiteY_Add(ubyte* c, uint off) => chroma(c[off], c[off + 2], 0).normCIE;
