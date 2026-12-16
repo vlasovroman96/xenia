@@ -213,7 +213,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
         goto error;
     parser.parseDisplay(m.features, m.ver);
     parser.parseEstablishedTimings(m.timings1);
-    get_std_timing_section(block, m.timings2.ptr, &m.ver);
+    parser.parseStdTimings(m.timings2.ptr, &m.ver);
     get_dt_md_section(block, &m.ver, m.det_mon.ptr);
     m.no_sections = block[127];
 
@@ -509,23 +509,6 @@ void get_cvt_timing_section(ubyte* c, cvt_timings* r)
             return;
         }
         c += 3;
-    }
-}
-
-void get_std_timing_section(ubyte* c, std_timings* r, edid_version* v)
-{
-    EdidParser ep = {c[0..128]};
-
-    foreach (i, ref timingInfo; ep.edid.stdTimings) {
-        if (timingInfo.isValid) {
-            r[i].hsize = timingInfo.hSize1;
-            r[i].vsize = timingInfo.vSize1(v);
-            r[i].refresh = timingInfo.refreshR;
-            r[i].id = timingInfo.stdTimingId;
-        }
-        else {
-            r[i].hsize = r[i].vsize = r[i].refresh = r[i].id = 0;
-        }
     }
 }
 

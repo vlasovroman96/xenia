@@ -234,6 +234,20 @@ union EdidParser {
         r.t2 = edid.t2;
         r.t_manu = edid.tManu;
     }
+
+    void parseStdTimings(std_timings* r, edid_version* v) {
+        foreach (i, ref timingInfo; edid.stdTimings) {
+            if (timingInfo.isValid) {
+                r[i].hsize = timingInfo.hSize1;
+                r[i].vsize = timingInfo.vSize1(v);
+                r[i].refresh = timingInfo.refreshR;
+                r[i].id = timingInfo.stdTimingId;
+            }
+            else {
+                r[i].hsize = r[i].vsize = r[i].refresh = r[i].id = 0;
+            }
+        }
+    }
 }
 
 //needs for get_whitepoint_section
