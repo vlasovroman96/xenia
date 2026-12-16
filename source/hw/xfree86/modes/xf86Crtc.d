@@ -1626,7 +1626,7 @@ private void handle_detailed_monrec(detailed_monitor_section* det_mon, void* dat
 
     p = cast(det_monrec_parameter*) data;
 
-    if (det_mon.type == DS_RANGES) {
+    if (det_mon.type == MonitorDescType.MonitorRanges) {
         monitor_ranges* ranges = &det_mon.section.ranges;
 
         if (p.set_hsync && ranges.max_h) {
@@ -1733,7 +1733,7 @@ void xf86ProbeOutputModes(ScrnInfoPtr scrn, int maxX, int maxY)
 
         if (edid_monitor) {
             det_monrec_parameter p = void;
-            cea_data_block* hdmi_db = void;
+            CEADataBlock* hdmi_db = void;
 
             /* if display is not continuous-frequency, don't add default modes */
             if (!gtf_supported(edid_monitor))
@@ -3147,7 +3147,7 @@ private void handle_detailed_physical_size(detailed_monitor_section* det_mon, vo
     xf86DetTimingApplyQuirks(det_mon, p.quirks,
                              p.output.MonInfo.features.hsize,
                              p.output.MonInfo.features.vsize);
-    if (det_mon.type == DT &&
+    if (det_mon.type == MonitorDescType.DetailedTimings &&
         det_mon.section.d_timings.h_size != 0 &&
         det_mon.section.d_timings.v_size != 0) {
         /* some sanity checking for aspect ratio:

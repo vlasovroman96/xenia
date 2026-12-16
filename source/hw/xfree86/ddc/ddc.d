@@ -81,7 +81,7 @@ enum RETRIES = 4;
 
 enum HEADER = 6;
 enum BITS_PER_BYTE = 9;
-enum NUM = BITS_PER_BYTE*EDID1_LEN;
+enum NUM = BITS_PER_BYTE * EdidRec.sizeof;
 
 enum DDCOpts {
     DDCOPT_NODDC1,
@@ -131,7 +131,7 @@ private ubyte* find_header(ubyte* block)
     ubyte[8] header = [ 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00 ];
 
     ptr = block;
-    end = block + EDID1_LEN;
+    end = block + EdidRec.sizeof;
     while (ptr < end) {
         int i = void;
 
@@ -159,12 +159,12 @@ private ubyte* resort(ubyte* s_block)
     s_ptr = find_header(s_block);
     if (!s_ptr)
         return null;
-    s_end = s_block + EDID1_LEN;
+    s_end = s_block + EdidRec.sizeof;
 
-    ubyte* d_new = cast(ubyte*) calloc(1, EDID1_LEN);
+    ubyte* d_new = cast(ubyte*) calloc(1, EdidRec.sizeof);
     if (!d_new)
         return null;
-    d_end = d_new + EDID1_LEN;
+    d_end = d_new + EdidRec.sizeof;
 
     for (d_ptr = d_new; d_ptr < d_end; d_ptr++) {
         tmp = *(s_ptr++);
@@ -212,11 +212,11 @@ private ubyte* GetEDID_DDC1(uint* s_ptr)
         return null;
     s_end = s_ptr + NUM;
     s_pos = s_ptr + s_start;
-    d_block = cast(ubyte*) calloc(1, EDID1_LEN);
+    d_block = cast(ubyte*) calloc(1, EdidRec.sizeof);
     if (!d_block)
         return null;
     d_pos = d_block;
-    for (i = 0; i < EDID1_LEN; i++) {
+    for (i = 0; i < EdidRec.sizeof; i++) {
         for (j = 0; j < 8; j++) {
             *d_pos <<= 1;
             if (*s_pos) {
@@ -232,7 +232,7 @@ private ubyte* GetEDID_DDC1(uint* s_ptr)
         d_pos++;
     }
     free(s_ptr);
-    if (d_block && DDC_checksum(d_block, EDID1_LEN)) {
+    if (d_block && DDC_checksum(d_block, EdidRec.sizeof)) {
         free(d_block);
         return null;
     }
@@ -433,10 +433,10 @@ private Bool DDC2Read(I2CDevPtr dev, int block, ubyte* R_Buffer)
             }
         }
 
-        W_Buffer[0] = (block & 0x01) * EDID1_LEN;
+        W_Buffer[0] = (block & 0x01) * EdidRec.sizeof;
 
-        if (xf86I2CWriteRead(dev, W_Buffer.ptr, 1, R_Buffer, EDID1_LEN)) {
-            if (!DDC_checksum(R_Buffer, EDID1_LEN))
+        if (xf86I2CWriteRead(dev, W_Buffer.ptr, 1, R_Buffer, EdidRec.sizeof)) {
+            if (!DDC_checksum(R_Buffer, EdidRec.sizeof))
                 return True;
         }
     }
@@ -481,7 +481,7 @@ xf86MonPtr xf86DoEEDID(ScrnInfoPtr pScrn, I2CBusPtr pBus, Bool complete)
     if (((dev = DDC2Init(pBus)) is null))
         return null;
 
-    EDID_block = cast(ubyte*) calloc(1, EDID1_LEN);
+    EDID_block = cast(ubyte*) calloc(1, EdidRec.sizeof);
     if (!EDID_block)
         return null;
 
@@ -489,10 +489,10 @@ xf86MonPtr xf86DoEEDID(ScrnInfoPtr pScrn, I2CBusPtr pBus, Bool complete)
         int i = void, n = EDID_block[0x7e];
 
         if (complete && n) {
-            EDID_block = cast(ubyte*)reallocarray(EDID_block, 1 + n, EDID1_LEN);
+            EDID_block = cast(ubyte*)reallocarray(EDID_block, 1 + n, EdidRec.sizeof);
 
             for (i = 0; i < n; i++)
-                DDC2Read(dev, i + 1, EDID_block + (EDID1_LEN * (1 + i)));
+                DDC2Read(dev, i + 1, EDID_block + (EdidRec.sizeof * (1 + i)));
         }
 
         tmp = xf86InterpretEEDID(pScrn.scrnIndex, EDID_block);

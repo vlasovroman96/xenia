@@ -22,12 +22,69 @@ public import x11.Xdefs;
 enum STD_TIMINGS = 8;
 enum DET_TIMINGS = 4;
 
-/* input type */
-enum string DIGITAL(string x) = `` ~ x ~ ``;
-
 /* Msc stuff EDID Ver > 1.1 */
 enum string PREFERRED_TIMING_MODE(string x) = `(` ~ x ~ ` & 0x2)`;
-enum string GTF_SUPPORTED(string x) = `(` ~ x ~ ` & 0x1)`;
+//CVT & GTF support
+bool timingSupported(uint bits) => bits & 0x1;
+alias cvtSupported = timingSupported;
+alias gtfSupported = timingSupported;
+
+enum Ratios {
+    _1_1 = 0,
+/* EDID Ver. 1.3 redefined this */
+    _16_10 = _1_1,
+    _4_3 = 1,
+    _5_4 = 2,
+    _16_9 = 3
+}
+
+enum SupportedAspects {
+    _4_3 =   0x80,
+    _16_9 =  0x40,
+    _16_10 = 0x20,
+    _5_4 =   0x10,
+    _15_9 =  0x08
+}
+
+enum PreferedAspects {
+    _4_3 =   0,
+    _16_9 =  1,
+    _16_10 = 2,
+    _5_4 =   3,
+    _15_9 =  4
+}
+
+enum CvtType {
+    Standard = 1 << 0,
+    Reduced = 1 << 1
+}
+
+enum ScalingHVMask {
+    VStretch = 1 << 0,
+    VShrink = 1 << 1,
+    HStretch = 1 << 2,
+    HShrink = 1 << 3
+}
+
+/* display type, analog */
+enum DisplayType {
+    Mono,
+    RGB,
+    MultiColor
+}
+
+/* display color encodings, digital */
+enum DisplayColor: ubyte {
+    YCRCB444,
+    YCRCB422
+}
+
+/* DPMS features */
+enum DPMSFeatures : ubyte {
+    Off = 1 << 0,
+    Suspend = 1 << 1,
+    Standby = 1 << 2
+}
 
 struct vendor {
     char[4] name = 0;
@@ -101,20 +158,22 @@ struct detailed_timings {
     uint stereo_1 : 1;
 }
 
-enum DT = 0;
-enum DS_SERIAL = 0xFF;
-enum DS_ASCII_STR = 0xFE;
-enum DS_NAME = 0xFC;
-enum DS_RANGES = 0xFD;
-enum DS_WHITE_P = 0xFB;
-enum DS_STD_TIMINGS = 0xFA;
-enum DS_CMD = 0xF9;
-enum DS_CVT = 0xF8;
-enum DS_EST_III = 0xF7;
-enum DS_DUMMY = 0x10;
-enum DS_UNKOWN = 0x100         /* type is an int */;
-enum DS_VENDOR = 0x101;
-enum DS_VENDOR_MAX = 0X110;
+enum MonitorDescType : int {
+    DetailedTimings = 0x00,
+    AddDummy = 0x10,
+    AddEstTimings = 0xF7,
+    Cvt3ByteData,
+    ColorManagementData,
+    AddStdTimings,
+    AddColorPoint,
+    MonitorName,
+    MonitorRanges,
+    AsciiStr,
+    SerialNumber,
+    Unknown = 0x100,
+    Vendor = 0x101,
+    VendorMax= 0x110
+}
 
 /*
  * Display range limit Descriptor of EDID version1, reversion 4
@@ -144,10 +203,10 @@ struct monitor_ranges {
     int gtf_2nd_j;
     int max_clock_khz;
     int maxwidth;               /* in pixels */
-    char supported_aspect = 0;
-    char preferred_aspect = 0;
-    char supported_blanking = 0;
-    char supported_scaling = 0;
+    ubyte supported_aspect = 0;
+    ubyte preferred_aspect = 0;
+    ubyte supported_blanking = 0;
+    ubyte supported_scaling = 0;
     int preferred_refresh;      /* in hz */
     DR_timing_flags display_range_timing_flags;
 }
@@ -173,7 +232,7 @@ struct cvt_timings {
  * literally like serial and friends.
  */
 struct detailed_monitor_section {
-    int type;
+    MonitorDescType type;
     union _Section {
         detailed_timings d_timings;      /* 56 */
         ubyte[13] serial;
@@ -212,13 +271,3 @@ struct _Xf86Monitor {
 alias xf86MonPtr = xf86Monitor*;
 
 // xf86MonPtr ConfiguredMonitor;
-
-/*
- * check whether monitor supports Generalized Timing Formula
- *
- * @param  monitor the monitor information structure to check
- * @return true if GTF is supported by the monitor
- */
-bool xf86Monitor_gtf_supported(xf86MonPtr monitor);
-
-                          /* _EDID_H_ */

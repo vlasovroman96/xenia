@@ -43,20 +43,6 @@ import core.stdc.stdlib;
 import dix.globals;
 import os.os;
 
-/* display type, analog */
-enum DISP_MONO = 0;
-enum DISP_RGB = 1;
-enum DISP_MULTCOLOR = 2;
-
-/* display color encodings, digital */
-enum DISP_YCRCB444 = 0x01;
-enum DISP_YCRCB422 = 0x02;
-
-/* DPMS features */
-enum string DPMS_STANDBY(string x) = `(` ~ x ~ ` & 0x04)`;
-enum string DPMS_SUSPEND(string x) = `(` ~ x ~ ` & 0x02)`;
-enum string DPMS_OFF(string x) = `(` ~ x ~ ` & 0x01)`;
-
 /* input voltage level */
 enum V070 = 0                  /* 0.700V/0.300V */;
 enum V071 = 1                  /* 0.714V/0.286V */;
@@ -104,7 +90,7 @@ private const(char)*[7] digital_interfaces = [
 
 private void print_input_features(int scrnIndex, disp_features* c, edid_version* v)
 {
-    if (mixin(DIGITAL!("c.input_type"))) {
+    if (c.input_type) {
         xf86DrvMsg(scrnIndex, X_INFO, "Digital Display Input\n");
         if (v.revision == 2 || v.revision == 3) {
             if (c.input_dfp)
@@ -165,24 +151,24 @@ private void print_dpms_features(int scrnIndex, disp_features* c, edid_version* 
 {
     if (c.dpms) {
         xf86DrvMsg(scrnIndex, X_INFO, "DPMS capabilities:");
-        if (mixin(DPMS_STANDBY!(`c.dpms`)))
+        if (c.dpms & DPMSFeatures.Standby)
             xf86ErrorF(" StandBy");
-        if (mixin(DPMS_SUSPEND!(`c.dpms`)))
+        if (c.dpms & DPMSFeatures.Suspend)
             xf86ErrorF(" Suspend");
-        if (mixin(DPMS_OFF!(`c.dpms`)))
+        if (c.dpms & DPMSFeatures.Off)
             xf86ErrorF(" Off");
     }
     else
         xf86DrvMsg(scrnIndex, X_INFO, "No DPMS capabilities specified");
     if (!c.input_type) {       /* analog */
         switch (c.display_type) {
-        case DISP_MONO:
+        case DisplayType.Mono:
             xf86ErrorF("; Monochrome/GrayScale Display\n");
             break;
-        case DISP_RGB:
+        case DisplayType.RGB:
             xf86ErrorF("; RGB/Color Display\n");
             break;
-        case DISP_MULTCOLOR:
+        case DisplayType.MultiColor:
             xf86ErrorF("; Non RGB Multicolor Display\n");
             break;
         default:
@@ -196,8 +182,8 @@ private void print_dpms_features(int scrnIndex, disp_features* c, edid_version* 
         xf86ErrorF("\n");
         xf86DrvMsg(scrnIndex, X_INFO, "Supported color encodings: "
                    ~ "RGB 4:4:4 %s%s\n",
-                   enc & DISP_YCRCB444 ? "YCrCb 4:4:4 ".ptr : "",
-                   enc & DISP_YCRCB422 ? "YCrCb 4:2:2".ptr : "");
+                   enc & DisplayColor.YCRCB444 ? "YCrCb 4:4:4 ".ptr : "",
+                   enc & DisplayColor.YCRCB422 ? "YCrCb 4:2:2".ptr : "");
     }
 
     if (mixin(STD_COLOR_SPACE!(`c.msc`)))
@@ -414,22 +400,22 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
     xf86DetTimingApplyQuirks(det_mon, p.quirks,
                              p.m.features.hsize, p.m.features.vsize);
 
-    switch (det_mon.type) {
-    case DT:
+    with(MonitorDescType) switch (det_mon.type) {
+    case DetailedTimings:
         print_detailed_timings(scrnIndex, &det_mon.section.d_timings);
         break;
-    case DS_SERIAL:
+    case SerialNumber:
         xf86DrvMsg(scrnIndex, X_INFO, "Serial No: %s\n",
                    det_mon.section.serial.ptr);
         break;
-    case DS_ASCII_STR:
+    case AsciiStr:
         xf86DrvMsg(scrnIndex, X_INFO, " %s\n", det_mon.section.ascii_data.ptr);
         break;
-    case DS_NAME:
+    case MonitorName:
         xf86DrvMsg(scrnIndex, X_INFO, "Monitor name: %s\n",
                    det_mon.section.name.ptr);
         break;
-    case DS_RANGES:
+    case MonitorRanges:
     {
         monitor_ranges* r = &det_mon.section.ranges;
 
@@ -442,41 +428,41 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                 xf86DrvMsg(scrnIndex, X_INFO, "Maximum pixel width: %d\n",
                            r.maxwidth);
             xf86DrvMsg(scrnIndex, X_INFO, "Supported aspect ratios:");
-            if (r.supported_aspect & SUPPORTED_ASPECT_4_3)
+            if (r.supported_aspect & SupportedAspects._4_3)
                 xf86ErrorF(" 4:3%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_4_3 ? "*".ptr : "".ptr);
-            if (r.supported_aspect & SUPPORTED_ASPECT_16_9)
+                           PreferedAspects._4_3 ? "*".ptr : "".ptr);
+            if (r.supported_aspect & SupportedAspects._16_9)
                 xf86ErrorF(" 16:9%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_16_9 ? "*".ptr : "".ptr);
-            if (r.supported_aspect & SUPPORTED_ASPECT_16_10)
+                           PreferedAspects._16_9 ? "*".ptr : "".ptr);
+            if (r.supported_aspect & SupportedAspects._16_10)
                 xf86ErrorF(" 16:10%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_16_10 ? "*".ptr : "".ptr);
-            if (r.supported_aspect & SUPPORTED_ASPECT_5_4)
+                           PreferedAspects._16_10 ? "*".ptr : "".ptr);
+            if (r.supported_aspect & SupportedAspects._5_4)
                 xf86ErrorF(" 5:4%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_5_4 ? "*".ptr : "".ptr);
-            if (r.supported_aspect & SUPPORTED_ASPECT_15_9)
+                           PreferedAspects._5_4 ? "*".ptr : "".ptr);
+            if (r.supported_aspect & SupportedAspects._15_9)
                 xf86ErrorF(" 15:9%s",
                            r.preferred_aspect ==
-                           PREFERRED_ASPECT_15_9 ? "*".ptr : "".ptr);
+                           PreferedAspects._15_9 ? "*".ptr : "".ptr);
             xf86ErrorF("\n");
             xf86DrvMsg(scrnIndex, X_INFO, "Supported blankings:");
-            if (r.supported_blanking & CVT_STANDARD)
+            if (r.supported_blanking & CvtType.Standard)
                 xf86ErrorF(" standard");
-            if (r.supported_blanking & CVT_REDUCED)
+            if (r.supported_blanking & CvtType.Reduced)
                 xf86ErrorF(" reduced");
             xf86ErrorF("\n");
             xf86DrvMsg(scrnIndex, X_INFO, "Supported scalings:");
-            if (r.supported_scaling & SCALING_HSHRINK)
+            if (r.supported_scaling & ScalingHVMask.HShrink)
                 xf86ErrorF(" hshrink");
-            if (r.supported_scaling & SCALING_HSTRETCH)
+            if (r.supported_scaling & ScalingHVMask.HStretch)
                 xf86ErrorF(" hstretch");
-            if (r.supported_scaling & SCALING_VSHRINK)
+            if (r.supported_scaling & ScalingHVMask.VShrink)
                 xf86ErrorF(" vshrink");
-            if (r.supported_scaling & SCALING_VSTRETCH)
+            if (r.supported_scaling & ScalingHVMask.VStretch)
                 xf86ErrorF(" vstretch");
             xf86ErrorF("\n");
             if (r.preferred_refresh)
@@ -498,7 +484,7 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                        r.gtf_2nd_c, r.gtf_2nd_m, r.gtf_2nd_k, r.gtf_2nd_j);
         break;
     }
-    case DS_STD_TIMINGS:
+    case AddStdTimings:
         for (j = 0; j < 5; j++)
             xf86DrvMsg(scrnIndex, X_INFO,
                        "#%i: hsize: %i  vsize %i  refresh: %i  "
@@ -507,7 +493,7 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                        det_mon.section.std_t[j].refresh,
                        det_mon.section.std_t[j].id);
         break;
-    case DS_WHITE_P:
+    case AddColorPoint:
         for (j = 0; j < 2; j++)
             if (det_mon.section.wp[j].index != 0)
                 xf86DrvMsg(scrnIndex, X_INFO,
@@ -517,25 +503,25 @@ private void handle_detailed_print(detailed_monitor_section* det_mon, void* data
                            det_mon.section.wp[j].white_y,
                            det_mon.section.wp[j].white_gamma);
         break;
-    case DS_CMD:
+    case ColorManagementData:
         xf86DrvMsg(scrnIndex, X_INFO, "Color management data: (not decoded)\n");
         break;
-    case DS_CVT:
+    case Cvt3ByteData:
         xf86DrvMsg(scrnIndex, X_INFO, "CVT 3-byte-code modes:\n");
         print_cvt_timings(scrnIndex, det_mon.section.cvt.ptr);
         break;
-    case DS_EST_III:
+    case AddEstTimings:
         xf86DrvMsg(scrnIndex, X_INFO,
                    "Established timings III: (not decoded)\n");
         break;
-    case DS_DUMMY:
+    case AddDummy:
     default:
         break;
     }
-    if (det_mon.type >= DS_VENDOR && det_mon.type <= DS_VENDOR_MAX) {
+    if (det_mon.type >= MonitorDescType.Vendor && det_mon.type <= MonitorDescType.VendorMax) {
         xf86DrvMsg(scrnIndex, X_INFO,
                    "Unknown vendor-specific block %x\n",
-                   det_mon.type - DS_VENDOR);
+                   det_mon.type - MonitorDescType.Vendor);
     }
 
     p.index = p.index + 1;
