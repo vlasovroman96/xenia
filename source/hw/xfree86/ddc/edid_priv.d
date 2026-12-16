@@ -304,7 +304,7 @@ struct EdidRec {
 }
 
 union EdidParser {
-    ubyte[128] data;
+    ubyte[] data;
 
     EdidRec edid;
 

@@ -206,7 +206,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     m.scrnIndex = scrnIndex;
     m.rawData = block;
 
-    EdidParser parser = {block[0..128]};
+    EdidParser parser = {block[0..size]};
     parser.parseVendor(m.vendor_);
     parser.parseVersion(m.ver);
     if (!validate_version(scrnIndex, &(m.ver)))
