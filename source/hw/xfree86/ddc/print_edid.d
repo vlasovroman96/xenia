@@ -55,13 +55,13 @@ enum DisplayColor: ubyte {
     YCRCB444,
     YCRCB422
 }
-// enum DISP_YCRCB444 = 0x01;
-// enum DISP_YCRCB422 = 0x02;
 
 /* DPMS features */
-enum string DPMS_STANDBY(string x) = `(` ~ x ~ ` & 0x04)`;
-enum string DPMS_SUSPEND(string x) = `(` ~ x ~ ` & 0x02)`;
-enum string DPMS_OFF(string x) = `(` ~ x ~ ` & 0x01)`;
+enum DPMSFeatures : ubyte {
+    Off = 1 << 0,
+    Suspend = 1 << 1,
+    Standby = 1 << 2
+}
 
 /* input voltage level */
 enum V070 = 0                  /* 0.700V/0.300V */;
@@ -171,11 +171,11 @@ private void print_dpms_features(int scrnIndex, disp_features* c, edid_version* 
 {
     if (c.dpms) {
         xf86DrvMsg(scrnIndex, X_INFO, "DPMS capabilities:");
-        if (mixin(DPMS_STANDBY!(`c.dpms`)))
+        if (c.dpms & DPMSFeatures.Standby)
             xf86ErrorF(" StandBy");
-        if (mixin(DPMS_SUSPEND!(`c.dpms`)))
+        if (c.dpms & DPMSFeatures.Suspend)
             xf86ErrorF(" Suspend");
-        if (mixin(DPMS_OFF!(`c.dpms`)))
+        if (c.dpms & DPMSFeatures.Off)
             xf86ErrorF(" Off");
     }
     else
