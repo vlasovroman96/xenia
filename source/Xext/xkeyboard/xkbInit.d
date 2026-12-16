@@ -596,7 +596,7 @@ private Bool InitKeyboardDeviceStructInternal(DeviceIntPtr dev, XkbRMLVOSet* rml
     if (xkb.max_key_code == 0)
         xkb.max_key_code = 255;
 
-    i = mixin(XkbNumKeys!("xkb")) / 3 + 1;
+    i = xkb.getKeyNum!int() / 3 + 1;
     if (XkbAllocClientMap(xkb, XkbAllClientInfoMask, 0) != Success)
         goto unwind_desc;
     if (XkbAllocServerMap(xkb, XkbAllServerInfoMask, i) != Success)
@@ -615,7 +615,7 @@ private Bool InitKeyboardDeviceStructInternal(DeviceIntPtr dev, XkbRMLVOSet* rml
 
     XkbInitOverlayState(xkbi);
 
-    XkbUpdateActions(dev, xkb.min_key_code, cast(ubyte)mixin(XkbNumKeys!("xkb")), &changes,
+    XkbUpdateActions(dev, xkb.min_key_code, xkb.getKeyNum(), &changes,
                      &check, &cause);
 
     if (!dev.focus)

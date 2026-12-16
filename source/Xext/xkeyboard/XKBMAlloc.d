@@ -96,7 +96,8 @@ int XkbAllocClientMap(XkbDescPtr xkb, uint which, uint nTotalTypes)
         }
     }
     if (which & XkbKeySymsMask) {
-        int nKeys = mixin(XkbNumKeys!("xkb"));
+        int nKeys = xkb.getKeyNum();
+
 
         if (map.syms is null) {
             map.size_syms = cast(ushort)((nKeys * 15) / 10);

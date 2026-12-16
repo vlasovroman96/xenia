@@ -1501,7 +1501,7 @@ int ProcXkbGetMap(ClientPtr client)
         reply.nTypes = stuff.nTypes;
     }
 
-    int numKeys = mixin(XkbNumKeys!("xkb"));
+    int numKeys = xkb.getKeyNum!int();
     if (stuff.full & XkbKeySymsMask) {
         reply.firstKeySym = xkb.min_key_code;
         reply.nKeySyms = cast(ubyte)numKeys;
@@ -3034,7 +3034,7 @@ private int _XkbSetCompatMap(ClientPtr client, DeviceIntPtr dev, xkbSetCompatMap
         XkbEventCauseRec cause = { 0 };
 
         mixin(XkbSetCauseXkbReq!(`&cause`, `X_kbSetCompatMap`, `client`));
-        XkbUpdateActions(dev, xkb.min_key_code, cast(ubyte)mixin(XkbNumKeys!("xkb")), &change,
+        XkbUpdateActions(dev, xkb.min_key_code, xkb.getKeyNum(), &change,
                          &check, &cause);
         if (check)
             XkbCheckSecondaryEffects(xkbi, check, &change, &cause);
@@ -3809,7 +3809,7 @@ int ProcXkbGetNames(ClientPtr client)
         which: stuff.which,
         nTypes: xkb.map.num_types,
         firstKey: xkb.min_key_code,
-        nKeys: cast(ubyte)mixin(XkbNumKeys!("xkb")),
+        nKeys: xkb.getKeyNum(),
         nKeyAliases: xkb.names ? xkb.names.num_key_aliases : 0,
         nRadioGroups: cast(ubyte)(xkb.names ? xkb.names.num_rg : 0)
     };
@@ -5715,7 +5715,7 @@ int ProcXkbGetKbdByName(ClientPtr client)
             ((reported & XkbGBN_SymbolsMask) && (new_.compat))) {
             XkbChangesRec changes = { 0 };
             XkbUpdateDescActions(new_,
-                                 new_.min_key_code,cast(ubyte) mixin(XkbNumKeys!("new_")), &changes);
+                                 new_.min_key_code, new_.getKeyNum(), &changes);
         }
 
         if (new_.map is null)
@@ -5735,7 +5735,7 @@ int ProcXkbGetKbdByName(ClientPtr client)
             if (reported & XkbGBN_ClientSymbolsMask) {
                 mrep.present |= (XkbKeySymsMask | XkbModifierMapMask);
                 mrep.firstKeySym = mrep.firstModMapKey = new_.min_key_code;
-                mrep.nKeySyms = mrep.nModMapKeys = cast(ubyte)mixin(XkbNumKeys!("new_"));
+                mrep.nKeySyms = mrep.nModMapKeys = new_.getKeyNum();
             }
             if (reported & XkbGBN_ServerSymbolsMask) {
                 mrep.present |= XkbAllServerInfoMask;
@@ -5743,9 +5743,9 @@ int ProcXkbGetKbdByName(ClientPtr client)
                 mrep.firstKeyAct = mrep.firstKeyBehavior =
                     mrep.firstKeyExplicit = new_.min_key_code;
                 mrep.nKeyActs = mrep.nKeyBehaviors =
-                    mrep.nKeyExplicit = cast(ubyte)mixin(XkbNumKeys!("new_"));
+                    mrep.nKeyExplicit = new_.getKeyNum();
                 mrep.firstVModMapKey = new_.min_key_code;
-                mrep.nVModMapKeys = cast(ubyte)mixin(XkbNumKeys!("new_"));
+                mrep.nVModMapKeys = new_.getKeyNum();
             }
             XkbComputeGetMapReplySize(new_, &mrep);
         }
@@ -5782,7 +5782,7 @@ int ProcXkbGetKbdByName(ClientPtr client)
             if (reported & XkbGBN_KeyNamesMask) {
                 nrep.which |= XkbKeyNamesMask;
                 nrep.firstKey = new_.min_key_code;
-                nrep.nKeys = cast(ubyte)mixin(XkbNumKeys!("new_"));
+                nrep.nKeys = new_.getKeyNum();
                 nrep.nKeyAliases = new_.names.num_key_aliases;
                 if (nrep.nKeyAliases)
                     nrep.which |= XkbKeyAliasesMask;

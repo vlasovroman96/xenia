@@ -522,6 +522,9 @@ struct _XkbDesc {
     XkbNamesPtr names;
     XkbCompatMapPtr compat;
     XkbGeometryPtr geom;
+
+@nogc nothrow:
+    T getKeyNum(T = ubyte)() => cast(T)(this.max_key_code - this.min_key_code + 1);
 }alias XkbDescRec = _XkbDesc;
 alias XkbDescPtr = _XkbDesc*;
 
@@ -549,8 +552,6 @@ enum string	XkbKeyNumActions(string d, string k) = `(` ~ XkbKeyHasActions!(`(` ~
 enum string	XkbKeyActionsPtr(string d, string k) = `(` ~ XkbSMKeyActionsPtr!(`(` ~ d ~ `).server`, `(` ~ k ~ `)`) ~ `)`;
 enum string	XkbKeycodeInRange(string d, string k) = `((` ~ k ~ `) >= (` ~ d ~ `).min_key_code && 
 				 (` ~ k ~ `) <= (` ~ d ~ `).max_key_code)`;
-enum string	XkbNumKeys(string d) = `((` ~ d ~ `).max_key_code-(` ~ d ~ `).min_key_code+1)`;
-
         /*
          * The following structures can be used to track changes
          * to a keyboard device
@@ -696,9 +697,9 @@ struct _XkbDeviceInfo {
 }alias XkbDeviceInfoRec = _XkbDeviceInfo;
 alias XkbDeviceInfoPtr = _XkbDeviceInfo*;
 
-enum string	XkbXI_DevHasBtnActs(string d) = `((` ~ d ~ `).num_btns > 0 && (` ~ d ~ `).btn_acts)`;
-enum string	XkbXI_LegalDevBtn(string d,string b) = `(` ~ XkbXI_DevHasBtnActs!(d) ~ ` && (` ~ b ~ `) < (` ~ d ~ `).num_btns)`;
-enum string	XkbXI_DevHasLeds(string d) = `((` ~ d ~ `).num_leds > 0 && (` ~ d ~ `).leds)`;
+// enum string	XkbXI_DevHasBtnActs(string d) = `((` ~ d ~ `).num_btns > 0 && (` ~ d ~ `).btn_acts)`;
+// enum string	XkbXI_LegalDevBtn(string d,string b) = `(` ~ XkbXI_DevHasBtnActs!(d) ~ ` && (` ~ b ~ `) < (` ~ d ~ `).num_btns)`;
+// enum string	XkbXI_DevHasLeds(string d) = `((` ~ d ~ `).num_leds > 0 && (` ~ d ~ `).leds)`;
 
 struct _XkbDeviceLedChanges {
     ushort led_class;
