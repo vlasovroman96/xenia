@@ -73,20 +73,6 @@ struct cea_ext_body {
     cea_data_block data_collection;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void find_ranges_section(detailed_monitor_section* det, void* ranges)
 {
     if (det.type == MonitorDescType.MonitorRanges && det.section.ranges.max_clock)
