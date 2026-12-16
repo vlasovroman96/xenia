@@ -14,6 +14,7 @@ extern(C): __gshared:
  
 import hw.xfree86.common.edid;
 public import hw.xfree86.ddc.cea;
+import interpret_edid;
 
 struct EdidRec {
     /* header: 0x00 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0x00  */
@@ -68,6 +69,13 @@ struct EdidRec {
         bool isValid() => !(((bytes[0] == 0x01) && (bytes[1] == 0x01)) 
                         || ((bytes[0] == 0x00) && (bytes[1] == 0x00)) 
                         || ((bytes[0] == 0x20) && (bytes[1] == 0x20)));
+
+        void fillStdTimings(std_timings* t, edid_version* v) {
+            t.hsize = this.hSize1;
+            t.vsize = this.vSize1(v);
+            t.refresh = this.refreshR;
+            t.id = this.stdTimingId;
+        }
     }
 
     StdTiming[8] stdTimings; 
@@ -176,6 +184,78 @@ struct EdidRec {
             wp[1].white_y = md.ptr.whiteY_Add(12);
             wp[0].white_gamma = md[9].gamma;
             wp[1].white_gamma = md[14].gamma;
+        }
+
+        void getDetailedTimings(detailed_timings* r) {
+            r.clock = this.pixelClock;
+            r.h_active = this.hActive;
+            r.h_blanking = this.hBlank;
+            r.v_active = this.vActive;
+            r.v_blanking = this.vBlank;
+            r.h_sync_off = this.hSyncOff;
+            r.h_sync_width = this.hSyncWidth;
+            r.v_sync_off = this.vSyncOff;
+            r.v_sync_width = this.vSyncWidth;
+            r.h_size = this.hSizeMd;
+            r.v_size = this.vSizeMd;
+            r.h_border = this.hBorder;
+            r.v_border = this.vBorder;
+            r.interlaced = this.interlaced;
+            r.stereo = this.stereo;
+            r.stereo_1 = this.stereo1;
+            r.sync = this.sync_t;
+            r.misc = this.misc;
+        }
+
+        void fetchDetailedBlock(detailed_monitor_section* det_mon, edid_version* ver) {
+            const(ubyte)[18] empty_block;
+            if (ver.version_ == 1 && ver.revision >= 1 && this.isMonitorDesc) {
+                MonitorDescType dt = this.getMonitorDescType;
+                if( dt == MonitorDescType.AddDummy || dt >= MonitorDescType.AddEstTimings) {
+                    det_mon.type = dt;
+
+                    with(MonitorDescType) switch(dt) {
+                    case SerialNumber:
+                        copy_string(this.md.ptr, det_mon.section.serial.ptr);
+                        break;
+                    case AsciiStr:
+                        copy_string(this.md.ptr, det_mon.section.ascii_data.ptr);
+                        break;
+                    case MonitorRanges:
+                        this.getMonitorRanges(&det_mon.section.ranges);
+                        break;
+                    case MonitorName:
+                        copy_string(this.md.ptr, det_mon.section.name.ptr);
+                        break;
+                    case AddColorPoint:
+                        this.getWhitePoints(det_mon.section.wp.ptr);
+                        break;
+                    case AddStdTimings:
+                        get_dst_timing_section(this.md.ptr, det_mon.section.std_t.ptr, ver);
+                        break;
+                    case Cvt3ByteData:
+                        get_cvt_timing_section(this.md.ptr, det_mon.section.cvt.ptr);
+                        break;
+                    case AddEstTimings:
+                        // memcpy(det_mon.section.est_iii.ptr, this.md.ptr + 6, 6);
+                        det_mon.section.est_iii[] = md[6..12];
+                        break;
+                    case AddDummy, ColorManagementData:
+                        break;
+                    default: break;
+                    }
+                }
+                else {
+                    det_mon.type = MonitorDescType.Unknown;
+                }
+                if (this.md[3] <= 0x0F && this.md[] != empty_block[]) {
+                    det_mon.type = cast(MonitorDescType)(MonitorDescType.Vendor + this.md[3]);
+                }
+            }
+            else {
+                det_mon.type = MonitorDescType.DetailedTimings;
+                this.getDetailedTimings(&det_mon.section.d_timings);
+            }
         }
     }
 
@@ -291,6 +371,12 @@ union EdidParser {
             else {
                 r[i].hsize = r[i].vsize = r[i].refresh = r[i].id = 0;
             }
+        }
+    }
+
+    void parseDetailedSection(detailed_monitor_section* det_mon, edid_version* ver) {
+        foreach(i, detBlock; edid.detBlocks) {
+            detBlock.fetchDetailedBlock(det_mon + i, ver);
         }
     }
 }

@@ -214,7 +214,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     parser.parseDisplay(m.features, m.ver);
     parser.parseEstablishedTimings(m.timings1);
     parser.parseStdTimings(m.timings2.ptr, &m.ver);
-    get_dt_md_section(block, &m.ver, m.det_mon.ptr);
+    parser.parseDetailedSection(m.det_mon.ptr, &m.ver);
     m.no_sections = block[127];
 
     handle_edid_quirks(m);
@@ -263,7 +263,7 @@ int get_cea_detail_timing(ubyte* blk, xf86MonPtr mon, detailed_monitor_section* 
     for (; dt_offset < (CEA_EXT_MAX_DATA_OFFSET - EdidRec.DetBlock.sizeof) &&
         dt_num < CEA_EXT_DET_TIMING_NUM; dt_offset += EdidRec.DetBlock.sizeof) {
         auto block = cast(EdidRec.DetBlock*)(blk + dt_offset);
-        fetch_detailed_block(*block, &mon.ver, det_mon + dt_num);
+        block.fetchDetailedBlock(det_mon + dt_num, &mon.ver);
         dt_num = dt_num + 1;
     }
 
@@ -512,67 +512,6 @@ void get_cvt_timing_section(ubyte* c, cvt_timings* r)
     }
 }
 
-const(ubyte)[18] empty_block;
-
-void fetch_detailed_block(ref EdidRec.DetBlock block, edid_version* ver, detailed_monitor_section* det_mon)
-{
-    if (ver.version_ == 1 && ver.revision >= 1 && block.isMonitorDesc) {
-        MonitorDescType dt = block.getMonitorDescType;
-        if( dt == MonitorDescType.AddDummy || dt >= MonitorDescType.AddEstTimings) {
-            det_mon.type = dt;
-
-            with(MonitorDescType) switch(dt) {
-            case SerialNumber:
-                copy_string(block.md.ptr, det_mon.section.serial.ptr);
-                break;
-            case AsciiStr:
-                copy_string(block.md.ptr, det_mon.section.ascii_data.ptr);
-                break;
-            case MonitorRanges:
-                block.getMonitorRanges(&det_mon.section.ranges);
-                break;
-            case MonitorName:
-                copy_string(block.md.ptr, det_mon.section.name.ptr);
-                break;
-            case AddColorPoint:
-                block.getWhitePoints(det_mon.section.wp.ptr);
-                break;
-            case AddStdTimings:
-                get_dst_timing_section(block.md.ptr, det_mon.section.std_t.ptr, ver);
-                break;
-            case Cvt3ByteData:
-                get_cvt_timing_section(block.md.ptr, det_mon.section.cvt.ptr);
-                break;
-            case AddEstTimings:
-                memcpy(det_mon.section.est_iii.ptr, block.md.ptr + 6, 6);
-                break;
-            case AddDummy, ColorManagementData:
-                break;
-            default: break;
-            }
-        }
-        else {
-            det_mon.type = MonitorDescType.Unknown;
-        }
-        if (block.md[3] <= 0x0F && memcmp(block.md.ptr, empty_block.ptr, empty_block.sizeof)) {
-            det_mon.type = cast(MonitorDescType)(MonitorDescType.Vendor + block.md[3]);
-        }
-    }
-    else {
-        det_mon.type = MonitorDescType.DetailedTimings;
-        get_detailed_timing_section(block, &det_mon.section.d_timings);
-    }
-}
-
-void get_dt_md_section(ubyte* c, edid_version* ver, detailed_monitor_section* det_mon)
-{
-    EdidParser ep = {c[0..128]};
-
-    foreach(i, detBlock; ep.edid.detBlocks) {
-        fetch_detailed_block(detBlock, ver, det_mon + i);
-    }
-}
-
 void copy_string(ubyte* c, ubyte* s)
 {
     int i = void;
@@ -587,88 +526,11 @@ void copy_string(ubyte* c, ubyte* s)
 
 void get_dst_timing_section(ubyte* c, std_timings* t, edid_version* v)
 {
-    int j = void;
-
     c = c + 5;
-    for (j = 0; j < 5; j++) {
-        auto te = cast(EdidRec.StdTiming*)c;
-        t[j].hsize = te.hSize1;
-        t[j].vsize = te.vSize1(v);
-        t[j].refresh = te.refreshR;
-        t[j].id = te.stdTimingId;
-        c += 2;
+    auto timings = *cast(EdidRec.StdTiming[5]*)c;
+    foreach(j, timing; timings) {
+        timing.fillStdTimings(&t[j], v);
     }
-}
-
-// void get_monitor_ranges(ref EdidRec.DetBlock block, monitor_ranges* r)
-// {
-//     r.min_v = block.minV;
-//     r.max_v = block.maxV;
-//     r.min_h = block.minH;
-//     r.max_h = block.maxH;
-//     r.max_clock = 0;
-//     if (block.maxClock != 0xff)      /* is specified? */
-//         r.max_clock = block.maxClock * 10 + 5;
-
-//     r.display_range_timing_flags = cast(DR_timing_flags)block.dt[10];
-
-//     if (block.have2NdGtf) {
-//         r.gtf_2nd_f = block.f2NdGtf;
-//         r.gtf_2nd_c = block.c2NdGtf;
-//         r.gtf_2nd_m = block.m2NdGtf;
-//         r.gtf_2nd_k = block.k2NdGtf;
-//         r.gtf_2nd_j = block.j2NdGtf;
-//     }
-//     else {
-//         r.gtf_2nd_f = 0;
-//     }
-//     if (block.haveCvt) {
-//         r.max_clock_khz = block.maxClockKhz;
-//         r.max_clock = r.max_clock_khz / 1000;
-//         r.maxwidth = block.maxWidth;
-//         r.supported_aspect = block.supportedAspects;
-//         r.preferred_aspect = block.preferedAspects;
-//         r.supported_blanking = block.supportedBlanking;
-//         r.supported_scaling = block.supportedScaling;
-//         r.preferred_refresh = block.preferredRefresh;
-//     }
-//     else {
-//         r.max_clock_khz = 0;
-//     }
-// }
-
-// void get_whitepoint_section(ubyte* c, whitePoints* wp)
-// {
-//     wp[0].index = c[5];
-//     wp[1].index = c[10];
-//     wp[0].white_x = c.whiteX_Add(6);
-//     wp[0].white_y = c.whiteY_Add(6);
-//     wp[1].white_x = c.whiteX_Add(12);
-//     wp[1].white_y = c.whiteY_Add(12);
-//     wp[0].white_gamma = c[9].gamma;
-//     wp[1].white_gamma = c[14].gamma;
-// }
-
-void get_detailed_timing_section(ref EdidRec.DetBlock block, detailed_timings* r)
-{
-    r.clock = block.pixelClock;
-    r.h_active = block.hActive;
-    r.h_blanking = block.hBlank;
-    r.v_active = block.vActive;
-    r.v_blanking = block.vBlank;
-    r.h_sync_off = block.hSyncOff;
-    r.h_sync_width = block.hSyncWidth;
-    r.v_sync_off = block.vSyncOff;
-    r.v_sync_width = block.vSyncWidth;
-    r.h_size = block.hSizeMd;
-    r.v_size = block.vSizeMd;
-    r.h_border = block.hBorder;
-    r.v_border = block.vBorder;
-    r.interlaced = block.interlaced;
-    r.stereo = block.stereo;
-    r.stereo_1 = block.stereo1;
-    r.sync = block.sync_t;
-    r.misc = block.misc;
 }
 
 enum MAX_EDID_MINOR = 4;
