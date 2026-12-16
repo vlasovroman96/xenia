@@ -51,8 +51,12 @@ enum DisplayType {
 }
 
 /* display color encodings, digital */
-enum DISP_YCRCB444 = 0x01;
-enum DISP_YCRCB422 = 0x02;
+enum DisplayColor: ubyte {
+    YCRCB444,
+    YCRCB422
+}
+// enum DISP_YCRCB444 = 0x01;
+// enum DISP_YCRCB422 = 0x02;
 
 /* DPMS features */
 enum string DPMS_STANDBY(string x) = `(` ~ x ~ ` & 0x04)`;
@@ -198,8 +202,8 @@ private void print_dpms_features(int scrnIndex, disp_features* c, edid_version* 
         xf86ErrorF("\n");
         xf86DrvMsg(scrnIndex, X_INFO, "Supported color encodings: "
                    ~ "RGB 4:4:4 %s%s\n",
-                   enc & DISP_YCRCB444 ? "YCrCb 4:4:4 ".ptr : "",
-                   enc & DISP_YCRCB422 ? "YCrCb 4:2:2".ptr : "");
+                   enc & DisplayColor.YCRCB444 ? "YCrCb 4:4:4 ".ptr : "",
+                   enc & DisplayColor.YCRCB422 ? "YCrCb 4:2:2".ptr : "");
     }
 
     if (mixin(STD_COLOR_SPACE!(`c.msc`)))
