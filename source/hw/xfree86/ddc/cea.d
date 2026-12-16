@@ -1,6 +1,24 @@
 module hw.xfree86.ddc.cea;
 
-struct cea_speaker_block {
+struct CEABody {
+    ubyte tag;
+    ubyte rev;
+    ubyte dt_offset;
+    ubyte flags;
+    CEADataBlock data_collection;
+}
+
+struct CEADataBlock {
+    ubyte len : 5;
+    ubyte tag : 3;
+    union _U {
+        CEAVideoBlock video;
+        cea_audio_block audio;
+        CEAVendorBlock vendor;
+        CEASpeakerBlock speaker;
+    }_U u;
+}
+struct CEASpeakerBlock {
     ubyte FLR : 1;
     ubyte LFE : 1;
     ubyte FC : 1;
@@ -16,7 +34,7 @@ struct cea_speaker_block {
     ubyte ResvByte;
 }
 
-struct cea_vendor_block_hdmi {
+struct CEAVendorHDMIBlock {
     ubyte portB : 4;
     ubyte portA : 4;
     ubyte portD : 4;
@@ -30,15 +48,15 @@ struct cea_vendor_block_hdmi {
     ubyte interlaced_audio_latency;
 }
 
-struct cea_vendor_block {
+struct CEAVendorBlock {
     ubyte[3] ieee_id;
     union  {
-        cea_vendor_block_hdmi hdmi;
+        CEAVendorHDMIBlock hdmi;
         /* any other vendor blocks we know about */
     }
 }
 
-struct cea_video_block {
+struct CEAVideoBlock {
     ubyte video_code;
 }
 
@@ -50,13 +68,4 @@ struct cea_audio_block {
     cea_audio_block_descriptor[10] descriptor;
 }
 
-struct cea_data_block {
-    ubyte len : 5;
-    ubyte tag : 3;
-    union _U {
-        cea_video_block video;
-        cea_audio_block audio;
-        cea_vendor_block vendor;
-        cea_speaker_block speaker;
-    }_U u;
-}
+

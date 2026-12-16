@@ -65,13 +65,7 @@ enum IEEE_ID_HDMI =    0x000C03;
 enum CEA_VIDEO_BLK =   2;
 enum CEA_VENDOR_BLK =  3;
 
-struct cea_ext_body {
-    ubyte tag;
-    ubyte rev;
-    ubyte dt_offset;
-    ubyte flags;
-    cea_data_block data_collection;
-}
+
 
 void find_ranges_section(detailed_monitor_section* det, void* ranges)
 {
@@ -239,7 +233,7 @@ xf86MonPtr xf86InterpretEDID(int scrnIndex, ubyte* block)
 int get_cea_detail_timing(ubyte* blk, xf86MonPtr mon, detailed_monitor_section* det_mon)
 {
     int dt_num = void;
-    int dt_offset = (cast(cea_ext_body*) blk).dt_offset;
+    int dt_offset = (cast(CEABody*) blk).dt_offset;
 
     dt_num = 0;
 
@@ -294,26 +288,26 @@ void xf86ForEachDetailedBlock(xf86MonPtr mon, handle_detailed_fn fn, void* data)
     }
 }
 
-cea_data_block* extract_cea_data_block(ubyte* ext, int data_type)
+CEADataBlock* extract_cea_data_block(ubyte* ext, int data_type)
 {
-    cea_ext_body* cea = void;
-    cea_data_block* data_collection = void;
-    cea_data_block* data_end = void;
+    CEABody* cea = void;
+    CEADataBlock* data_collection = void;
+    CEADataBlock* data_end = void;
 
-    cea = cast(cea_ext_body*) ext;
+    cea = cast(CEABody*) ext;
 
     if (cea.dt_offset <= CEA_EXT_MIN_DATA_OFFSET)
         return null;
 
     data_collection = &cea.data_collection;
-    data_end = cast(cea_data_block*) (cea.dt_offset + ext);
+    data_end = cast(CEADataBlock*) (cea.dt_offset + ext);
 
     for (; data_collection < data_end;) {
 
         if (data_type == data_collection.tag) {
             return data_collection;
         }
-        data_collection = cast(cea_data_block*) (cast(void*) (cast(ubyte*) data_collection +
+        data_collection = cast(CEADataBlock*) (cast(void*) (cast(ubyte*) data_collection +
                                     data_collection.len + 1));
     }
 
@@ -322,16 +316,16 @@ cea_data_block* extract_cea_data_block(ubyte* ext, int data_type)
 
 void handle_cea_video_block(ubyte* ext, handle_video_fn fn, void* data)
 {
-    cea_video_block* video = void;
-    cea_video_block* video_end = void;
-    cea_data_block* data_collection = void;
+    CEAVideoBlock* video = void;
+    CEAVideoBlock* video_end = void;
+    CEADataBlock* data_collection = void;
 
     data_collection = extract_cea_data_block(ext, CEA_VIDEO_BLK);
     if (data_collection is null)
         return;
 
     video = &data_collection.u.video;
-    video_end = cast(cea_video_block*)
+    video_end = cast(CEAVideoBlock*)
         (cast(ubyte*) video + data_collection.len);
 
     for (; video < video_end; video = video + 1) {
@@ -421,7 +415,7 @@ void cea_for_each_db(xf86MonPtr mon, handle_cea_db_fn fn, void* data)
 }
 
 struct find_hdmi_block_data {
-    cea_data_block* hdmi;
+    CEADataBlock* hdmi;
 }
 
 void find_hdmi_block(ubyte* db, void* data)
@@ -437,10 +431,10 @@ void find_hdmi_block(ubyte* db, void* data)
 
     oui = (db[3] << 16) | (db[2] << 8) | db[1];
     if (oui == IEEE_ID_HDMI)
-        result.hdmi = cast(cea_data_block*)db;
+        result.hdmi = cast(CEADataBlock*)db;
 }
 
-cea_data_block* xf86MonitorFindHDMIBlock(xf86MonPtr mon)
+CEADataBlock* xf86MonitorFindHDMIBlock(xf86MonPtr mon)
 {
     find_hdmi_block_data result = { null };
 

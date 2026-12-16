@@ -1733,7 +1733,7 @@ void xf86ProbeOutputModes(ScrnInfoPtr scrn, int maxX, int maxY)
 
         if (edid_monitor) {
             det_monrec_parameter p = void;
-            cea_data_block* hdmi_db = void;
+            CEADataBlock* hdmi_db = void;
 
             /* if display is not continuous-frequency, don't add default modes */
             if (!gtf_supported(edid_monitor))

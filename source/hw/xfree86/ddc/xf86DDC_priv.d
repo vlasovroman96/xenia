@@ -57,7 +57,7 @@ alias handle_detailed_fn = void function(detailed_monitor_section*, void*);
 
 // void xf86DetTimingApplyQuirks(detailed_monitor_section* det_mon, ddc_quirk_t quirks, int hsize, int vsize);
 
-alias handle_video_fn = void function(cea_video_block*, void*);
+alias handle_video_fn = void function(CEAVideoBlock*, void*);
 
 // void xf86ForEachVideoBlock(xf86MonPtr, handle_video_fn, void*);
 

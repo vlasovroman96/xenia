@@ -975,7 +975,7 @@ private const(DisplayModeRec)[CEA_VIDEO_MODES_NUM] CEAVideoModes = [
 ];
 
 /* chose mode line by cea short video descriptor*/
-private void handle_cea_svd(cea_video_block* video, void* data)
+private void handle_cea_svd(CEAVideoBlock* video, void* data)
 {
     DisplayModePtr Mode = void;
     DisplayModePtr* Modes = cast(DisplayModePtr*) data;
