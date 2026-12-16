@@ -228,6 +228,12 @@ union EdidParser {
         f.whitex = edid.whiteX;
         f.whitey = edid.whiteY;
     }
+
+    void parseEstablishedTimings(ref established_timings r) {
+        r.t1 = edid.t1;
+        r.t2 = edid.t2;
+        r.t_manu = edid.tManu;
+    }
 }
 
 //needs for get_whitepoint_section

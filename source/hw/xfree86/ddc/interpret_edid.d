@@ -212,8 +212,7 @@ xf86MonPtr parseEDID(int scrnIndex, ubyte* block, size_t size, bool copy)
     if (!validate_version(scrnIndex, &(m.ver)))
         goto error;
     parser.parseDisplay(m.features, m.ver);
-    get_established_timing_section(block,
-                                   &m.timings1);
+    parser.parseEstablishedTimings(m.timings1);
     get_std_timing_section(block, m.timings2.ptr, &m.ver);
     get_dt_md_section(block, &m.ver, m.det_mon.ptr);
     m.no_sections = block[127];
@@ -467,14 +466,6 @@ cea_data_block* xf86MonitorFindHDMIBlock(xf86MonPtr mon)
 xf86MonPtr xf86InterpretEEDID(int scrnIndex, ubyte* block)
 {
     return xf86InterpretEDID(scrnIndex, block);
-}
-
-void get_established_timing_section(ubyte* c, established_timings* r)
-{
-    EdidParser ep = {c[0..128]};
-    r.t1 = ep.edid.t1;
-    r.t2 = ep.edid.t2;
-    r.t_manu = ep.edid.tManu;
 }
 
 void get_cvt_timing_section(ubyte* c, cvt_timings* r)
