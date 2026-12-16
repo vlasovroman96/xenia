@@ -44,9 +44,11 @@ import dix.globals;
 import os.os;
 
 /* display type, analog */
-enum DISP_MONO = 0;
-enum DISP_RGB = 1;
-enum DISP_MULTCOLOR = 2;
+enum DisplayType {
+    Mono,
+    RGB,
+    MultiColor
+}
 
 /* display color encodings, digital */
 enum DISP_YCRCB444 = 0x01;
@@ -176,13 +178,13 @@ private void print_dpms_features(int scrnIndex, disp_features* c, edid_version* 
         xf86DrvMsg(scrnIndex, X_INFO, "No DPMS capabilities specified");
     if (!c.input_type) {       /* analog */
         switch (c.display_type) {
-        case DISP_MONO:
+        case DisplayType.Mono:
             xf86ErrorF("; Monochrome/GrayScale Display\n");
             break;
-        case DISP_RGB:
+        case DisplayType.RGB:
             xf86ErrorF("; RGB/Color Display\n");
             break;
-        case DISP_MULTCOLOR:
+        case DisplayType.MultiColor:
             xf86ErrorF("; Non RGB Multicolor Display\n");
             break;
         default:
