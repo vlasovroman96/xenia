@@ -529,7 +529,7 @@ void fetch_detailed_block(ref EdidRec.DetBlock block, edid_version* ver, detaile
                 copy_string(block.md.ptr, det_mon.section.ascii_data.ptr);
                 break;
             case MonitorRanges:
-                get_monitor_ranges(block, &det_mon.section.ranges);
+                block.getMonitorRanges(&det_mon.section.ranges);
                 break;
             case MonitorName:
                 copy_string(block.md.ptr, det_mon.section.name.ptr);
@@ -600,42 +600,42 @@ void get_dst_timing_section(ubyte* c, std_timings* t, edid_version* v)
     }
 }
 
-void get_monitor_ranges(ref EdidRec.DetBlock block, monitor_ranges* r)
-{
-    r.min_v = block.minV;
-    r.max_v = block.maxV;
-    r.min_h = block.minH;
-    r.max_h = block.maxH;
-    r.max_clock = 0;
-    if (block.maxClock != 0xff)      /* is specified? */
-        r.max_clock = block.maxClock * 10 + 5;
+// void get_monitor_ranges(ref EdidRec.DetBlock block, monitor_ranges* r)
+// {
+//     r.min_v = block.minV;
+//     r.max_v = block.maxV;
+//     r.min_h = block.minH;
+//     r.max_h = block.maxH;
+//     r.max_clock = 0;
+//     if (block.maxClock != 0xff)      /* is specified? */
+//         r.max_clock = block.maxClock * 10 + 5;
 
-    r.display_range_timing_flags = cast(DR_timing_flags)block.dt[10];
+//     r.display_range_timing_flags = cast(DR_timing_flags)block.dt[10];
 
-    if (block.have2NdGtf) {
-        r.gtf_2nd_f = block.f2NdGtf;
-        r.gtf_2nd_c = block.c2NdGtf;
-        r.gtf_2nd_m = block.m2NdGtf;
-        r.gtf_2nd_k = block.k2NdGtf;
-        r.gtf_2nd_j = block.j2NdGtf;
-    }
-    else {
-        r.gtf_2nd_f = 0;
-    }
-    if (block.haveCvt) {
-        r.max_clock_khz = block.maxClockKhz;
-        r.max_clock = r.max_clock_khz / 1000;
-        r.maxwidth = block.maxWidth;
-        r.supported_aspect = block.supportedAspects;
-        r.preferred_aspect = block.preferedAspects;
-        r.supported_blanking = block.supportedBlanking;
-        r.supported_scaling = block.supportedScaling;
-        r.preferred_refresh = block.preferredRefresh;
-    }
-    else {
-        r.max_clock_khz = 0;
-    }
-}
+//     if (block.have2NdGtf) {
+//         r.gtf_2nd_f = block.f2NdGtf;
+//         r.gtf_2nd_c = block.c2NdGtf;
+//         r.gtf_2nd_m = block.m2NdGtf;
+//         r.gtf_2nd_k = block.k2NdGtf;
+//         r.gtf_2nd_j = block.j2NdGtf;
+//     }
+//     else {
+//         r.gtf_2nd_f = 0;
+//     }
+//     if (block.haveCvt) {
+//         r.max_clock_khz = block.maxClockKhz;
+//         r.max_clock = r.max_clock_khz / 1000;
+//         r.maxwidth = block.maxWidth;
+//         r.supported_aspect = block.supportedAspects;
+//         r.preferred_aspect = block.preferedAspects;
+//         r.supported_blanking = block.supportedBlanking;
+//         r.supported_scaling = block.supportedScaling;
+//         r.preferred_refresh = block.preferredRefresh;
+//     }
+//     else {
+//         r.max_clock_khz = 0;
+//     }
+// }
 
 void get_whitepoint_section(ubyte* c, whitePoints* wp)
 {

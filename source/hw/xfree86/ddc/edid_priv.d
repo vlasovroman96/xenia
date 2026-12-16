@@ -131,7 +131,41 @@ struct EdidRec {
         auto maxWidth() =>
             (dt[13] == 0) ? 0 : (dt[13] + ((dt[12] & 0x03) << 8)) << 3;
 
-        
+        void getMonitorRanges(monitor_ranges* r) {
+            r.min_v = this.minV;
+            r.max_v = this.maxV;
+            r.min_h = this.minH;
+            r.max_h = this.maxH;
+            r.max_clock = 0;
+            if (this.maxClock != 0xff)      /* is specified? */
+                r.max_clock = this.maxClock * 10 + 5;
+
+            r.display_range_timing_flags = cast(DR_timing_flags)this.dt[10];
+
+            if (this.have2NdGtf) {
+                r.gtf_2nd_f = this.f2NdGtf;
+                r.gtf_2nd_c = this.c2NdGtf;
+                r.gtf_2nd_m = this.m2NdGtf;
+                r.gtf_2nd_k = this.k2NdGtf;
+                r.gtf_2nd_j = this.j2NdGtf;
+            }
+            else {
+                r.gtf_2nd_f = 0;
+            }
+            if (this.haveCvt) {
+                r.max_clock_khz = this.maxClockKhz;
+                r.max_clock = r.max_clock_khz / 1000;
+                r.maxwidth = this.maxWidth;
+                r.supported_aspect = this.supportedAspects;
+                r.preferred_aspect = this.preferedAspects;
+                r.supported_blanking = this.supportedBlanking;
+                r.supported_scaling = this.supportedScaling;
+                r.preferred_refresh = this.preferredRefresh;
+            }
+            else {
+                r.max_clock_khz = 0;
+            }        
+        }
     }
 
     DetBlock[4] detBlocks;
