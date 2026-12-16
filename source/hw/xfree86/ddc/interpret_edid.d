@@ -535,7 +535,7 @@ void fetch_detailed_block(ref EdidRec.DetBlock block, edid_version* ver, detaile
                 copy_string(block.md.ptr, det_mon.section.name.ptr);
                 break;
             case AddColorPoint:
-                get_whitepoint_section(block.md.ptr, det_mon.section.wp.ptr);
+                block.getWhitePoints(det_mon.section.wp.ptr);
                 break;
             case AddStdTimings:
                 get_dst_timing_section(block.md.ptr, det_mon.section.std_t.ptr, ver);
@@ -637,17 +637,17 @@ void get_dst_timing_section(ubyte* c, std_timings* t, edid_version* v)
 //     }
 // }
 
-void get_whitepoint_section(ubyte* c, whitePoints* wp)
-{
-    wp[0].index = c[5];
-    wp[1].index = c[10];
-    wp[0].white_x = c.whiteX_Add(6);
-    wp[0].white_y = c.whiteY_Add(6);
-    wp[1].white_x = c.whiteX_Add(12);
-    wp[1].white_y = c.whiteY_Add(12);
-    wp[0].white_gamma = c[9].gamma;
-    wp[1].white_gamma = c[14].gamma;
-}
+// void get_whitepoint_section(ubyte* c, whitePoints* wp)
+// {
+//     wp[0].index = c[5];
+//     wp[1].index = c[10];
+//     wp[0].white_x = c.whiteX_Add(6);
+//     wp[0].white_y = c.whiteY_Add(6);
+//     wp[1].white_x = c.whiteX_Add(12);
+//     wp[1].white_y = c.whiteY_Add(12);
+//     wp[0].white_gamma = c[9].gamma;
+//     wp[1].white_gamma = c[14].gamma;
+// }
 
 void get_detailed_timing_section(ref EdidRec.DetBlock block, detailed_timings* r)
 {

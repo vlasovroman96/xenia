@@ -166,6 +166,17 @@ struct EdidRec {
                 r.max_clock_khz = 0;
             }        
         }
+
+        void getWhitePoints(whitePoints* wp) {
+            wp[0].index = md[5];
+            wp[1].index = md[10];
+            wp[0].white_x = md.ptr.whiteX_Add(6);
+            wp[0].white_y = md.ptr.whiteY_Add(6);
+            wp[1].white_x = md.ptr.whiteX_Add(12);
+            wp[1].white_y = md.ptr.whiteY_Add(12);
+            wp[0].white_gamma = md[9].gamma;
+            wp[1].white_gamma = md[14].gamma;
+        }
     }
 
     DetBlock[4] detBlocks;
