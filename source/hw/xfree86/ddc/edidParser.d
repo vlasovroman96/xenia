@@ -388,42 +388,5 @@ auto gamma(float val) => val == 0xFF ? 0.0 : (val + 100.0) / 100.0;
 auto chroma(uint low, uint high, uint off) => (high << 2) | ((low & (0x03 << off)) >> off);
 auto normCIE(float x) => x / 1024.0; 
 
-enum Ratios {
-    _1_1 = 0,
-/* EDID Ver. 1.3 redefined this */
-    _16_10 = _1_1,
-    _4_3 = 1,
-    _5_4 = 2,
-    _16_9 = 3
-}
-
-enum SupportedAspects {
-    _4_3 =   0x80,
-    _16_9 =  0x40,
-    _16_10 = 0x20,
-    _5_4 =   0x10,
-    _15_9 =  0x08
-}
-
-enum PreferedAspects {
-    _4_3 =   0,
-    _16_9 =  1,
-    _16_10 = 2,
-    _5_4 =   3,
-    _15_9 =  4
-}
-
-enum CvtType {
-    Standard = 1 << 0,
-    Reduced = 1 << 1
-}
-
-enum ScalingHVMask {
-    VStretch = 1 << 0,
-    VShrink = 1 << 1,
-    HStretch = 1 << 2,
-    HShrink = 1 << 3
-}
-
 auto whiteX_Add(ubyte* c, uint off) => chroma(c[off], c[off + 1], 2).normCIE;
 auto whiteY_Add(ubyte* c, uint off) => chroma(c[off], c[off + 2], 0).normCIE;

@@ -43,26 +43,6 @@ import core.stdc.stdlib;
 import dix.globals;
 import os.os;
 
-/* display type, analog */
-enum DisplayType {
-    Mono,
-    RGB,
-    MultiColor
-}
-
-/* display color encodings, digital */
-enum DisplayColor: ubyte {
-    YCRCB444,
-    YCRCB422
-}
-
-/* DPMS features */
-enum DPMSFeatures : ubyte {
-    Off = 1 << 0,
-    Suspend = 1 << 1,
-    Standby = 1 << 2
-}
-
 /* input voltage level */
 enum V070 = 0                  /* 0.700V/0.300V */;
 enum V071 = 1                  /* 0.714V/0.286V */;

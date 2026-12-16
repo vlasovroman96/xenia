@@ -29,6 +29,63 @@ bool timingSupported(uint bits) => bits & 0x1;
 alias cvtSupported = timingSupported;
 alias gtfSupported = timingSupported;
 
+enum Ratios {
+    _1_1 = 0,
+/* EDID Ver. 1.3 redefined this */
+    _16_10 = _1_1,
+    _4_3 = 1,
+    _5_4 = 2,
+    _16_9 = 3
+}
+
+enum SupportedAspects {
+    _4_3 =   0x80,
+    _16_9 =  0x40,
+    _16_10 = 0x20,
+    _5_4 =   0x10,
+    _15_9 =  0x08
+}
+
+enum PreferedAspects {
+    _4_3 =   0,
+    _16_9 =  1,
+    _16_10 = 2,
+    _5_4 =   3,
+    _15_9 =  4
+}
+
+enum CvtType {
+    Standard = 1 << 0,
+    Reduced = 1 << 1
+}
+
+enum ScalingHVMask {
+    VStretch = 1 << 0,
+    VShrink = 1 << 1,
+    HStretch = 1 << 2,
+    HShrink = 1 << 3
+}
+
+/* display type, analog */
+enum DisplayType {
+    Mono,
+    RGB,
+    MultiColor
+}
+
+/* display color encodings, digital */
+enum DisplayColor: ubyte {
+    YCRCB444,
+    YCRCB422
+}
+
+/* DPMS features */
+enum DPMSFeatures : ubyte {
+    Off = 1 << 0,
+    Suspend = 1 << 1,
+    Standby = 1 << 2
+}
+
 struct vendor {
     char[4] name = 0;
     int prod_id;
