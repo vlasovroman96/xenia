@@ -126,8 +126,8 @@ int ProcXIQueryVersion(ClientPtr client)
         minor_version: cast(ushort)minor
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"major_version");
-    mixin(X_REPLY_FIELD_CARD16!"minor_version");
+    XReplyFieldCard16(client, &reply.major_version);
+    XReplyFieldCard16(client, &reply.minor_version);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

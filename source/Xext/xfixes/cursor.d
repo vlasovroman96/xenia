@@ -388,12 +388,12 @@ int ProcXFixesGetCursorImage(ClientPtr client)
         cursorSerial: pCursor.serialNumber,
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"x");
-    mixin(X_REPLY_FIELD_CARD16!"y");
-    mixin(X_REPLY_FIELD_CARD16!"width");
-    mixin(X_REPLY_FIELD_CARD16!"height");
-    mixin(X_REPLY_FIELD_CARD16!"xhot");
-    mixin(X_REPLY_FIELD_CARD16!"yhot");
+    XReplyFieldCard16(client, &reply.x);
+    XReplyFieldCard16(client, &reply.y);
+    XReplyFieldCard16(client, &reply.width);
+    XReplyFieldCard16(client, &reply.height);
+    XReplyFieldCard16(client, &reply.xhot);
+    XReplyFieldCard16(client, &reply.yhot);
     mixin(X_REPLY_FIELD_CARD32!"cursorSerial");
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
@@ -436,7 +436,7 @@ int ProcXFixesGetCursorName(ClientPtr client)
     };
 
     mixin(X_REPLY_FIELD_CARD32!"atom");
-    mixin(X_REPLY_FIELD_CARD16!"nbytes");
+    XReplyFieldCard16(client, &reply.nbytes);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }
@@ -488,15 +488,15 @@ int ProcXFixesGetCursorImageAndName(ClientPtr client)
         nbytes: cast(ushort)strlen(name),
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"x");
-    mixin(X_REPLY_FIELD_CARD16!"y");
-    mixin(X_REPLY_FIELD_CARD16!"width");
-    mixin(X_REPLY_FIELD_CARD16!"height");
-    mixin(X_REPLY_FIELD_CARD16!"xhot");
-    mixin(X_REPLY_FIELD_CARD16!"yhot");
+    XReplyFieldCard16(client, &reply.x);
+    XReplyFieldCard16(client, &reply.y);
+    XReplyFieldCard16(client, &reply.width);
+    XReplyFieldCard16(client, &reply.height);
+    XReplyFieldCard16(client, &reply.xhot);
+    XReplyFieldCard16(client, &reply.yhot);
     mixin(X_REPLY_FIELD_CARD32!"cursorSerial");
     mixin(X_REPLY_FIELD_CARD32!"cursorName");
-    mixin(X_REPLY_FIELD_CARD16!"nbytes");
+    XReplyFieldCard16(client, &reply.nbytes);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }

@@ -155,7 +155,7 @@ int ProcXIQueryDevice(ClientPtr client)
 
     free(skip);
 
-    mixin(X_REPLY_FIELD_CARD16!"num_devices");
+    XReplyFieldCard16(client, &reply.num_devices);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }

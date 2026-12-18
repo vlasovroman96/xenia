@@ -2119,8 +2119,8 @@ int ProcGetKeyboardControl(ClientPtr client)
         reply.map[i] = ctrl.autoRepeats[i];
 
     mixin(X_REPLY_FIELD_CARD32!"ledMask");
-    mixin(X_REPLY_FIELD_CARD16!"bellPitch");
-    mixin(X_REPLY_FIELD_CARD16!"bellDuration");
+    XReplyFieldCard16(client, &reply.bellPitch);
+    XReplyFieldCard16(client, &reply.bellDuration);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -2253,9 +2253,9 @@ int ProcGetPointerControl(ClientPtr client)
         threshold: cast(ushort)ctrl.threshold
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"accelNumerator");
-    mixin(X_REPLY_FIELD_CARD16!"accelDenominator");
-    mixin(X_REPLY_FIELD_CARD16!"threshold");
+    XReplyFieldCard16(client, &reply.accelNumerator);
+    XReplyFieldCard16(client, &reply.accelDenominator);
+    XReplyFieldCard16(client, &reply.threshold);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

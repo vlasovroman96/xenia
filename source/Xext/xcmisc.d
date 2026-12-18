@@ -60,8 +60,8 @@ private int ProcXCMiscGetVersion(ClientPtr client)
         minorVersion: XCMiscMinorVersion
     };
 
-    mixin(X_REPLY_FIELD_CARD16!("majorVersion"));
-    mixin(X_REPLY_FIELD_CARD16!("minorVersion"));
+    XReplyFieldCard16(client, &reply.majorVersion);
+    XReplyFieldCard16(client, &reply.minorVersion);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

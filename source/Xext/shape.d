@@ -234,8 +234,8 @@ private int ProcShapeQueryVersion(ClientPtr client)
         minorVersion: SERVER_SHAPE_MINOR_VERSION
     };
 
-    mixin(X_REPLY_FIELD_CARD16!("majorVersion"));
-    mixin(X_REPLY_FIELD_CARD16!("minorVersion"));
+    XReplyFieldCard16(client, &reply.majorVersion);
+    XReplyFieldCard16(client, &reply.minorVersion);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -684,14 +684,14 @@ private int ProcShapeQueryExtents(ClientPtr client)
         heightClipShape: cast(ushort)(shapeBox.y2 - shapeBox.y1),
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"xBoundingShape");
-    mixin(X_REPLY_FIELD_CARD16!"yBoundingShape");
-    mixin(X_REPLY_FIELD_CARD16!"widthBoundingShape");
-    mixin(X_REPLY_FIELD_CARD16!"heightBoundingShape");
-    mixin(X_REPLY_FIELD_CARD16!"xClipShape");
-    mixin(X_REPLY_FIELD_CARD16!"yClipShape");
-    mixin(X_REPLY_FIELD_CARD16!"widthClipShape");
-    mixin(X_REPLY_FIELD_CARD16!"heightClipShape");
+    XReplyFieldCard16(client, &reply.xBoundingShape);
+    XReplyFieldCard16(client, &reply.yBoundingShape);
+    XReplyFieldCard16(client, &reply.widthBoundingShape);
+    XReplyFieldCard16(client, &reply.heightBoundingShape);
+    XReplyFieldCard16(client, &reply.xClipShape);
+    XReplyFieldCard16(client, &reply.yClipShape);
+    XReplyFieldCard16(client, &reply.widthClipShape);
+    XReplyFieldCard16(client, &reply.heightClipShape);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

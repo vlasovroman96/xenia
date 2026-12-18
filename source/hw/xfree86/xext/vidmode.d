@@ -326,8 +326,8 @@ private int ProcVidModeQueryVersion(ClientPtr client)
         minorVersion: SERVER_XF86VIDMODE_MINOR_VERSION
     };
 
-    mixin(X_REPLY_FIELD_CARD16!("majorVersion"));
-    mixin(X_REPLY_FIELD_CARD16!("minorVersion"));
+    XReplyFieldCard16(client, &reply.majorVersion);
+    XReplyFieldCard16(client, &reply.minorVersion);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -386,15 +386,15 @@ private int ProcVidModeGetModeLine(ClientPtr client)
            reply.vtotal, cast(c_ulong) reply.flags);
 
     mixin(X_REPLY_FIELD_CARD32!"dotclock");
-    mixin(X_REPLY_FIELD_CARD16!"hdisplay");
-    mixin(X_REPLY_FIELD_CARD16!"hsyncstart");
-    mixin(X_REPLY_FIELD_CARD16!"hsyncend");
-    mixin(X_REPLY_FIELD_CARD16!"htotal");
-    mixin(X_REPLY_FIELD_CARD16!"hskew");
-    mixin(X_REPLY_FIELD_CARD16!"vdisplay");
-    mixin(X_REPLY_FIELD_CARD16!"vsyncstart");
-    mixin(X_REPLY_FIELD_CARD16!"vsyncend");
-    mixin(X_REPLY_FIELD_CARD16!"vtotal");
+    XReplyFieldCard16(client, &reply.hdisplay);
+    XReplyFieldCard16(client, &reply.hsyncstart);
+    XReplyFieldCard16(client, &reply.hsyncend);
+    XReplyFieldCard16(client, &reply.htotal);
+    XReplyFieldCard16(client, &reply.hskew);
+    XReplyFieldCard16(client, &reply.vdisplay);
+    XReplyFieldCard16(client, &reply.vsyncstart);
+    XReplyFieldCard16(client, &reply.vsyncend);
+    XReplyFieldCard16(client, &reply.vtotal);
     mixin(X_REPLY_FIELD_CARD32!"flags");
     mixin(X_REPLY_FIELD_CARD32!"privsize");
 
@@ -1676,7 +1676,7 @@ private int ProcVidModeGetGammaRamp(ClientPtr client)
         size: stuff.size
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"size");
+    XReplyFieldCard16(client, &reply.size);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }
@@ -1700,7 +1700,7 @@ private int ProcVidModeGetGammaRampSize(ClientPtr client)
         size: cast(ushort)pVidMode.GetGammaRampSize(pScreen)
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"size");
+    XReplyFieldCard16(client, &reply.size);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

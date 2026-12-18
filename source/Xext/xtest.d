@@ -117,7 +117,7 @@ private int ProcXTestGetVersion(ClientPtr client)
         minorVersion: XTestMinorVersion
     };
 
-    mixin(X_REPLY_FIELD_CARD16!("minorVersion"));
+    XReplyFieldCard16(client, &reply.minorVersion);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

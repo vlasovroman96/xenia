@@ -234,8 +234,8 @@ int ProcXkbUseExtension(ClientPtr client)
         serverMinor: SERVER_XKB_MINOR_VERSION
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"serverMajor");
-    mixin(X_REPLY_FIELD_CARD16!"serverMinor");
+    XReplyFieldCard16(client, &reply.serverMajor);
+    XReplyFieldCard16(client, &reply.serverMinor);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -699,7 +699,7 @@ int ProcXkbGetState(ClientPtr client)
         ptrBtnState: xkb.ptr_buttons
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"ptrBtnState");
+    XReplyFieldCard16(client, &reply.ptrBtnState);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -814,24 +814,24 @@ int ProcXkbGetControls(ClientPtr client)
     };
     memcpy(reply.perKeyRepeat.ptr, xkb.per_key_repeat.ptr, XkbPerKeyBitArraySize);
 
-    mixin(X_REPLY_FIELD_CARD16!"internalVMods");
-    mixin(X_REPLY_FIELD_CARD16!"ignoreLockVMods");
+    XReplyFieldCard16(client, &reply.internalVMods);
+    XReplyFieldCard16(client, &reply.ignoreLockVMods);
     mixin(X_REPLY_FIELD_CARD32!"enabledCtrls");
-    mixin(X_REPLY_FIELD_CARD16!"repeatDelay");
-    mixin(X_REPLY_FIELD_CARD16!"repeatInterval");
-    mixin(X_REPLY_FIELD_CARD16!"slowKeysDelay");
-    mixin(X_REPLY_FIELD_CARD16!"debounceDelay");
-    mixin(X_REPLY_FIELD_CARD16!"mkDelay");
-    mixin(X_REPLY_FIELD_CARD16!"mkInterval");
-    mixin(X_REPLY_FIELD_CARD16!"mkTimeToMax");
-    mixin(X_REPLY_FIELD_CARD16!"mkMaxSpeed");
-    mixin(X_REPLY_FIELD_CARD16!"mkCurve");
-    mixin(X_REPLY_FIELD_CARD16!"axTimeout");
+    XReplyFieldCard16(client, &reply.repeatDelay);
+    XReplyFieldCard16(client, &reply.repeatInterval);
+    XReplyFieldCard16(client, &reply.slowKeysDelay);
+    XReplyFieldCard16(client, &reply.debounceDelay);
+    XReplyFieldCard16(client, &reply.mkDelay);
+    XReplyFieldCard16(client, &reply.mkInterval);
+    XReplyFieldCard16(client, &reply.mkTimeToMax);
+    XReplyFieldCard16(client, &reply.mkMaxSpeed);
+    XReplyFieldCard16(client, &reply.mkCurve);
+    XReplyFieldCard16(client, &reply.axTimeout);
     mixin(X_REPLY_FIELD_CARD32!"axtCtrlsMask");
     mixin(X_REPLY_FIELD_CARD32!"axtCtrlsValues");
-    mixin(X_REPLY_FIELD_CARD16!"axtOptsMask");
-    mixin(X_REPLY_FIELD_CARD16!"axtOptsValues");
-    mixin(X_REPLY_FIELD_CARD16!"axOptions");
+    XReplyFieldCard16(client, &reply.axtOptsMask);
+    XReplyFieldCard16(client, &reply.axtOptsValues);
+    XReplyFieldCard16(client, &reply.axOptions);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -1577,9 +1577,9 @@ int ProcXkbGetMap(ClientPtr client)
     if (rpcbuf.error)
         return BadAlloc;
 
-    mixin(X_REPLY_FIELD_CARD16!"present");
-    mixin(X_REPLY_FIELD_CARD16!"totalSyms");
-    mixin(X_REPLY_FIELD_CARD16!"totalActs");
+    XReplyFieldCard16(client, &reply.present);
+    XReplyFieldCard16(client, &reply.totalSyms);
+    XReplyFieldCard16(client, &reply.totalActs);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }
@@ -2881,9 +2881,9 @@ int ProcXkbGetCompatMap(ClientPtr client)
     if (rpcbuf.error)
         return BadAlloc;
 
-    mixin(X_REPLY_FIELD_CARD16!"firstSI");
-    mixin(X_REPLY_FIELD_CARD16!"nSI");
-    mixin(X_REPLY_FIELD_CARD16!"nTotalSI");
+    XReplyFieldCard16(client, &reply.firstSI);
+    XReplyFieldCard16(client, &reply.nSI);
+    XReplyFieldCard16(client, &reply.nTotalSI);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }
@@ -3369,7 +3369,7 @@ int ProcXkbGetNamedIndicator(ClientPtr client)
     }
 
     mixin(X_REPLY_FIELD_CARD32!"indicator");
-    mixin(X_REPLY_FIELD_CARD16!"virtualMods");
+    XReplyFieldCard16(client, &reply.virtualMods);
     mixin(X_REPLY_FIELD_CARD32!"ctrls");
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
@@ -3823,7 +3823,7 @@ int ProcXkbGetNames(ClientPtr client)
         return BadAlloc;
 
     mixin(X_REPLY_FIELD_CARD32!"which");
-    mixin(X_REPLY_FIELD_CARD16!"virtualMods");
+    XReplyFieldCard16(client, &reply.virtualMods);
     mixin(X_REPLY_FIELD_CARD32!"indicators");
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
@@ -4783,14 +4783,14 @@ int ProcXkbGetGeometry(ClientPtr client)
     XkbAssembleGeometry(client, geom, reply, &rpcbuf);
 
     mixin(X_REPLY_FIELD_CARD32!"name");
-    mixin(X_REPLY_FIELD_CARD16!"widthMM");
-    mixin(X_REPLY_FIELD_CARD16!"heightMM");
-    mixin(X_REPLY_FIELD_CARD16!"nProperties");
-    mixin(X_REPLY_FIELD_CARD16!"nColors");
-    mixin(X_REPLY_FIELD_CARD16!"nShapes");
-    mixin(X_REPLY_FIELD_CARD16!"nSections");
-    mixin(X_REPLY_FIELD_CARD16!"nDoodads");
-    mixin(X_REPLY_FIELD_CARD16!"nKeyAliases");
+    XReplyFieldCard16(client, &reply.widthMM);
+    XReplyFieldCard16(client, &reply.heightMM);
+    XReplyFieldCard16(client, &reply.nProperties);
+    XReplyFieldCard16(client, &reply.nColors);
+    XReplyFieldCard16(client, &reply.nShapes);
+    XReplyFieldCard16(client, &reply.nSections);
+    XReplyFieldCard16(client, &reply.nDoodads);
+    XReplyFieldCard16(client, &reply.nKeyAliases);
 
     status = mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 
@@ -5929,8 +5929,8 @@ int ProcXkbGetKbdByName(ClientPtr client)
         rpcbuf.moveFromBuffer(&childbuf);
     }
 
-    mixin(X_REPLY_FIELD_CARD16!"found");
-    mixin(X_REPLY_FIELD_CARD16!"reported");
+    XReplyFieldCard16(client, &reply.found);
+    XReplyFieldCard16(client, &reply.reported);
 
     status = mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 
@@ -6322,12 +6322,12 @@ int ProcXkbGetDeviceInfo(ClientPtr client)
         return BadLength;
     }
 
-    mixin(X_REPLY_FIELD_CARD16!"present");
-    mixin(X_REPLY_FIELD_CARD16!"supported");
-    mixin(X_REPLY_FIELD_CARD16!"unsupported");
-    mixin(X_REPLY_FIELD_CARD16!"nDeviceLedFBs");
-    mixin(X_REPLY_FIELD_CARD16!"dfltKbdFB");
-    mixin(X_REPLY_FIELD_CARD16!"dfltLedFB");
+    XReplyFieldCard16(client, &reply.present);
+    XReplyFieldCard16(client, &reply.supported);
+    XReplyFieldCard16(client, &reply.unsupported);
+    XReplyFieldCard16(client, &reply.nDeviceLedFBs);
+    XReplyFieldCard16(client, &reply.dfltKbdFB);
+    XReplyFieldCard16(client, &reply.dfltLedFB);
     mixin(X_REPLY_FIELD_CARD32!"devType");
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));

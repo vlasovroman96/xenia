@@ -297,10 +297,10 @@ private int ProcShmQueryVersion(ClientPtr client)
         pixmapFormat: sharedPixmaps ? ZPixmap : 0
     };
 
-    mixin(X_REPLY_FIELD_CARD16!("majorVersion"));
-    mixin(X_REPLY_FIELD_CARD16!("minorVersion"));
-    mixin(X_REPLY_FIELD_CARD16!"uid");
-    mixin(X_REPLY_FIELD_CARD16!"gid");
+    XReplyFieldCard16(client, &reply.majorVersion);
+    XReplyFieldCard16(client, &reply.minorVersion);
+    XReplyFieldCard16(client, &reply.uid);
+    XReplyFieldCard16(client, &reply.gid);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

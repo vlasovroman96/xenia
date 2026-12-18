@@ -80,8 +80,8 @@ private int ProcXvQueryExtension(ClientPtr client)
 
     // reply.`version` = XvVersion;
 
-    mixin(X_REPLY_FIELD_CARD16!"version_");
-    mixin(X_REPLY_FIELD_CARD16!"revision");
+    XReplyFieldCard16(client, &reply.version_);
+    XReplyFieldCard16(client, &reply.revision);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -141,7 +141,7 @@ private int ProcXvQueryAdaptors(ClientPtr client)
         num_adaptors: cast(ushort)numAdaptors,
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"num_adaptors");
+    XReplyFieldCard16(client, &reply.num_adaptors);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }
@@ -177,7 +177,7 @@ private int ProcXvQueryEncodings(ClientPtr client)
         num_encodings: cast(ushort)pPort.pAdaptor.nEncodings,
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"num_encodings");
+    XReplyFieldCard16(client, &reply.num_encodings);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }
@@ -563,8 +563,8 @@ private int ProcXvQueryBestSize(ClientPtr client)
         actual_height: cast(ushort)actual_height
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"actual_width");
-    mixin(X_REPLY_FIELD_CARD16!"actual_height");
+    XReplyFieldCard16(client, &reply.actual_width);
+    XReplyFieldCard16(client, &reply.actual_height);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -865,8 +865,8 @@ static if(XvMCExtension) {
 
     mixin(X_REPLY_FIELD_CARD32!"num_planes");
     mixin(X_REPLY_FIELD_CARD32!"data_size");
-    mixin(X_REPLY_FIELD_CARD16!"width");
-    mixin(X_REPLY_FIELD_CARD16!"height");
+    XReplyFieldCard16(client, &reply.width);
+    XReplyFieldCard16(client, &reply.height);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }

@@ -835,7 +835,7 @@ int ProcXListDeviceProperties(ClientPtr client)
         nAtoms: cast(ushort)natoms
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"nAtoms");
+    XReplyFieldCard16(client, &reply.nAtoms);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }
@@ -992,7 +992,7 @@ int ProcXIListProperties(ClientPtr client)
         num_properties: cast(ushort)natoms
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"num_properties");
+    XReplyFieldCard16(client, &reply.num_properties);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }

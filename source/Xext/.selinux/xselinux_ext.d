@@ -89,8 +89,8 @@ private int ProcSELinuxQueryVersion(ClientPtr client)
         server_minor: SELINUX_MINOR_VERSION
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"server_major");
-    mixin(X_REPLY_FIELD_CARD16!"server_minor");
+    XReplyFieldCard16(client, &reply.server_major);
+    XReplyFieldCard16(client, &reply.server_minor);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

@@ -76,7 +76,7 @@ int ProcXIGetClientPointer(ClientPtr client)
         deviceid: (winclient.clientPtr) ? cast(ushort)winclient.clientPtr.id : 0
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"deviceid");
+    XReplyFieldCard16(client, &reply.deviceid);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

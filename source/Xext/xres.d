@@ -168,8 +168,8 @@ private int ProcXResQueryVersion(ClientPtr client)
         server_minor: SERVER_XRES_MINOR_VERSION
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"server_major");
-    mixin(X_REPLY_FIELD_CARD16!"server_minor");
+    XReplyFieldCard16(client, &reply.server_major);
+    XReplyFieldCard16(client, &reply.server_minor);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

@@ -323,8 +323,8 @@ private int ProcDPMSGetVersion(ClientPtr client)
         minorVersion: SERVER_DPMS_MINOR_VERSION
     };
 
-    mixin(X_REPLY_FIELD_CARD16!("majorVersion"));
-    mixin(X_REPLY_FIELD_CARD16!("minorVersion"));
+    XReplyFieldCard16(client, &reply.majorVersion);
+    XReplyFieldCard16(client, &reply.minorVersion);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -350,9 +350,9 @@ private int ProcDPMSGetTimeouts(ClientPtr client)
         off: cast(ushort)(DPMSOffTime / MILLI_PER_SECOND)
     };
 
-    mixin(X_REPLY_FIELD_CARD16!("standby"));
-    mixin(X_REPLY_FIELD_CARD16!("suspend"));
-    mixin(X_REPLY_FIELD_CARD16!("off"));
+    XReplyFieldCard16(client, &reply.standby);
+    XReplyFieldCard16(client, &reply.suspend);
+    XReplyFieldCard16(client, &reply.off);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -442,7 +442,7 @@ private int ProcDPMSInfo(ClientPtr client)
         state: cast(ubyte)DPMSEnabled
     };
 
-    mixin(X_REPLY_FIELD_CARD16!("power_level"));
+    XReplyFieldCard16(client, &reply.power_level);
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
 

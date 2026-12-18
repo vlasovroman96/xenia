@@ -307,9 +307,9 @@ private int proc_dri3_buffer_from_pixmap(ClientPtr client)
     }
 
     mixin(X_REPLY_FIELD_CARD32!"size");
-    mixin(X_REPLY_FIELD_CARD16!"width");
-    mixin(X_REPLY_FIELD_CARD16!"height");
-    mixin(X_REPLY_FIELD_CARD16!"stride");
+    XReplyFieldCard16(client, &reply.width);
+    XReplyFieldCard16(client, &reply.height);
+    XReplyFieldCard16(client, &reply.stride);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }
@@ -564,8 +564,8 @@ private int proc_dri3_buffers_from_pixmap(ClientPtr client)
         modifier: modifier,
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"width");
-    mixin(X_REPLY_FIELD_CARD16!"height");
+    XReplyFieldCard16(client, &reply.width);
+    XReplyFieldCard16(client, &reply.height);
     mixin(X_REPLY_FIELD_CARD64!("modifier"));
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));

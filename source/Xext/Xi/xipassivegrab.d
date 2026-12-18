@@ -233,7 +233,7 @@ modifier_done:
 
     xi2mask_free(&mask.xi2mask);
 
-    mixin(X_REPLY_FIELD_CARD16!"num_modifiers");
+    XReplyFieldCard16(client, &reply.num_modifiers);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 

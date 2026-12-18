@@ -93,8 +93,8 @@ private int ProcGEQueryVersion(ClientPtr client)
     pGEClient.major_version = stuff.majorVersion;
     pGEClient.minor_version = stuff.minorVersion;
 
-    mixin(X_REPLY_FIELD_CARD16!("majorVersion"));
-    mixin(X_REPLY_FIELD_CARD16!("minorVersion"));
+    XReplyFieldCard16(client, &reply.majorVersion);
+    XReplyFieldCard16(client, &reply.minorVersion);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }

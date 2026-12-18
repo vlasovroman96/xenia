@@ -122,7 +122,7 @@ int ProcXGetDeviceDontPropagateList(ClientPtr client)
         }
     }
 
-    mixin(X_REPLY_FIELD_CARD16!"count");
+    XReplyFieldCard16(client, &reply.count);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }

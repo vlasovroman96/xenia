@@ -363,8 +363,8 @@ private int ProcSecurityQueryVersion(ClientPtr client)
         minorVersion: SERVER_SECURITY_MINOR_VERSION
     };
 
-    mixin(X_REPLY_FIELD_CARD16!("majorVersion"));
-    mixin(X_REPLY_FIELD_CARD16!("minorVersion"));
+    XReplyFieldCard16(client, &reply.majorVersion);
+    XReplyFieldCard16(client, &reply.minorVersion);
 
     return mixin(X_SEND_REPLY_SIMPLE!("client", "reply"));
 }                               /* ProcSecurityQueryVersion */
@@ -557,7 +557,7 @@ private int ProcSecurityGenerateAuthorization(ClientPtr client)
          cast(c_ulong)pAuth.group, cast(c_ulong)eventMask);
 
     mixin(X_REPLY_FIELD_CARD32!"authId");
-    mixin(X_REPLY_FIELD_CARD16!"dataLength");
+    XReplyFieldCard16(client, &reply.dataLength);
 
     /* the request succeeded; don't call RemoveAuthorization or free pAuth */
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));

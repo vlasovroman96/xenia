@@ -314,7 +314,7 @@ int ProcXGetFeedbackControl(ClientPtr client)
     for (b = dev.bell; b; b = b.next)
         CopySwapBellFeedback(client, b, &buf);
 
-    mixin(X_REPLY_FIELD_CARD16!"num_feedbacks");
+    XReplyFieldCard16(client, &reply.num_feedbacks);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }

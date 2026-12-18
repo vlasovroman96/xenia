@@ -261,8 +261,8 @@ private int ProcXvMCCreateContext(ClientPtr client)
         flags_return: pContext.flags
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"width_actual");
-    mixin(X_REPLY_FIELD_CARD16!"height_actual");
+    XReplyFieldCard16(client, &reply.width_actual);
+    XReplyFieldCard16(client, &reply.height_actual);
     mixin(X_REPLY_FIELD_CARD32!"flags_return");
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
@@ -454,10 +454,10 @@ private int ProcXvMCCreateSubpicture(ClientPtr client)
         reply.component_order[2] = pSubpicture.component_order[2];
         reply.component_order[3] = pSubpicture.component_order[3];
 
-    mixin(X_REPLY_FIELD_CARD16!"width_actual");
-    mixin(X_REPLY_FIELD_CARD16!"height_actual");
-    mixin(X_REPLY_FIELD_CARD16!"num_palette_entries");
-    mixin(X_REPLY_FIELD_CARD16!"entry_bytes");
+    XReplyFieldCard16(client, &reply.width_actual);
+    XReplyFieldCard16(client, &reply.height_actual);
+    XReplyFieldCard16(client, &reply.num_palette_entries);
+    XReplyFieldCard16(client, &reply.entry_bytes);
 
     pContext.refcnt++;
 

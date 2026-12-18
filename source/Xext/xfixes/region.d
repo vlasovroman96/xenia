@@ -425,10 +425,10 @@ int ProcXFixesFetchRegion(ClientPtr client)
         height: cast(ushort)(pExtent.y2 - pExtent.y1),
     };
 
-    mixin(X_REPLY_FIELD_CARD16!"x");
-    mixin(X_REPLY_FIELD_CARD16!"y");
-    mixin(X_REPLY_FIELD_CARD16!"width");
-    mixin(X_REPLY_FIELD_CARD16!"height");
+    XReplyFieldCard16(client, &reply.x);
+    XReplyFieldCard16(client, &reply.y);
+    XReplyFieldCard16(client, &reply.width);
+    XReplyFieldCard16(client, &reply.height);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }

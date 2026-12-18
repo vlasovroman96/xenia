@@ -389,7 +389,7 @@ int ProcXIGetSelectedEvents(ClientPtr client)
 
 finish: {}
 
-    mixin(X_REPLY_FIELD_CARD16!"num_masks");
+    XReplyFieldCard16(client, &reply.num_masks);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }

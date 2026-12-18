@@ -196,7 +196,7 @@ static if(XINERAMA){
     mixin(X_REPLY_FIELD_CARD32!"root_y");
     mixin(X_REPLY_FIELD_CARD32!"win_x");
     mixin(X_REPLY_FIELD_CARD32!"win_y");
-    mixin(X_REPLY_FIELD_CARD16!"buttons_len");
+    XReplyFieldCard16(client, &reply.buttons_len);
 
     return mixin(X_SEND_REPLY_WITH_RPCBUF!("client", "reply", "rpcbuf"));
 }

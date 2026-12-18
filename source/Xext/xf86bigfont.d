@@ -330,8 +330,8 @@ else {
         gid: getegid()};
 }
 
-    mixin(X_REPLY_FIELD_CARD16!("majorVersion"));
-    mixin(X_REPLY_FIELD_CARD16!("minorVersion"));
+    XReplyFieldCard16(client, &reply.majorVersion);
+    XReplyFieldCard16(client, &reply.minorVersion);
     mixin(X_REPLY_FIELD_CARD32!"uid");
     mixin(X_REPLY_FIELD_CARD32!"gid");
     mixin(X_REPLY_FIELD_CARD32!"signature");
@@ -695,12 +695,12 @@ if (nCharInfos > 0)
             shmid: shmid,
         };
 
-        mixin(X_REPLY_FIELD_CARD16!"minCharOrByte2");
-        mixin(X_REPLY_FIELD_CARD16!"maxCharOrByte2");
-        mixin(X_REPLY_FIELD_CARD16!"defaultChar");
-        mixin(X_REPLY_FIELD_CARD16!"nFontProps");
-        mixin(X_REPLY_FIELD_CARD16!"fontAscent");
-        mixin(X_REPLY_FIELD_CARD16!"fontDescent");
+        XReplyFieldCard16(client, &reply.minCharOrByte2);
+        XReplyFieldCard16(client, &reply.maxCharOrByte2);
+        XReplyFieldCard16(client, &reply.defaultChar);
+        XReplyFieldCard16(client, &reply.nFontProps);
+        XReplyFieldCard16(client, &reply.fontAscent);
+        XReplyFieldCard16(client, &reply.fontDescent);
         mixin(X_REPLY_FIELD_CARD32!"nCharInfos");
         mixin(X_REPLY_FIELD_CARD32!"nUniqCharInfos");
         mixin(X_REPLY_FIELD_CARD32!"shmid");

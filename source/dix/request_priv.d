@@ -217,9 +217,13 @@ enum string X_REQUEST_REST_COUNT_CARD32(string count) = `
  * these are handling reply struct field byte-swapping if necessary
  */
 
-/* swap a CARD16 field (if necessary) in reply struct */
-enum string X_REPLY_FIELD_CARD16(string field) = `
-    if (client.swapped) swaps(&reply.` ~ field ~ `);`;
+// /* swap a CARD16 field (if necessary) in reply struct */
+// enum string X_REPLY_FIELD_CARD16(string field) = `
+//     if (client.swapped) swaps(&reply.` ~ field ~ `);`;
+
+void XReplayFieldCard16(T)(ClientPtr client, T* field) {
+    if(client.swapped) swaps(field);
+}
 
 /* swap a CARD32 field (if necessary) in reply struct */
 enum string X_REPLY_FIELD_CARD32(string field) = `
