@@ -52,8 +52,8 @@ import common.swap;
 private int ProcXCMiscGetVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXCMiscGetVersionReq);
-    mixin(X_REQUEST_FIELD_CARD16!"majorVersion");
-    mixin(X_REQUEST_FIELD_CARD16!"minorVersion");
+    XRequestFieldCard16(client, &stuff.majorVersion);
+    XRequestFieldCard16(client, &stuff.minorVersion);
 
     xXCMiscGetVersionReply reply = {
         majorVersion: XCMiscMajorVersion,

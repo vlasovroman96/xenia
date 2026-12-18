@@ -63,8 +63,8 @@ import common.swap;
 int ProcXIQueryVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXIQueryVersionReq);
-    mixin(X_REQUEST_FIELD_CARD16!"major_version");
-    mixin(X_REQUEST_FIELD_CARD16!"minor_version");
+    XRequestFieldCard16(client, &stuff.major_version);
+    XRequestFieldCard16(client, &stuff.minor_version);
 
     int major = void, minor = void;
 

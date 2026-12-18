@@ -694,8 +694,8 @@ int ProcRenderCreateGlyphSet(ClientPtr client)
 
     mixin(REQUEST!xRenderCreateGlyphSetReq);
     // mixin(REQUEST_AT_LEAST_SIZE!xRenderCreateGlyphSetReq);
-    mixin(X_REQUEST_FIELD_CARD32!("gsid"));
-    mixin(X_REQUEST_FIELD_CARD32!("format"));
+    XRequestFieldCard32(client, &stuff.gsid);
+    XRequestFieldCard32(client, &stuff.format);
 
     GlyphSetPtr glyphSet = void;
     PictFormatPtr format = void;
@@ -2837,8 +2837,8 @@ static if(XINERAMA){
 int ProcRenderSetPictureFilter(ClientPtr client)
 {
     mixin(REQUEST!xRenderSetPictureFilterReq);
-    mixin(X_REQUEST_FIELD_CARD32!("picture"));
-    mixin(X_REQUEST_FIELD_CARD16!("nbytes"));
+    XRequestFieldCard32(client, &stuff.picture);
+    XRequestFieldCard16(client, &stuff.nbytes);
         
     const size_t namelen = padForInt32(stuff.nbytes);
     mixin(REQUEST_AT_LEAST_EXTRA_SIZE!("xRenderSetPictureFilterReq", "namelen"));

@@ -203,9 +203,9 @@ private int proc_dri3_pixmap_from_buffer(ClientPtr client)
     XRequestFieldCard32(client, &stuff.pixmap);
     XRequestFieldCard32(client, &stuff.drawable);
     XRequestFieldCard32(client, &stuff.size);
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
-    mixin(X_REQUEST_FIELD_CARD16!"stride");
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
+    XRequestFieldCard16(client, &stuff.stride);
 
     int fd = void;
     DrawablePtr drawable = void;
@@ -418,8 +418,8 @@ private int proc_dri3_pixmap_from_buffers(ClientPtr client)
     mixin(X_REQUEST_HEAD_STRUCT!xDRI3PixmapFromBuffersReq);
     XRequestFieldCard32(client, &stuff.pixmap);
     XRequestFieldCard32(client, &stuff.window);
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
     XRequestFieldCard32(client, &stuff.stride0);
     XRequestFieldCard32(client, &stuff.offset0);
     XRequestFieldCard32(client, &stuff.stride1);

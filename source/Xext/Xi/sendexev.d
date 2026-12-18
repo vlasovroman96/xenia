@@ -89,7 +89,7 @@ int ProcXSendExtensionEvent(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xSendExtensionEventReq);
     XRequestFieldCard32(client, &stuff.destination);
-    mixin(X_REQUEST_FIELD_CARD16!"count");
+    XRequestFieldCard16(client, &stuff.count);
 
     if (client.req_len !=
         int32ForBytes(xSendExtensionEventReq.sizeof) + stuff.count +

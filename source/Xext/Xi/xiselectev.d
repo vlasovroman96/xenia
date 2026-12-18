@@ -123,7 +123,7 @@ int ProcXISelectEvents(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXISelectEventsReq);
     XRequestFieldCard32(client, &stuff.win);
-    mixin(X_REQUEST_FIELD_CARD16!"num_masks");
+    XRequestFieldCard16(client, &stuff.num_masks);
 
     if (client.swapped) {
         int len = cast(int)(client.req_len - int32ForBytes(xXISelectEventsReq.sizeof));

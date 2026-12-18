@@ -226,8 +226,8 @@ void DamageExtSetCritical(ClientPtr pClient, bool critical)
 private int ProcDamageQueryVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!(xDamageQueryVersionReq));
-    mixin(X_REQUEST_FIELD_CARD32!("majorVersion"));
-    mixin(X_REQUEST_FIELD_CARD32!("minorVersion"));
+    XRequestFieldCard32(client, &stuff.majorVersion);
+    XRequestFieldCard32(client, &stuff.minorVersion);
 
     DamageClientPtr pDamageClient = mixin(GetDamageClient!(`client`));
 
@@ -338,8 +338,8 @@ private int doDamageCreate(ClientPtr client, DamageExtPtr* ext, xDamageCreateReq
 private int ProcDamageCreate(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDamageCreateReq);
-    mixin(X_REQUEST_FIELD_CARD32!("damage"));
-    mixin(X_REQUEST_FIELD_CARD32!("drawable"));
+    XRequestFieldCard32(client, &stuff.damage);
+    XRequestFieldCard32(client, &stuff.drawable);
 
 static if(XINERAMA){
     if (damageUseXinerama)
@@ -353,7 +353,7 @@ static if(XINERAMA){
 private int ProcDamageDestroy(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDamageDestroyReq);
-    mixin(X_REQUEST_FIELD_CARD32!("damage"));
+    XRequestFieldCard32(client, &stuff.damage);
 
     DamageExtPtr pDamageExt = void;
     mixin(VERIFY_DAMAGEEXT!(`pDamageExt`, `stuff.damage`, `client`, `DixDestroyAccess`));
@@ -441,9 +441,9 @@ static if(XINERAMA){
 private int ProcDamageSubtract(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDamageSubtractReq);
-    mixin(X_REQUEST_FIELD_CARD32!("damage"));
-    mixin(X_REQUEST_FIELD_CARD32!("repair"));
-    mixin(X_REQUEST_FIELD_CARD32!("parts"));
+    XRequestFieldCard32(client, &stuff.damage);
+    XRequestFieldCard32(client, &stuff.repair);
+    XRequestFieldCard32(client, &stuff.parts);
 
     DamageExtPtr pDamageExt = void;
     RegionPtr pRepair = void;
@@ -476,8 +476,8 @@ private int ProcDamageSubtract(ClientPtr client)
 private int ProcDamageAdd(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDamageAddReq);
-    mixin(X_REQUEST_FIELD_CARD32!("drawable"));
-    mixin(X_REQUEST_FIELD_CARD32!("region"));
+    XRequestFieldCard32(client, &stuff.drawable);
+    XRequestFieldCard32(client, &stuff.region);
 
     DrawablePtr pDrawable = void;
     RegionPtr pRegion = void;

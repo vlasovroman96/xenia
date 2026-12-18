@@ -202,8 +202,8 @@ private Bool _XkbCheckRequestBounds(ClientPtr client, void* stuff, void* from, v
 int ProcXkbUseExtension(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbUseExtensionReq);
-    mixin(X_REQUEST_FIELD_CARD16!"wantedMajor");
-    mixin(X_REQUEST_FIELD_CARD16!"wantedMinor");
+    XRequestFieldCard16(client, &stuff.wantedMajor);
+    XRequestFieldCard16(client, &stuff.wantedMinor);
 
     int supported = void;
 
@@ -243,12 +243,12 @@ int ProcXkbUseExtension(ClientPtr client)
 int ProcXkbSelectEvents(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSelectEventsReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"affectWhich");
-    mixin(X_REQUEST_FIELD_CARD16!"clear");
-    mixin(X_REQUEST_FIELD_CARD16!"selectAll");
-    mixin(X_REQUEST_FIELD_CARD16!"affectMap");
-    mixin(X_REQUEST_FIELD_CARD16!"map");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.affectWhich);
+    XRequestFieldCard16(client, &stuff.clear);
+    XRequestFieldCard16(client, &stuff.selectAll);
+    XRequestFieldCard16(client, &stuff.affectMap);
+    XRequestFieldCard16(client, &stuff.map);
     /* more swapping done down below */
 
     if (client.swapped) {
@@ -582,13 +582,13 @@ private int _XkbBell(ClientPtr client, DeviceIntPtr dev, WindowPtr pWin, int bel
 int ProcXkbBell(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbBellReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"bellClass");
-    mixin(X_REQUEST_FIELD_CARD16!"bellID");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.bellClass);
+    XRequestFieldCard16(client, &stuff.bellID);
     XRequestFieldCard32(client, &stuff.name);
     XRequestFieldCard32(client, &stuff.window);
-    mixin(X_REQUEST_FIELD_CARD16!"pitch");
-    mixin(X_REQUEST_FIELD_CARD16!"duration");
+    XRequestFieldCard16(client, &stuff.pitch);
+    XRequestFieldCard16(client, &stuff.duration);
 
     DeviceIntPtr dev = void;
     WindowPtr pWin = void;
@@ -673,7 +673,7 @@ int ProcXkbBell(ClientPtr client)
 int ProcXkbGetState(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetStateReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
 
     DeviceIntPtr dev = void;
     XkbStateRec* xkb = void;
@@ -707,8 +707,8 @@ int ProcXkbGetState(ClientPtr client)
 int ProcXkbLatchLockState(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbLatchLockStateReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"groupLatch");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.groupLatch);
 
     if (!(client.xkbClientFlags & _XkbClientInitialized))
         return BadAccess;
@@ -772,7 +772,7 @@ int ProcXkbLatchLockState(ClientPtr client)
 int ProcXkbGetControls(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetControlsReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
 
     XkbControlsPtr xkb = void;
     DeviceIntPtr dev = void;
@@ -839,29 +839,29 @@ int ProcXkbGetControls(ClientPtr client)
 int ProcXkbSetControls(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbSetControlsReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"affectInternalVMods");
-    mixin(X_REQUEST_FIELD_CARD16!"internalVMods");
-    mixin(X_REQUEST_FIELD_CARD16!"affectIgnoreLockVMods");
-    mixin(X_REQUEST_FIELD_CARD16!"ignoreLockVMods");
-    mixin(X_REQUEST_FIELD_CARD16!"axOptions");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.affectInternalVMods);
+    XRequestFieldCard16(client, &stuff.internalVMods);
+    XRequestFieldCard16(client, &stuff.affectIgnoreLockVMods);
+    XRequestFieldCard16(client, &stuff.ignoreLockVMods);
+    XRequestFieldCard16(client, &stuff.axOptions);
     XRequestFieldCard32(client, &stuff.affectEnabledCtrls);
     XRequestFieldCard32(client, &stuff.enabledCtrls);
     XRequestFieldCard32(client, &stuff.changeCtrls);
-    mixin(X_REQUEST_FIELD_CARD16!"repeatDelay");
-    mixin(X_REQUEST_FIELD_CARD16!"repeatInterval");
-    mixin(X_REQUEST_FIELD_CARD16!"slowKeysDelay");
-    mixin(X_REQUEST_FIELD_CARD16!"debounceDelay");
-    mixin(X_REQUEST_FIELD_CARD16!"mkDelay");
-    mixin(X_REQUEST_FIELD_CARD16!"mkInterval");
-    mixin(X_REQUEST_FIELD_CARD16!"mkTimeToMax");
-    mixin(X_REQUEST_FIELD_CARD16!"mkMaxSpeed");
-    mixin(X_REQUEST_FIELD_CARD16!"mkCurve");
-    mixin(X_REQUEST_FIELD_CARD16!"axTimeout");
+    XRequestFieldCard16(client, &stuff.repeatDelay);
+    XRequestFieldCard16(client, &stuff.repeatInterval);
+    XRequestFieldCard16(client, &stuff.slowKeysDelay);
+    XRequestFieldCard16(client, &stuff.debounceDelay);
+    XRequestFieldCard16(client, &stuff.mkDelay);
+    XRequestFieldCard16(client, &stuff.mkInterval);
+    XRequestFieldCard16(client, &stuff.mkTimeToMax);
+    XRequestFieldCard16(client, &stuff.mkMaxSpeed);
+    XRequestFieldCard16(client, &stuff.mkCurve);
+    XRequestFieldCard16(client, &stuff.axTimeout);
     XRequestFieldCard32(client, &stuff.axtCtrlsMask);
     XRequestFieldCard32(client, &stuff.axtCtrlsValues);
-    mixin(X_REQUEST_FIELD_CARD16!"axtOptsMask");
-    mixin(X_REQUEST_FIELD_CARD16!"axtOptsValues");
+    XRequestFieldCard16(client, &stuff.axtOptsMask);
+    XRequestFieldCard16(client, &stuff.axtOptsValues);
 
     DeviceIntPtr dev = void, tmpd = void;
     XkbSrvInfoPtr xkbi = void;
@@ -1464,10 +1464,10 @@ private void XkbAssembleMap(ClientPtr client, XkbDescPtr xkb, xkbGetMapReply rep
 int ProcXkbGetMap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetMapReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"full");
-    mixin(X_REQUEST_FIELD_CARD16!"partial");
-    mixin(X_REQUEST_FIELD_CARD16!"virtualMods");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.full);
+    XRequestFieldCard16(client, &stuff.partial);
+    XRequestFieldCard16(client, &stuff.virtualMods);
 
     if (!(client.xkbClientFlags & _XkbClientInitialized))
         return BadAccess;
@@ -2694,12 +2694,12 @@ private int _XkbSetMap(ClientPtr client, DeviceIntPtr dev, xkbSetMapReq* req, ch
 int ProcXkbSetMap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetMapReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"present");
-    mixin(X_REQUEST_FIELD_CARD16!"flags");
-    mixin(X_REQUEST_FIELD_CARD16!"totalSyms");
-    mixin(X_REQUEST_FIELD_CARD16!"totalActs");
-    mixin(X_REQUEST_FIELD_CARD16!"virtualMods");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.present);
+    XRequestFieldCard16(client, &stuff.flags);
+    XRequestFieldCard16(client, &stuff.totalSyms);
+    XRequestFieldCard16(client, &stuff.totalActs);
+    XRequestFieldCard16(client, &stuff.virtualMods);
 
     DeviceIntPtr dev = void, master = void;
     char* tmp = void;
@@ -2842,9 +2842,9 @@ private void XkbAssembleCompatMap(ClientPtr client, XkbCompatMapPtr compat, xkbG
 int ProcXkbGetCompatMap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetCompatMapReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"firstSI");
-    mixin(X_REQUEST_FIELD_CARD16!"nSI");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.firstSI);
+    XRequestFieldCard16(client, &stuff.nSI);
 
     if (!(client.xkbClientFlags & _XkbClientInitialized))
         return BadAccess;
@@ -3046,9 +3046,9 @@ private int _XkbSetCompatMap(ClientPtr client, DeviceIntPtr dev, xkbSetCompatMap
 int ProcXkbSetCompatMap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetCompatMapReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"firstSI");
-    mixin(X_REQUEST_FIELD_CARD16!"nSI");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.firstSI);
+    XRequestFieldCard16(client, &stuff.nSI);
 
     DeviceIntPtr dev = void;
     char* data = void;
@@ -3108,7 +3108,7 @@ int ProcXkbSetCompatMap(ClientPtr client)
 int ProcXkbGetIndicatorState(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetIndicatorStateReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
 
     XkbSrvLedInfoPtr sli = void;
     DeviceIntPtr dev = void;
@@ -3171,7 +3171,7 @@ private void XkbAssembleIndicatorMap(ClientPtr client, XkbIndicatorPtr indicator
 int ProcXkbGetIndicatorMap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetIndicatorMapReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
     XRequestFieldCard32(client, &stuff.which);
 
     DeviceIntPtr dev = void;
@@ -3252,7 +3252,7 @@ private int _XkbSetIndicatorMap(ClientPtr client, DeviceIntPtr dev, int which, x
 int ProcXkbSetIndicatorMap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetIndicatorMapReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
     XRequestFieldCard32(client, &stuff.which);
 
     int i = void, bit = void;
@@ -3316,9 +3316,9 @@ int ProcXkbSetIndicatorMap(ClientPtr client)
 int ProcXkbGetNamedIndicator(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetNamedIndicatorReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"ledClass");
-    mixin(X_REQUEST_FIELD_CARD16!"ledID");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.ledClass);
+    XRequestFieldCard16(client, &stuff.ledID);
     XRequestFieldCard32(client, &stuff.indicator);
 
     DeviceIntPtr dev = void;
@@ -3506,11 +3506,11 @@ private int _XkbSetNamedIndicator(ClientPtr client, DeviceIntPtr dev, xkbSetName
 int ProcXkbSetNamedIndicator(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbSetNamedIndicatorReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"ledClass");
-    mixin(X_REQUEST_FIELD_CARD16!"ledID");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.ledClass);
+    XRequestFieldCard16(client, &stuff.ledID);
     XRequestFieldCard32(client, &stuff.indicator);
-    mixin(X_REQUEST_FIELD_CARD16!"virtualMods");
+    XRequestFieldCard16(client, &stuff.virtualMods);
     XRequestFieldCard32(client, &stuff.ctrls);
 
     int rc = void;
@@ -3790,7 +3790,7 @@ private void XkbAssembleNames(ClientPtr client, XkbDescPtr xkb, xkbGetNamesReply
 int ProcXkbGetNames(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetNamesReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
     XRequestFieldCard32(client, &stuff.which);
 
     DeviceIntPtr dev = void;
@@ -4218,11 +4218,11 @@ private int _XkbSetNames(ClientPtr client, DeviceIntPtr dev, xkbSetNamesReq* stu
 int ProcXkbSetNames(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetNamesReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"virtualMods");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.virtualMods);
     XRequestFieldCard32(client, &stuff.which);
     XRequestFieldCard32(client, &stuff.indicators);
-    mixin(X_REQUEST_FIELD_CARD16!"totalKTLevelNames");
+    XRequestFieldCard16(client, &stuff.totalKTLevelNames);
 
     DeviceIntPtr dev = void;
     CARD32* tmp = void;
@@ -4755,7 +4755,7 @@ private void XkbAssembleGeometry(ClientPtr client, XkbGeometryPtr geom, xkbGetGe
 int ProcXkbGetGeometry(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetGeometryReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
     XRequestFieldCard32(client, &stuff.name);
 
     DeviceIntPtr dev = void;
@@ -5335,14 +5335,14 @@ private int _XkbSetGeometry(ClientPtr client, DeviceIntPtr dev, xkbSetGeometryRe
 int ProcXkbSetGeometry(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetGeometryReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
     XRequestFieldCard32(client, &stuff.name);
-    mixin(X_REQUEST_FIELD_CARD16!"widthMM");
-    mixin(X_REQUEST_FIELD_CARD16!"heightMM");
-    mixin(X_REQUEST_FIELD_CARD16!"nProperties");
-    mixin(X_REQUEST_FIELD_CARD16!"nColors");
-    mixin(X_REQUEST_FIELD_CARD16!"nDoodads");
-    mixin(X_REQUEST_FIELD_CARD16!"nKeyAliases");
+    XRequestFieldCard16(client, &stuff.widthMM);
+    XRequestFieldCard16(client, &stuff.heightMM);
+    XRequestFieldCard16(client, &stuff.nProperties);
+    XRequestFieldCard16(client, &stuff.nColors);
+    XRequestFieldCard16(client, &stuff.nDoodads);
+    XRequestFieldCard16(client, &stuff.nKeyAliases);
 
     DeviceIntPtr dev = void;
     int rc = void;
@@ -5376,7 +5376,7 @@ int ProcXkbSetGeometry(ClientPtr client)
 int ProcXkbPerClientFlags(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbPerClientFlagsReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
     XRequestFieldCard32(client, &stuff.change);
     XRequestFieldCard32(client, &stuff.value);
     XRequestFieldCard32(client, &stuff.ctrlsToChange);
@@ -5516,8 +5516,8 @@ private char* GetComponentSpec(ClientPtr client, xkbGetKbdByNameReq* stuff, ubyt
 int ProcXkbListComponents(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbListComponentsReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"maxNames");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.maxNames);
 
     DeviceIntPtr dev = void;
     uint len = void;
@@ -5595,9 +5595,9 @@ private uint XkbConvertGetByNameComponents(Bool toXkm, uint orig)
 int ProcXkbGetKbdByName(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbGetKbdByNameReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"want");
-    mixin(X_REQUEST_FIELD_CARD16!"need");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.want);
+    XRequestFieldCard16(client, &stuff.need);
 
     DeviceIntPtr dev = void;
     DeviceIntPtr tmpd = void;
@@ -6185,10 +6185,10 @@ private int FillDeviceLedFBs(DeviceIntPtr dev, int class_, int id, uint wantLeng
 int ProcXkbGetDeviceInfo(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetDeviceInfoReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"wanted");
-    mixin(X_REQUEST_FIELD_CARD16!"ledClass");
-    mixin(X_REQUEST_FIELD_CARD16!"ledID");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.wanted);
+    XRequestFieldCard16(client, &stuff.ledClass);
+    XRequestFieldCard16(client, &stuff.ledID);
 
     DeviceIntPtr dev = void;
     int status = void;
@@ -6596,9 +6596,9 @@ private int _XkbSetDeviceInfo(ClientPtr client, DeviceIntPtr dev, xkbSetDeviceIn
 int ProcXkbSetDeviceInfo(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetDeviceInfoReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD16!"change");
-    mixin(X_REQUEST_FIELD_CARD16!"nDeviceLedFBs");
+    XRequestFieldCard16(client, &stuff.deviceSpec);
+    XRequestFieldCard16(client, &stuff.change);
+    XRequestFieldCard16(client, &stuff.nDeviceLedFBs);
 
     DeviceIntPtr dev = void;
     int rc = void;
@@ -6667,7 +6667,7 @@ int ProcXkbSetDebuggingFlags(ClientPtr client)
     XRequestFieldCard32(client, &stuff.flags);
     XRequestFieldCard32(client, &stuff.affectCtrls);
     XRequestFieldCard32(client, &stuff.ctrls);
-    mixin(X_REQUEST_FIELD_CARD16!"msgLength");
+    XRequestFieldCard16(client, &stuff.msgLength);
 
     CARD32 newFlags = void, newCtrls = void, extraLength = void;
     int rc = void;

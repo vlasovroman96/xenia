@@ -75,7 +75,7 @@ import common.swap;
 int ProcXIQueryPointer(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIQueryPointerReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
     XRequestFieldCard32(client, &stuff.win);
 
     int rc = void;

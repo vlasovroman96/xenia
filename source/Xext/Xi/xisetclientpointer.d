@@ -59,7 +59,7 @@ int ProcXISetClientPointer(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXISetClientPointerReq);
     XRequestFieldCard32(client, &stuff.win);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
 
     DeviceIntPtr pDev = void;
     ClientPtr targetClient = void;

@@ -77,8 +77,8 @@ enum string EXT_MASK(string ext) = `((` ~ ext ~ `) & 0x7F)`;
 private int ProcGEQueryVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xGEQueryVersionReq);
-    mixin(X_REQUEST_FIELD_CARD16!("majorVersion"));
-    mixin(X_REQUEST_FIELD_CARD16!("minorVersion"));
+    XRequestFieldCard16(client, &stuff.majorVersion);
+    XRequestFieldCard16(client, &stuff.minorVersion);
 
     GEClientInfoPtr pGEClient = mixin(GEGetClient!(`client`));
 

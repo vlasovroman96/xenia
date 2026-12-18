@@ -335,7 +335,7 @@ private int ProcVidModeQueryVersion(ClientPtr client)
 private int ProcVidModeGetModeLine(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeGetModeLineReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
 
     VidModePtr pVidMode = void;
     DisplayModePtr mode = void;
@@ -455,7 +455,7 @@ private void fillModeInfoV2(RPCBuffer* rpcbuf, int dotClock, DisplayModePtr mode
 private int ProcVidModeGetAllModeLines(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeGetAllModeLinesReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
 
     VidModePtr pVidMode = void;
     DisplayModePtr mode = void;
@@ -528,14 +528,14 @@ private int ProcVidModeAddModeLine(ClientPtr client)
             int32ForBytes(xXF86OldVidModeAddModeLineReq.sizeof));
 
         XRequestFieldCard32(client, &stuff.screen);
-        mixin(X_REQUEST_FIELD_CARD16!"hdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"htotal");
-        mixin(X_REQUEST_FIELD_CARD16!"vdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"vtotal");
+        XRequestFieldCard16(client, &stuff.hdisplay);
+        XRequestFieldCard16(client, &stuff.hsyncstart);
+        XRequestFieldCard16(client, &stuff.hsyncend);
+        XRequestFieldCard16(client, &stuff.htotal);
+        XRequestFieldCard16(client, &stuff.vdisplay);
+        XRequestFieldCard16(client, &stuff.vsyncstart);
+        XRequestFieldCard16(client, &stuff.vsyncend);
+        XRequestFieldCard16(client, &stuff.vtotal);
         XRequestFieldCard32(client, &stuff.flags);
         XRequestFieldCard32(client, &stuff.privsize);
         mixin(X_REQUEST_REST_CARD32!());
@@ -579,15 +579,15 @@ private int ProcVidModeAddModeLine(ClientPtr client)
             int32ForBytes(xXF86VidModeAddModeLineReq.sizeof));
 
         XRequestFieldCard32(client, &stuff.screen);
-        mixin(X_REQUEST_FIELD_CARD16!"hdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"htotal");
-        mixin(X_REQUEST_FIELD_CARD16!"hskew");
-        mixin(X_REQUEST_FIELD_CARD16!"vdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"vtotal");
+        XRequestFieldCard16(client, &stuff.hdisplay);
+        XRequestFieldCard16(client, &stuff.hsyncstart);
+        XRequestFieldCard16(client, &stuff.hsyncend);
+        XRequestFieldCard16(client, &stuff.htotal);
+        XRequestFieldCard16(client, &stuff.hskew);
+        XRequestFieldCard16(client, &stuff.vdisplay);
+        XRequestFieldCard16(client, &stuff.vsyncstart);
+        XRequestFieldCard16(client, &stuff.vsyncend);
+        XRequestFieldCard16(client, &stuff.vtotal);
         XRequestFieldCard32(client, &stuff.flags);
         XRequestFieldCard32(client, &stuff.privsize);
         mixin(X_REQUEST_REST_CARD32!());
@@ -728,14 +728,14 @@ private int ProcVidModeDeleteModeLine(ClientPtr client)
     if (ClientMajorVersion(client) < 2) {
         mixin(X_REQUEST_HEAD_AT_LEAST!xXF86OldVidModeDeleteModeLineReq);
         XRequestFieldCard32(client, &stuff.screen);
-        mixin(X_REQUEST_FIELD_CARD16!"hdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"htotal");
-        mixin(X_REQUEST_FIELD_CARD16!"vdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"vtotal");
+        XRequestFieldCard16(client, &stuff.hdisplay);
+        XRequestFieldCard16(client, &stuff.hsyncstart);
+        XRequestFieldCard16(client, &stuff.hsyncend);
+        XRequestFieldCard16(client, &stuff.htotal);
+        XRequestFieldCard16(client, &stuff.vdisplay);
+        XRequestFieldCard16(client, &stuff.vsyncstart);
+        XRequestFieldCard16(client, &stuff.vsyncend);
+        XRequestFieldCard16(client, &stuff.vtotal);
         XRequestFieldCard32(client, &stuff.flags);
         XRequestFieldCard32(client, &stuff.privsize);
         mixin(X_REQUEST_REST_CARD32!());
@@ -774,15 +774,15 @@ private int ProcVidModeDeleteModeLine(ClientPtr client)
     else {
         mixin(X_REQUEST_HEAD_AT_LEAST!xXF86VidModeDeleteModeLineReq);
         XRequestFieldCard32(client, &stuff.screen);
-        mixin(X_REQUEST_FIELD_CARD16!"hdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"htotal");
-        mixin(X_REQUEST_FIELD_CARD16!"hskew");
-        mixin(X_REQUEST_FIELD_CARD16!"vdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"vtotal");
+        XRequestFieldCard16(client, &stuff.hdisplay);
+        XRequestFieldCard16(client, &stuff.hsyncstart);
+        XRequestFieldCard16(client, &stuff.hsyncend);
+        XRequestFieldCard16(client, &stuff.htotal);
+        XRequestFieldCard16(client, &stuff.hskew);
+        XRequestFieldCard16(client, &stuff.vdisplay);
+        XRequestFieldCard16(client, &stuff.vsyncstart);
+        XRequestFieldCard16(client, &stuff.vsyncend);
+        XRequestFieldCard16(client, &stuff.vtotal);
         XRequestFieldCard32(client, &stuff.flags);
         XRequestFieldCard32(client, &stuff.privsize);
         mixin(X_REQUEST_REST_CARD32!());
@@ -889,14 +889,14 @@ private int ProcVidModeModModeLine(ClientPtr client)
         mixin(X_REQUEST_HEAD_AT_LEAST!(xXF86OldVidModeDeleteModeLineReq));
 
          XRequestFieldCard32(client, &stuff.screen);
-        mixin(X_REQUEST_FIELD_CARD16!"hdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"htotal");
-        mixin(X_REQUEST_FIELD_CARD16!"vdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"vtotal");
+        XRequestFieldCard16(client, &stuff.hdisplay);
+        XRequestFieldCard16(client, &stuff.hsyncstart);
+        XRequestFieldCard16(client, &stuff.hsyncend);
+        XRequestFieldCard16(client, &stuff.htotal);
+        XRequestFieldCard16(client, &stuff.vdisplay);
+        XRequestFieldCard16(client, &stuff.vsyncstart);
+        XRequestFieldCard16(client, &stuff.vsyncend);
+        XRequestFieldCard16(client, &stuff.vtotal);
         XRequestFieldCard32(client, &stuff.flags);
         XRequestFieldCard32(client, &stuff.privsize);
         mixin(X_REQUEST_REST_CARD32!());
@@ -927,15 +927,15 @@ private int ProcVidModeModModeLine(ClientPtr client)
     else {
         mixin(X_REQUEST_HEAD_AT_LEAST!xXF86VidModeModModeLineReq);
         XRequestFieldCard32(client, &stuff.screen);
-        mixin(X_REQUEST_FIELD_CARD16!"hdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"htotal");
-        mixin(X_REQUEST_FIELD_CARD16!"hskew");
-        mixin(X_REQUEST_FIELD_CARD16!"vdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"vtotal");
+        XRequestFieldCard16(client, &stuff.hdisplay);
+        XRequestFieldCard16(client, &stuff.hsyncstart);
+        XRequestFieldCard16(client, &stuff.hsyncend);
+        XRequestFieldCard16(client, &stuff.htotal);
+        XRequestFieldCard16(client, &stuff.hskew);
+        XRequestFieldCard16(client, &stuff.vdisplay);
+        XRequestFieldCard16(client, &stuff.vsyncstart);
+        XRequestFieldCard16(client, &stuff.vsyncend);
+        XRequestFieldCard16(client, &stuff.vtotal);
         XRequestFieldCard32(client, &stuff.flags);
         XRequestFieldCard32(client, &stuff.privsize);
         mixin(X_REQUEST_REST_CARD32!());
@@ -1052,14 +1052,14 @@ private int ProcVidModeValidateModeLine(ClientPtr client)
     if (ClientMajorVersion(client) < 2) {
         mixin(X_REQUEST_HEAD_AT_LEAST!xXF86OldVidModeValidateModeLineReq);
         XRequestFieldCard32(client, &stuff.screen);
-        mixin(X_REQUEST_FIELD_CARD16!"hdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"htotal");
-        mixin(X_REQUEST_FIELD_CARD16!"vdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"vtotal");
+        XRequestFieldCard16(client, &stuff.hdisplay);
+        XRequestFieldCard16(client, &stuff.hsyncstart);
+        XRequestFieldCard16(client, &stuff.hsyncend);
+        XRequestFieldCard16(client, &stuff.htotal);
+        XRequestFieldCard16(client, &stuff.vdisplay);
+        XRequestFieldCard16(client, &stuff.vsyncstart);
+        XRequestFieldCard16(client, &stuff.vsyncend);
+        XRequestFieldCard16(client, &stuff.vtotal);
         XRequestFieldCard32(client, &stuff.flags);
         XRequestFieldCard32(client, &stuff.privsize);
         mixin(X_REQUEST_REST_CARD32!());
@@ -1090,15 +1090,15 @@ private int ProcVidModeValidateModeLine(ClientPtr client)
     else {
         mixin(X_REQUEST_HEAD_AT_LEAST!xXF86VidModeValidateModeLineReq);
         XRequestFieldCard32(client, &stuff.screen);
-        mixin(X_REQUEST_FIELD_CARD16!"hdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"hsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"htotal");
-        mixin(X_REQUEST_FIELD_CARD16!"hskew");
-        mixin(X_REQUEST_FIELD_CARD16!"vdisplay");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncstart");
-        mixin(X_REQUEST_FIELD_CARD16!"vsyncend");
-        mixin(X_REQUEST_FIELD_CARD16!"vtotal");
+        XRequestFieldCard16(client, &stuff.hdisplay);
+        XRequestFieldCard16(client, &stuff.hsyncstart);
+        XRequestFieldCard16(client, &stuff.hsyncend);
+        XRequestFieldCard16(client, &stuff.htotal);
+        XRequestFieldCard16(client, &stuff.hskew);
+        XRequestFieldCard16(client, &stuff.vdisplay);
+        XRequestFieldCard16(client, &stuff.vsyncstart);
+        XRequestFieldCard16(client, &stuff.vsyncend);
+        XRequestFieldCard16(client, &stuff.vtotal);
         XRequestFieldCard32(client, &stuff.flags);
         XRequestFieldCard32(client, &stuff.privsize);
         mixin(X_REQUEST_REST_CARD32!());
@@ -1194,8 +1194,8 @@ private int VidModeValidateModeLine(ClientPtr client, xXF86VidModeValidateModeLi
 private int ProcVidModeSwitchMode(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeSwitchModeReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
-    mixin(X_REQUEST_FIELD_CARD16!"zoom");
+    XRequestFieldCard16(client, &stuff.screen);
+    XRequestFieldCard16(client, &stuff.zoom);
 
     VidModePtr pVidMode = void;
 
@@ -1336,8 +1336,8 @@ private int VidModeSwitchToMode(ClientPtr client, xXF86VidModeSwitchToModeReq* s
 private int ProcVidModeLockModeSwitch(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeLockModeSwitchReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
-    mixin(X_REQUEST_FIELD_CARD16!"lock");
+    XRequestFieldCard16(client, &stuff.screen);
+    XRequestFieldCard16(client, &stuff.lock);
 
     VidModePtr pVidMode = void;
 
@@ -1371,7 +1371,7 @@ pragma(inline, true) private CARD32 _combine_f(vidMonitorValue a, vidMonitorValu
 private int ProcVidModeGetMonitor(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeGetMonitorReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
 
     // DEBUG_P("XF86VidModeGetMonitor");
 
@@ -1419,7 +1419,7 @@ private int ProcVidModeGetMonitor(ClientPtr client)
 private int ProcVidModeGetViewPort(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeGetViewPortReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
 
     VidModePtr pVidMode = void;
     int x = void, y = void;
@@ -1450,7 +1450,7 @@ private int ProcVidModeGetViewPort(ClientPtr client)
 private int ProcVidModeSetViewPort(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeSetViewPortReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
     XRequestFieldCard32(client, &stuff.x);
     XRequestFieldCard32(client, &stuff.y);
 
@@ -1479,7 +1479,7 @@ private int ProcVidModeSetViewPort(ClientPtr client)
 private int ProcVidModeGetDotClocks(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeGetDotClocksReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
 
     VidModePtr pVidMode = void;
     int numClocks = void;
@@ -1530,7 +1530,7 @@ private int ProcVidModeGetDotClocks(ClientPtr client)
 private int ProcVidModeSetGamma(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeSetGammaReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
     XRequestFieldCard32(client, &stuff.red);
     XRequestFieldCard32(client, &stuff.green);
     XRequestFieldCard32(client, &stuff.blue);
@@ -1562,7 +1562,7 @@ private int ProcVidModeSetGamma(ClientPtr client)
 private int ProcVidModeGetGamma(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeGetGammaReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
 
     VidModePtr pVidMode = void;
     float red = void, green = void, blue = void;
@@ -1596,8 +1596,8 @@ private int ProcVidModeGetGamma(ClientPtr client)
 private int ProcVidModeSetGammaRamp(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXF86VidModeSetGammaRampReq);
-    mixin(X_REQUEST_FIELD_CARD16!"size");
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.size);
+    XRequestFieldCard16(client, &stuff.screen);
 
     mixin(REQUEST_FIXED_SIZE!("xXF86VidModeSetGammaRampReq",
                        "((stuff.size + 1) & ~1) * 6"));
@@ -1638,8 +1638,8 @@ private int ProcVidModeSetGammaRamp(ClientPtr client)
 private int ProcVidModeGetGammaRamp(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeGetGammaRampReq);
-    mixin(X_REQUEST_FIELD_CARD16!"size");
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.size);
+    XRequestFieldCard16(client, &stuff.screen);
 
     ScreenPtr pScreen = dixGetScreenPtr(cast(uint)stuff.screen);
     if (!pScreen)
@@ -1684,7 +1684,7 @@ private int ProcVidModeGetGammaRamp(ClientPtr client)
 private int ProcVidModeGetGammaRampSize(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeGetGammaRampSizeReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
 
     VidModePtr pVidMode = void;
 
@@ -1708,7 +1708,7 @@ private int ProcVidModeGetGammaRampSize(ClientPtr client)
 private int ProcVidModeGetPermissions(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeGetPermissionsReq);
-    mixin(X_REQUEST_FIELD_CARD16!"screen");
+    XRequestFieldCard16(client, &stuff.screen);
 
     if (!dixScreenExists(stuff.screen))
         return BadValue;
@@ -1727,8 +1727,8 @@ private int ProcVidModeGetPermissions(ClientPtr client)
 private int ProcVidModeSetClientVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86VidModeSetClientVersionReq);
-    mixin(X_REQUEST_FIELD_CARD16!"major");
-    mixin(X_REQUEST_FIELD_CARD16!"minor");
+    XRequestFieldCard16(client, &stuff.major);
+    XRequestFieldCard16(client, &stuff.minor);
 
     VidModePrivPtr pPriv = void;
 

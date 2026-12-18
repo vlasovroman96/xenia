@@ -135,7 +135,7 @@ private void SDPMSInfoNotifyEvent(xGenericEvent* from, xGenericEvent* to)
 private int ProcDPMSSelectInput(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDPMSSelectInputReq);
-    mixin(X_REQUEST_FIELD_CARD32!("eventMask"));
+    XRequestFieldCard32(client, &stuff.eventMask);
 
     DPMSEventPtr pEvent = void, pNewEvent = void; DPMSEventPtr* pHead = void;
     XID clientResource = void;
@@ -315,8 +315,8 @@ int DPMSSet(ClientPtr client, int level)
 private int ProcDPMSGetVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDPMSGetVersionReq);
-    mixin(X_REQUEST_FIELD_CARD16!"majorVersion");
-    mixin(X_REQUEST_FIELD_CARD16!"minorVersion");
+    XRequestFieldCard16(client, &stuff.majorVersion);
+    XRequestFieldCard16(client, &stuff.minorVersion);
 
     xDPMSGetVersionReply reply = {
         majorVersion: SERVER_DPMS_MAJOR_VERSION,
@@ -360,9 +360,9 @@ private int ProcDPMSGetTimeouts(ClientPtr client)
 private int ProcDPMSSetTimeouts(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDPMSSetTimeoutsReq);
-    mixin(X_REQUEST_FIELD_CARD16!("standby"));
-    mixin(X_REQUEST_FIELD_CARD16!("suspend"));
-    mixin(X_REQUEST_FIELD_CARD16!("off"));
+    XRequestFieldCard16(client, &stuff.standby);
+    XRequestFieldCard16(client, &stuff.suspend);
+    XRequestFieldCard16(client, &stuff.off);
 
     if ((stuff.off != 0) && (stuff.off < stuff.suspend)) {
         client.errorValue = cast(uint)stuff.off;
@@ -415,7 +415,7 @@ private int ProcDPMSDisable(ClientPtr client)
 private int ProcDPMSForceLevel(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDPMSForceLevelReq);
-    mixin(X_REQUEST_FIELD_CARD16!("level"));
+    XRequestFieldCard16(client, &stuff.level);
 
     if (!DPMSEnabled) {
         return BadMatch;

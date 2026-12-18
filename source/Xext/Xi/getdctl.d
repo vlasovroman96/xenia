@@ -116,7 +116,7 @@ int ProcXGetDeviceControl(ClientPtr client)
     DeviceIntPtr dev = void;
 
     mixin(X_REQUEST_HEAD_STRUCT!xGetDeviceControlReq);
-    mixin(X_REQUEST_FIELD_CARD16!"control");
+    XRequestFieldCard16(client, &stuff.control);
 
     int rc = dixLookupDevice(&dev, stuff.deviceid, client, DixGetAttrAccess);
     if (rc != Success)

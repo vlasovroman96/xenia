@@ -85,8 +85,8 @@ int ProcXGrabDeviceKey(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xGrabDeviceKeyReq);
     XRequestFieldCard32(client, &stuff.grabWindow);
-    mixin(X_REQUEST_FIELD_CARD16!"modifiers");
-    mixin(X_REQUEST_FIELD_CARD16!"event_count");
+    XRequestFieldCard16(client, &stuff.modifiers);
+    XRequestFieldCard16(client, &stuff.event_count);
     mixin(X_REQUEST_REST_COUNT_CARD32!("stuff.event_count"));
 
     int ret = void;

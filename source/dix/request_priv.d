@@ -171,12 +171,16 @@ enum string X_REQUEST_HEAD_NO_CHECK(string type) = `
     if (stuff is null) return (BadLength); 
 `;
 /* swap a CARD16 request struct field if necessary */
-enum string X_REQUEST_FIELD_CARD16(string field) = `
-    if (client.swapped) swaps(&stuff.` ~ field ~ `);`;
+// enum string X_REQUEST_FIELD_CARD16(string field) = `
+//     if (client.swapped) swaps(&stuff.` ~ field ~ `);`;
+void XRequestFieldCard16(T)(ClientPtr client, T* field) {
+    if(client.swapped)
+        swaps(field);
+}
 
-/* swap a CARD32 request struct field if necessary */
-enum string X_REQUEST_FIELD_CARD32(alias field) = `
-    if (client.swapped) swapl(&stuff.` ~ field ~ `);`;
+// /* swap a CARD32 request struct field if necessary */
+// enum string X_REQUEST_FIELD_CARD32(alias field) = `
+//     if (client.swapped) swapl(&stuff.` ~ field ~ `);`;
 
 void XRequestFieldCard32(T)(ClientPtr client, T* field) {
     if(client.swapped)

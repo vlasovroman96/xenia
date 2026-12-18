@@ -80,7 +80,7 @@ import common.swap;
 int ProcXGetExtensionVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xGetExtensionVersionReq);
-    mixin(X_REQUEST_FIELD_CARD16!"nbytes");
+    XRequestFieldCard16(client, &stuff.nbytes);
 
     if (client.req_len != int32ForBytes(xGetExtensionVersionReq.sizeof +
                                         stuff.nbytes))

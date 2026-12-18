@@ -50,7 +50,7 @@ import common.swap;
 int ProcXISetFocus(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXISetFocusReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
     XRequestFieldCard32(client, &stuff.focus);
     XRequestFieldCard32(client, &stuff.time);
 
@@ -70,7 +70,7 @@ int ProcXISetFocus(ClientPtr client)
 int ProcXIGetFocus(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXIGetFocusReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
 
     DeviceIntPtr dev = void;
     int ret = void;

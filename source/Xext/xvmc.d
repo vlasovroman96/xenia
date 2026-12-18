@@ -187,8 +187,8 @@ private int ProcXvMCCreateContext(ClientPtr client)
 
     mixin(X_REQUEST_HEAD_STRUCT!xvmcCreateContextReq);
     XRequestFieldCard32(client, &stuff.context_id);
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
     XRequestFieldCard32(client, &stuff.flags);
 
     mixin(VALIDATE_XV_PORT!("stuff.port", "pPort", "DixReadAccess"));
@@ -360,8 +360,8 @@ private int ProcXvMCCreateSubpicture(ClientPtr client)
     XRequestFieldCard32(client, &stuff.subpicture_id);
     XRequestFieldCard32(client, &stuff.context_id);
     XRequestFieldCard32(client, &stuff.xvimage_id);
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
 
     Bool image_supported = False;
     CARD32* data = null;

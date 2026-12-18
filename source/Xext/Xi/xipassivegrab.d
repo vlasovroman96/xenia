@@ -60,13 +60,13 @@ import common.swap;
 int ProcXIPassiveGrabDevice(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXIPassiveGrabDeviceReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
     XRequestFieldCard32(client, &stuff.grab_window);
     XRequestFieldCard32(client, &stuff.cursor);
     XRequestFieldCard32(client, &stuff.time);
     XRequestFieldCard32(client, &stuff.detail);
-    mixin(X_REQUEST_FIELD_CARD16!"mask_len");
-    mixin(X_REQUEST_FIELD_CARD16!"num_modifiers");
+    XRequestFieldCard16(client, &stuff.mask_len);
+    XRequestFieldCard16(client, &stuff.num_modifiers);
     mixin(REQUEST_FIXED_SIZE!("xXIPassiveGrabDeviceReq",
         "(cast(uint) stuff.mask_len + stuff.num_modifiers) *4"));
     mixin(X_REQUEST_REST_CARD32!()); /* event mask and modifiers list */
@@ -247,9 +247,9 @@ int ProcXIPassiveUngrabDevice(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXIPassiveUngrabDeviceReq);
     XRequestFieldCard32(client, &stuff.grab_window);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
     XRequestFieldCard32(client, &stuff.detail);
-    mixin(X_REQUEST_FIELD_CARD16!"num_modifiers");
+    XRequestFieldCard16(client, &stuff.num_modifiers);
     mixin(REQUEST_FIXED_SIZE!("xXIPassiveUngrabDeviceReq",
                        "(cast(uint) stuff.num_modifiers) << 2"));
     mixin(X_REQUEST_REST_CARD32!()); /* modifiers list */

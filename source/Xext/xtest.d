@@ -110,7 +110,7 @@ DeviceIntPtr xtestpointer, xtestkeyboard;
 private int ProcXTestGetVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXTestGetVersionReq);
-    mixin(X_REQUEST_FIELD_CARD16!"minorVersion");
+    XRequestFieldCard16(client, &stuff.minorVersion);
 
     xXTestGetVersionReply reply = {
         majorVersion: XTestMajorVersion,

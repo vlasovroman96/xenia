@@ -355,8 +355,8 @@ private void SecurityStartAuthorizationTimer(SecurityAuthorizationPtr pAuth)
 private int ProcSecurityQueryVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSecurityQueryVersionReq);
-    mixin(X_REQUEST_FIELD_CARD16!"majorVersion");
-    mixin(X_REQUEST_FIELD_CARD16!"minorVersion");
+    XRequestFieldCard16(client, &stuff.majorVersion);
+    XRequestFieldCard16(client, &stuff.minorVersion);
 
     xSecurityQueryVersionReply reply = {
         majorVersion: SERVER_SECURITY_MAJOR_VERSION,
@@ -402,8 +402,8 @@ private int SecurityEventSelectForAuthorization(SecurityAuthorizationPtr pAuth, 
 private int ProcSecurityGenerateAuthorization(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xSecurityGenerateAuthorizationReq);
-    mixin(X_REQUEST_FIELD_CARD16!"nbytesAuthProto");
-    mixin(X_REQUEST_FIELD_CARD16!"nbytesAuthData");
+    XRequestFieldCard16(client, &stuff.nbytesAuthProto);
+    XRequestFieldCard16(client, &stuff.nbytesAuthData);
     XRequestFieldCard32(client, &stuff.valueMask);
 
     int len = void;                    /* request length in CARD32s */

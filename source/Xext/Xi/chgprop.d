@@ -83,7 +83,7 @@ int ProcXChangeDeviceDontPropagateList(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xChangeDeviceDontPropagateListReq);
     XRequestFieldCard32(client, &stuff.window);
-    mixin(X_REQUEST_FIELD_CARD16!"count");
+    XRequestFieldCard16(client, &stuff.count);
     mixin(X_REQUEST_REST_COUNT_CARD32!("stuff.count"));
 
     int i = void, rc = void;

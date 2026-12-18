@@ -199,8 +199,8 @@ int ProcRotateProperties(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xRotatePropertiesReq);
     XRequestFieldCard32(client, &stuff.window);
-    mixin(X_REQUEST_FIELD_CARD16!"nAtoms");
-    mixin(X_REQUEST_FIELD_CARD16!"nPositions");
+    XRequestFieldCard16(client, &stuff.nAtoms);
+    XRequestFieldCard16(client, &stuff.nPositions);
     mixin(X_REQUEST_REST_CARD32!());
 
     int delta = void, rc = void;

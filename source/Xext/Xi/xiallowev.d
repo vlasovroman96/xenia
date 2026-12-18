@@ -75,7 +75,7 @@ int ProcXIAllowEvents(ClientPtr client)
                         xi_client.minor_version, 2, 2) >= 0) {
         // Xi >= v2.2 request
         mixin(X_REQUEST_HEAD_AT_LEAST!xXI2_2AllowEventsReq);
-        mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+        XRequestFieldCard16(client, &stuff.deviceid);
         XRequestFieldCard32(client, &stuff.time);
         XRequestFieldCard32(client, &stuff.touchid);
         XRequestFieldCard32(client, &stuff.grab_window);
@@ -90,7 +90,7 @@ int ProcXIAllowEvents(ClientPtr client)
     else {
         // Xi < v2.2 request
         mixin(X_REQUEST_HEAD_AT_LEAST!xXIAllowEventsReq);
-        mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+        XRequestFieldCard16(client, &stuff.deviceid);
         XRequestFieldCard32(client, &stuff.time);
 
         clientTime = stuff.time;

@@ -403,7 +403,7 @@ int ProcXFixesSetCursorName(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXFixesSetCursorNameReq);
     XRequestFieldCard32(client, &stuff.cursor);
-    mixin(X_REQUEST_FIELD_CARD16!"nbytes");
+    XRequestFieldCard16(client, &stuff.nbytes);
     mixin(REQUEST_FIXED_SIZE!("xXFixesSetCursorNameReq", "stuff.nbytes"));
 
     CursorPtr pCursor = void;
@@ -631,7 +631,7 @@ int ProcXFixesChangeCursorByName(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXFixesChangeCursorByNameReq);
     XRequestFieldCard32(client, &stuff.source);
-    mixin(X_REQUEST_FIELD_CARD16!"nbytes");
+    XRequestFieldCard16(client, &stuff.nbytes);
     mixin(REQUEST_FIXED_SIZE!("xXFixesChangeCursorByNameReq", "stuff.nbytes"));
 
     CursorPtr pSource = void;
@@ -871,13 +871,13 @@ int ProcXFixesCreatePointerBarrier(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXFixesCreatePointerBarrierReq);
 
-    mixin(X_REQUEST_FIELD_CARD16!"num_devices");
+    XRequestFieldCard16(client, &stuff.num_devices);
     XRequestFieldCard32(client, &stuff.barrier);
     XRequestFieldCard32(client, &stuff.window);
-    mixin(X_REQUEST_FIELD_CARD16!"x1");
-    mixin(X_REQUEST_FIELD_CARD16!"y1");
-    mixin(X_REQUEST_FIELD_CARD16!"x2");
-    mixin(X_REQUEST_FIELD_CARD16!"y2");
+    XRequestFieldCard16(client, &stuff.x1);
+    XRequestFieldCard16(client, &stuff.y1);
+    XRequestFieldCard16(client, &stuff.x2);
+    XRequestFieldCard16(client, &stuff.y2);
     XRequestFieldCard32(client, &stuff.directions);
     mixin(X_REQUEST_REST_COUNT_CARD16!("stuff.num_devices"));
 

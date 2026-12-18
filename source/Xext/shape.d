@@ -308,8 +308,8 @@ private int ProcShapeRectangles(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xShapeRectanglesReq);
     XRequestFieldCard32(client, &stuff.dest);
-    mixin(X_REQUEST_FIELD_CARD16!"xOff");
-    mixin(X_REQUEST_FIELD_CARD16!"yOff");
+    XRequestFieldCard16(client, &stuff.xOff);
+    XRequestFieldCard16(client, &stuff.yOff);
     mixin(X_REQUEST_REST_CARD16!());
 
 static if(XINERAMA){
@@ -406,8 +406,8 @@ private int ProcShapeMask(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShapeMaskReq);
     XRequestFieldCard32(client, &stuff.dest);
-    mixin(X_REQUEST_FIELD_CARD16!"xOff");
-    mixin(X_REQUEST_FIELD_CARD16!"yOff");
+    XRequestFieldCard16(client, &stuff.xOff);
+    XRequestFieldCard16(client, &stuff.yOff);
     XRequestFieldCard32(client, &stuff.src);
 
 static if(XINERAMA){
@@ -535,8 +535,8 @@ private int ProcShapeCombine(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xShapeCombineReq);
     XRequestFieldCard32(client, &stuff.dest);
-    mixin(X_REQUEST_FIELD_CARD16!"xOff");
-    mixin(X_REQUEST_FIELD_CARD16!"yOff");
+    XRequestFieldCard16(client, &stuff.xOff);
+    XRequestFieldCard16(client, &stuff.yOff);
     XRequestFieldCard32(client, &stuff.src);
 
 static if(XINERAMA){
@@ -605,8 +605,8 @@ private int ProcShapeOffset(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xShapeOffsetReq);
     XRequestFieldCard32(client, &stuff.dest);
-    mixin(X_REQUEST_FIELD_CARD16!"yOff");
-    mixin(X_REQUEST_FIELD_CARD16!"yOff");
+    XRequestFieldCard16(client, &stuff.yOff);
+    XRequestFieldCard16(client, &stuff.yOff);
 
 static if(XINERAMA){
     PanoramiXRes* win = void;

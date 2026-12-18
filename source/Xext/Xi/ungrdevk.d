@@ -89,7 +89,7 @@ int ProcXUngrabDeviceKey(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xUngrabDeviceKeyReq);
     XRequestFieldCard32(client, &stuff.grabWindow);
-    mixin(X_REQUEST_FIELD_CARD16!"modifiers");
+    XRequestFieldCard16(client, &stuff.modifiers);
 
     DeviceIntPtr dev = void;
     DeviceIntPtr mdev = void;

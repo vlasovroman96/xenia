@@ -68,7 +68,7 @@ int ProcXIChangeCursor(ClientPtr client)
     mixin(X_REQUEST_HEAD_STRUCT!xXIChangeCursorReq);
     XRequestFieldCard32(client, &stuff.win);
     XRequestFieldCard32(client, &stuff.cursor);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
 
     int rc = void;
     WindowPtr pWin = null;

@@ -71,11 +71,11 @@ int ProcXIWarpPointer(ClientPtr client)
     XRequestFieldCard32(client, &stuff.dst_win);
     XRequestFieldCard32(client, &stuff.src_x);
     XRequestFieldCard32(client, &stuff.src_y);
-    mixin(X_REQUEST_FIELD_CARD16!"src_width");
-    mixin(X_REQUEST_FIELD_CARD16!"src_height");
+    XRequestFieldCard16(client, &stuff.src_width);
+    XRequestFieldCard16(client, &stuff.src_height);
     XRequestFieldCard32(client, &stuff.dst_x);
     XRequestFieldCard32(client, &stuff.dst_y);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
 
     int rc = void;
     int x = void, y = void;

@@ -220,14 +220,14 @@ private int ProcXvPutVideo(ClientPtr client)
     XRequestFieldCard32(client, &stuff.port);
     XRequestFieldCard32(client, &stuff.drawable);
     XRequestFieldCard32(client, &stuff.gc);
-    mixin(X_REQUEST_FIELD_CARD16!"vid_x");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_y");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_w");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_h");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_x");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_y");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_w");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_h");
+    XRequestFieldCard16(client, &stuff.vid_x);
+    XRequestFieldCard16(client, &stuff.vid_y);
+    XRequestFieldCard16(client, &stuff.vid_w);
+    XRequestFieldCard16(client, &stuff.vid_h);
+    XRequestFieldCard16(client, &stuff.drw_x);
+    XRequestFieldCard16(client, &stuff.drw_y);
+    XRequestFieldCard16(client, &stuff.drw_w);
+    XRequestFieldCard16(client, &stuff.drw_h);
 
 static if(XINERAMA){
     if (xvUseXinerama)
@@ -274,14 +274,14 @@ private int ProcXvPutStill(ClientPtr client)
     XRequestFieldCard32(client, &stuff.port);
     XRequestFieldCard32(client, &stuff.drawable);
     XRequestFieldCard32(client, &stuff.gc);
-    mixin(X_REQUEST_FIELD_CARD16!"vid_x");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_y");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_w");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_h");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_x");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_y");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_w");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_h");
+    XRequestFieldCard16(client, &stuff.vid_x);
+    XRequestFieldCard16(client, &stuff.vid_y);
+    XRequestFieldCard16(client, &stuff.vid_w);
+    XRequestFieldCard16(client, &stuff.vid_h);
+    XRequestFieldCard16(client, &stuff.drw_x);
+    XRequestFieldCard16(client, &stuff.drw_y);
+    XRequestFieldCard16(client, &stuff.drw_w);
+    XRequestFieldCard16(client, &stuff.drw_h);
 
 static if(XINERAMA){
     if (xvUseXinerama)
@@ -296,14 +296,14 @@ private int ProcXvGetVideo(ClientPtr client)
     XRequestFieldCard32(client, &stuff.port);
     XRequestFieldCard32(client, &stuff.drawable);
     XRequestFieldCard32(client, &stuff.gc);
-    mixin(X_REQUEST_FIELD_CARD16!"vid_x");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_y");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_w");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_h");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_x");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_y");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_w");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_h");
+    XRequestFieldCard16(client, &stuff.vid_x);
+    XRequestFieldCard16(client, &stuff.vid_y);
+    XRequestFieldCard16(client, &stuff.vid_w);
+    XRequestFieldCard16(client, &stuff.vid_h);
+    XRequestFieldCard16(client, &stuff.drw_x);
+    XRequestFieldCard16(client, &stuff.drw_y);
+    XRequestFieldCard16(client, &stuff.drw_w);
+    XRequestFieldCard16(client, &stuff.drw_h);
 
     DrawablePtr pDraw = void;
     XvPortPtr pPort = void;
@@ -335,14 +335,14 @@ private int ProcXvGetStill(ClientPtr client)
     XRequestFieldCard32(client, &stuff.port);
     XRequestFieldCard32(client, &stuff.drawable);
     XRequestFieldCard32(client, &stuff.gc);
-    mixin(X_REQUEST_FIELD_CARD16!"vid_x");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_y");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_w");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_h");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_x");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_y");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_w");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_h");
+    XRequestFieldCard16(client, &stuff.vid_x);
+    XRequestFieldCard16(client, &stuff.vid_y);
+    XRequestFieldCard16(client, &stuff.vid_w);
+    XRequestFieldCard16(client, &stuff.vid_h);
+    XRequestFieldCard16(client, &stuff.drw_x);
+    XRequestFieldCard16(client, &stuff.drw_y);
+    XRequestFieldCard16(client, &stuff.drw_w);
+    XRequestFieldCard16(client, &stuff.drw_h);
 
     DrawablePtr pDraw = void;
     XvPortPtr pPort = void;
@@ -543,10 +543,10 @@ private int ProcXvQueryBestSize(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvQueryBestSizeReq);
     XRequestFieldCard32(client, &stuff.port);
-    mixin(X_REQUEST_FIELD_CARD16!"vid_w");
-    mixin(X_REQUEST_FIELD_CARD16!"vid_h");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_w");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_h");
+    XRequestFieldCard16(client, &stuff.vid_w);
+    XRequestFieldCard16(client, &stuff.vid_h);
+    XRequestFieldCard16(client, &stuff.drw_w);
+    XRequestFieldCard16(client, &stuff.drw_h);
 
     uint actual_width = void, actual_height = void;
     XvPortPtr pPort = void;
@@ -670,16 +670,16 @@ private int ProcXvPutImage(ClientPtr client)
     XRequestFieldCard32(client, &stuff.drawable);
     XRequestFieldCard32(client, &stuff.gc);
     XRequestFieldCard32(client, &stuff.id);
-    mixin(X_REQUEST_FIELD_CARD16!"src_x");
-    mixin(X_REQUEST_FIELD_CARD16!"src_y");
-    mixin(X_REQUEST_FIELD_CARD16!"src_w");
-    mixin(X_REQUEST_FIELD_CARD16!"src_h");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_x");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_y");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_w");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_h");
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
+    XRequestFieldCard16(client, &stuff.src_x);
+    XRequestFieldCard16(client, &stuff.src_y);
+    XRequestFieldCard16(client, &stuff.src_w);
+    XRequestFieldCard16(client, &stuff.src_h);
+    XRequestFieldCard16(client, &stuff.drw_x);
+    XRequestFieldCard16(client, &stuff.drw_y);
+    XRequestFieldCard16(client, &stuff.drw_w);
+    XRequestFieldCard16(client, &stuff.drw_h);
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
 
 static if(XINERAMA){
     if (xvUseXinerama)
@@ -779,16 +779,16 @@ static if(CONFIG_MITSHM){
     XRequestFieldCard32(client, &stuff.shmseg);
     XRequestFieldCard32(client, &stuff.id);
     XRequestFieldCard32(client, &stuff.offset);
-    mixin(X_REQUEST_FIELD_CARD16!"src_x");
-    mixin(X_REQUEST_FIELD_CARD16!"src_y");
-    mixin(X_REQUEST_FIELD_CARD16!"src_w");
-    mixin(X_REQUEST_FIELD_CARD16!"src_h");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_x");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_y");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_w");
-    mixin(X_REQUEST_FIELD_CARD16!"drw_h");
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
+    XRequestFieldCard16(client, &stuff.src_x);
+    XRequestFieldCard16(client, &stuff.src_y);
+    XRequestFieldCard16(client, &stuff.src_w);
+    XRequestFieldCard16(client, &stuff.src_h);
+    XRequestFieldCard16(client, &stuff.drw_x);
+    XRequestFieldCard16(client, &stuff.drw_y);
+    XRequestFieldCard16(client, &stuff.drw_w);
+    XRequestFieldCard16(client, &stuff.drw_h);
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
 
 static if(XINERAMA){
     if (xvUseXinerama)
@@ -807,8 +807,8 @@ private int ProcXvQueryImageAttributes(ClientPtr client)
     mixin(X_REQUEST_HEAD_STRUCT!xvQueryImageAttributesReq);
     XRequestFieldCard32(client, &stuff.port);
     XRequestFieldCard32(client, &stuff.id);
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
 
     int size = void, num_planes = void, i = void;
     CARD16 width = void, height = void;

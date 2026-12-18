@@ -978,7 +978,7 @@ int ProcXGetDeviceProperty(ClientPtr client)
 int ProcXIListProperties(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIListPropertiesReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
 
     RPCBuffer rpcbuf = { swapped: cast(bool)client.swapped, err_clear: True };
 
@@ -1000,7 +1000,7 @@ int ProcXIListProperties(ClientPtr client)
 int ProcXIChangeProperty(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXIChangePropertyReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
     XRequestFieldCard32(client, &stuff.property);
     XRequestFieldCard32(client, &stuff.type);
     XRequestFieldCard32(client, &stuff.num_items);
@@ -1036,7 +1036,7 @@ int ProcXIChangeProperty(ClientPtr client)
 int ProcXIDeleteProperty(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIDeletePropertyReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
     XRequestFieldCard32(client, &stuff.property);
 
     DeviceIntPtr dev = void;
@@ -1059,7 +1059,7 @@ int ProcXIDeleteProperty(ClientPtr client)
 int ProcXIGetProperty(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIGetPropertyReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
     XRequestFieldCard32(client, &stuff.property);
     XRequestFieldCard32(client, &stuff.type);
     XRequestFieldCard32(client, &stuff.offset);

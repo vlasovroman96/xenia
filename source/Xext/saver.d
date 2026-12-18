@@ -1111,11 +1111,11 @@ private int ProcScreenSaverSetAttributes(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xScreenSaverSetAttributesReq);
     XRequestFieldCard32(client, &stuff.drawable);
-    mixin(X_REQUEST_FIELD_CARD16!"x");
-    mixin(X_REQUEST_FIELD_CARD16!"y");
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
-    mixin(X_REQUEST_FIELD_CARD16!"borderWidth");
+    XRequestFieldCard16(client, &stuff.x);
+    XRequestFieldCard16(client, &stuff.y);
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
+    XRequestFieldCard16(client, &stuff.borderWidth);
     XRequestFieldCard32(client, &stuff.visualID);
     XRequestFieldCard32(client, &stuff.mask);
     mixin(X_REQUEST_REST_CARD32!());

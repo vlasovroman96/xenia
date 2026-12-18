@@ -334,10 +334,10 @@ int ProcXFixesInvertRegion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXFixesInvertRegionReq);
     XRequestFieldCard32(client, &stuff.source);
-    mixin(X_REQUEST_FIELD_CARD16!"x");
-    mixin(X_REQUEST_FIELD_CARD16!"y");
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
+    XRequestFieldCard16(client, &stuff.x);
+    XRequestFieldCard16(client, &stuff.y);
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
     XRequestFieldCard32(client, &stuff.destination);
 
     RegionPtr pSource = void, pDestination = void;
@@ -369,8 +369,8 @@ int ProcXFixesTranslateRegion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXFixesTranslateRegionReq);
     XRequestFieldCard32(client, &stuff.region);
-    mixin(X_REQUEST_FIELD_CARD16!"dx");
-    mixin(X_REQUEST_FIELD_CARD16!"dy");
+    XRequestFieldCard16(client, &stuff.dx);
+    XRequestFieldCard16(client, &stuff.dy);
 
     RegionPtr pRegion = void;
 
@@ -444,8 +444,8 @@ int ProcXFixesSetGCClipRegion(ClientPtr client)
     mixin(X_REQUEST_HEAD_STRUCT!xXFixesSetGCClipRegionReq);
     XRequestFieldCard32(client, &stuff.gc);
     XRequestFieldCard32(client, &stuff.region);
-    mixin(X_REQUEST_FIELD_CARD16!"xOrigin");
-    mixin(X_REQUEST_FIELD_CARD16!"yOrigin");
+    XRequestFieldCard16(client, &stuff.xOrigin);
+    XRequestFieldCard16(client, &stuff.yOrigin);
 
 static if(XINERAMA){
     if (XFixesUseXinerama)
@@ -562,8 +562,8 @@ int ProcXFixesSetWindowShapeRegion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXFixesSetWindowShapeRegionReq);
     XRequestFieldCard32(client, &stuff.dest);
-    mixin(X_REQUEST_FIELD_CARD16!"xOff");
-    mixin(X_REQUEST_FIELD_CARD16!"yOff");
+    XRequestFieldCard16(client, &stuff.xOff);
+    XRequestFieldCard16(client, &stuff.yOff);
     XRequestFieldCard32(client, &stuff.region);
 
 static if(XINERAMA){
@@ -584,8 +584,8 @@ int ProcXFixesSetPictureClipRegion(ClientPtr client)
     mixin(X_REQUEST_HEAD_STRUCT!xXFixesSetPictureClipRegionReq);
     XRequestFieldCard32(client, &stuff.picture);
     XRequestFieldCard32(client, &stuff.region);
-    mixin(X_REQUEST_FIELD_CARD16!"xOrigin");
-    mixin(X_REQUEST_FIELD_CARD16!"yOrigin");
+    XRequestFieldCard16(client, &stuff.xOrigin);
+    XRequestFieldCard16(client, &stuff.yOrigin);
 
 static if(XINERAMA){
     if (XFixesUseXinerama)
@@ -614,10 +614,10 @@ int ProcXFixesExpandRegion(ClientPtr client)
     mixin(X_REQUEST_HEAD_STRUCT!xXFixesExpandRegionReq);
     XRequestFieldCard32(client, &stuff.source);
     XRequestFieldCard32(client, &stuff.destination);
-    mixin(X_REQUEST_FIELD_CARD16!"left");
-    mixin(X_REQUEST_FIELD_CARD16!"right");
-    mixin(X_REQUEST_FIELD_CARD16!"top");
-    mixin(X_REQUEST_FIELD_CARD16!"bottom");
+    XRequestFieldCard16(client, &stuff.left);
+    XRequestFieldCard16(client, &stuff.right);
+    XRequestFieldCard16(client, &stuff.top);
+    XRequestFieldCard16(client, &stuff.bottom);
 
     RegionPtr pSource = void, pDestination = void;
     mixin(VERIFY_REGION!("pSource", "stuff.source", "client", "DixReadAccess"));

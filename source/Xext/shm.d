@@ -728,14 +728,14 @@ private int ProcShmPutImage(ClientPtr client)
     mixin(X_REQUEST_HEAD_STRUCT!xShmPutImageReq);
     XRequestFieldCard32(client, &stuff.drawable);
     XRequestFieldCard32(client, &stuff.gc);
-    mixin(X_REQUEST_FIELD_CARD16!"totalWidth");
-    mixin(X_REQUEST_FIELD_CARD16!"totalHeight");
-    mixin(X_REQUEST_FIELD_CARD16!"srcX");
-    mixin(X_REQUEST_FIELD_CARD16!"srcY");
-    mixin(X_REQUEST_FIELD_CARD16!"srcWidth");
-    mixin(X_REQUEST_FIELD_CARD16!"srcHeight");
-    mixin(X_REQUEST_FIELD_CARD16!"dstX");
-    mixin(X_REQUEST_FIELD_CARD16!"dstY");
+    XRequestFieldCard16(client, &stuff.totalWidth);
+    XRequestFieldCard16(client, &stuff.totalHeight);
+    XRequestFieldCard16(client, &stuff.srcX);
+    XRequestFieldCard16(client, &stuff.srcY);
+    XRequestFieldCard16(client, &stuff.srcWidth);
+    XRequestFieldCard16(client, &stuff.srcHeight);
+    XRequestFieldCard16(client, &stuff.dstX);
+    XRequestFieldCard16(client, &stuff.dstY);
     XRequestFieldCard32(client, &stuff.shmseg);
     XRequestFieldCard32(client, &stuff.offset);
 
@@ -790,10 +790,10 @@ private int ProcShmGetImage(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShmGetImageReq);
     XRequestFieldCard32(client, &stuff.drawable);
-    mixin(X_REQUEST_FIELD_CARD16!"x");
-    mixin(X_REQUEST_FIELD_CARD16!"y");
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
+    XRequestFieldCard16(client, &stuff.x);
+    XRequestFieldCard16(client, &stuff.y);
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
     XRequestFieldCard32(client, &stuff.planeMask);
     XRequestFieldCard32(client, &stuff.shmseg);
     XRequestFieldCard32(client, &stuff.offset);
@@ -939,8 +939,8 @@ private int ProcShmCreatePixmap(ClientPtr client)
     mixin(X_REQUEST_HEAD_STRUCT!xShmCreatePixmapReq);
     XRequestFieldCard32(client, &stuff.pid);
     XRequestFieldCard32(client, &stuff.drawable);
-    mixin(X_REQUEST_FIELD_CARD16!"width");
-    mixin(X_REQUEST_FIELD_CARD16!"height");
+    XRequestFieldCard16(client, &stuff.width);
+    XRequestFieldCard16(client, &stuff.height);
     XRequestFieldCard32(client, &stuff.shmseg);
     XRequestFieldCard32(client, &stuff.offset);
 

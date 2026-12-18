@@ -76,7 +76,7 @@ import common.swap;
 int ProcXIQueryDevice(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIQueryDeviceReq);
-    mixin(X_REQUEST_FIELD_CARD16!"deviceid");
+    XRequestFieldCard16(client, &stuff.deviceid);
 
     DeviceIntPtr dev = null;
     int rc = Success;
