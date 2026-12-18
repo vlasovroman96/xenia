@@ -221,7 +221,7 @@ enum string X_REQUEST_REST_COUNT_CARD32(string count) = `
 // enum string X_REPLY_FIELD_CARD16(string field) = `
 //     if (client.swapped) swaps(&reply.` ~ field ~ `);`;
 
-void XReplayFieldCard16(T)(ClientPtr client, T* field) {
+void XReplyFieldCard16(T)(ClientPtr client, T* field) {
     if(client.swapped) swaps(field);
 }
 
