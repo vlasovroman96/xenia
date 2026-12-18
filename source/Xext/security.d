@@ -404,7 +404,7 @@ private int ProcSecurityGenerateAuthorization(ClientPtr client)
     mixin(X_REQUEST_HEAD_AT_LEAST!xSecurityGenerateAuthorizationReq);
     mixin(X_REQUEST_FIELD_CARD16!"nbytesAuthProto");
     mixin(X_REQUEST_FIELD_CARD16!"nbytesAuthData");
-    mixin(X_REQUEST_FIELD_CARD32!"valueMask");
+    XRequestFieldCard32(client, &stuff.valueMask);
 
     int len = void;                    /* request length in CARD32s */
     Bool removeAuth = False;    /* if bailout, call RemoveAuthorization? */
@@ -574,7 +574,7 @@ private int ProcSecurityGenerateAuthorization(ClientPtr client)
 private int ProcSecurityRevokeAuthorization(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSecurityRevokeAuthorizationReq);
-    mixin(X_REQUEST_FIELD_CARD32!"authId");
+    XRequestFieldCard32(client, &stuff.authId);
 
     SecurityAuthorizationPtr pAuth = void;
 

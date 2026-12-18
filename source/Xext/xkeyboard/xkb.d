@@ -585,8 +585,8 @@ int ProcXkbBell(ClientPtr client)
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
     mixin(X_REQUEST_FIELD_CARD16!"bellClass");
     mixin(X_REQUEST_FIELD_CARD16!"bellID");
-    mixin(X_REQUEST_FIELD_CARD32!"name");
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.name);
+    XRequestFieldCard32(client, &stuff.window);
     mixin(X_REQUEST_FIELD_CARD16!"pitch");
     mixin(X_REQUEST_FIELD_CARD16!"duration");
 
@@ -845,9 +845,9 @@ int ProcXkbSetControls(ClientPtr client)
     mixin(X_REQUEST_FIELD_CARD16!"affectIgnoreLockVMods");
     mixin(X_REQUEST_FIELD_CARD16!"ignoreLockVMods");
     mixin(X_REQUEST_FIELD_CARD16!"axOptions");
-    mixin(X_REQUEST_FIELD_CARD32!"affectEnabledCtrls");
-    mixin(X_REQUEST_FIELD_CARD32!"enabledCtrls");
-    mixin(X_REQUEST_FIELD_CARD32!"changeCtrls");
+    XRequestFieldCard32(client, &stuff.affectEnabledCtrls);
+    XRequestFieldCard32(client, &stuff.enabledCtrls);
+    XRequestFieldCard32(client, &stuff.changeCtrls);
     mixin(X_REQUEST_FIELD_CARD16!"repeatDelay");
     mixin(X_REQUEST_FIELD_CARD16!"repeatInterval");
     mixin(X_REQUEST_FIELD_CARD16!"slowKeysDelay");
@@ -858,8 +858,8 @@ int ProcXkbSetControls(ClientPtr client)
     mixin(X_REQUEST_FIELD_CARD16!"mkMaxSpeed");
     mixin(X_REQUEST_FIELD_CARD16!"mkCurve");
     mixin(X_REQUEST_FIELD_CARD16!"axTimeout");
-    mixin(X_REQUEST_FIELD_CARD32!"axtCtrlsMask");
-    mixin(X_REQUEST_FIELD_CARD32!"axtCtrlsValues");
+    XRequestFieldCard32(client, &stuff.axtCtrlsMask);
+    XRequestFieldCard32(client, &stuff.axtCtrlsValues);
     mixin(X_REQUEST_FIELD_CARD16!"axtOptsMask");
     mixin(X_REQUEST_FIELD_CARD16!"axtOptsValues");
 
@@ -3172,7 +3172,7 @@ int ProcXkbGetIndicatorMap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetIndicatorMapReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD32!"which");
+    XRequestFieldCard32(client, &stuff.which);
 
     DeviceIntPtr dev = void;
     XkbDescPtr xkb = void;
@@ -3253,7 +3253,7 @@ int ProcXkbSetIndicatorMap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetIndicatorMapReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD32!"which");
+    XRequestFieldCard32(client, &stuff.which);
 
     int i = void, bit = void;
     int nIndicators = void;
@@ -3319,7 +3319,7 @@ int ProcXkbGetNamedIndicator(ClientPtr client)
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
     mixin(X_REQUEST_FIELD_CARD16!"ledClass");
     mixin(X_REQUEST_FIELD_CARD16!"ledID");
-    mixin(X_REQUEST_FIELD_CARD32!"indicator");
+    XRequestFieldCard32(client, &stuff.indicator);
 
     DeviceIntPtr dev = void;
     int i = 0;
@@ -3509,9 +3509,9 @@ int ProcXkbSetNamedIndicator(ClientPtr client)
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
     mixin(X_REQUEST_FIELD_CARD16!"ledClass");
     mixin(X_REQUEST_FIELD_CARD16!"ledID");
-    mixin(X_REQUEST_FIELD_CARD32!"indicator");
+    XRequestFieldCard32(client, &stuff.indicator);
     mixin(X_REQUEST_FIELD_CARD16!"virtualMods");
-    mixin(X_REQUEST_FIELD_CARD32!"ctrls");
+    XRequestFieldCard32(client, &stuff.ctrls);
 
     int rc = void;
     DeviceIntPtr dev = void;
@@ -3791,7 +3791,7 @@ int ProcXkbGetNames(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetNamesReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD32!"which");
+    XRequestFieldCard32(client, &stuff.which);
 
     DeviceIntPtr dev = void;
     XkbDescPtr xkb = void;
@@ -4220,8 +4220,8 @@ int ProcXkbSetNames(ClientPtr client)
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetNamesReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
     mixin(X_REQUEST_FIELD_CARD16!"virtualMods");
-    mixin(X_REQUEST_FIELD_CARD32!"which");
-    mixin(X_REQUEST_FIELD_CARD32!"indicators");
+    XRequestFieldCard32(client, &stuff.which);
+    XRequestFieldCard32(client, &stuff.indicators);
     mixin(X_REQUEST_FIELD_CARD16!"totalKTLevelNames");
 
     DeviceIntPtr dev = void;
@@ -4756,7 +4756,7 @@ int ProcXkbGetGeometry(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbGetGeometryReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD32!"name");
+    XRequestFieldCard32(client, &stuff.name);
 
     DeviceIntPtr dev = void;
     XkbGeometryPtr geom = void;
@@ -5336,7 +5336,7 @@ int ProcXkbSetGeometry(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetGeometryReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD32!"name");
+    XRequestFieldCard32(client, &stuff.name);
     mixin(X_REQUEST_FIELD_CARD16!"widthMM");
     mixin(X_REQUEST_FIELD_CARD16!"heightMM");
     mixin(X_REQUEST_FIELD_CARD16!"nProperties");
@@ -5377,11 +5377,11 @@ int ProcXkbPerClientFlags(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xkbPerClientFlagsReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceSpec");
-    mixin(X_REQUEST_FIELD_CARD32!"change");
-    mixin(X_REQUEST_FIELD_CARD32!"value");
-    mixin(X_REQUEST_FIELD_CARD32!"ctrlsToChange");
-    mixin(X_REQUEST_FIELD_CARD32!"autoCtrls");
-    mixin(X_REQUEST_FIELD_CARD32!"autoCtrlValues");
+    XRequestFieldCard32(client, &stuff.change);
+    XRequestFieldCard32(client, &stuff.value);
+    XRequestFieldCard32(client, &stuff.ctrlsToChange);
+    XRequestFieldCard32(client, &stuff.autoCtrls);
+    XRequestFieldCard32(client, &stuff.autoCtrlValues);
 
     DeviceIntPtr dev = void;
     XkbInterestPtr interest = void;
@@ -6663,10 +6663,10 @@ int ProcXkbSetDeviceInfo(ClientPtr client)
 int ProcXkbSetDebuggingFlags(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xkbSetDebuggingFlagsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"affectFlags");
-    mixin(X_REQUEST_FIELD_CARD32!"flags");
-    mixin(X_REQUEST_FIELD_CARD32!"affectCtrls");
-    mixin(X_REQUEST_FIELD_CARD32!"ctrls");
+    XRequestFieldCard32(client, &stuff.affectFlags);
+    XRequestFieldCard32(client, &stuff.flags);
+    XRequestFieldCard32(client, &stuff.affectCtrls);
+    XRequestFieldCard32(client, &stuff.ctrls);
     mixin(X_REQUEST_FIELD_CARD16!"msgLength");
 
     CARD32 newFlags = void, newCtrls = void, extraLength = void;

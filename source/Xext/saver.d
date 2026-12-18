@@ -647,7 +647,7 @@ private int ProcScreenSaverQueryVersion(ClientPtr client)
 private int ProcScreenSaverQueryInfo(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xScreenSaverQueryInfoReq);
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
+    XRequestFieldCard32(client, &stuff.drawable);
 
     DrawablePtr pDraw = void;
     int rc = dixLookupDrawable(&pDraw, stuff.drawable, client, 0,
@@ -706,8 +706,8 @@ private int ProcScreenSaverQueryInfo(ClientPtr client)
 private int ProcScreenSaverSelectInput(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xScreenSaverSelectInputReq);
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
-    mixin(X_REQUEST_FIELD_CARD32!"eventMask");
+    XRequestFieldCard32(client, &stuff.drawable);
+    XRequestFieldCard32(client, &stuff.eventMask);
 
     DrawablePtr pDraw = void;
     int rc = dixLookupDrawable(&pDraw, stuff.drawable, client, 0,
@@ -1110,14 +1110,14 @@ private int ScreenSaverUnsetAttributes(ClientPtr client, Drawable drawable)
 private int ProcScreenSaverSetAttributes(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xScreenSaverSetAttributesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
+    XRequestFieldCard32(client, &stuff.drawable);
     mixin(X_REQUEST_FIELD_CARD16!"x");
     mixin(X_REQUEST_FIELD_CARD16!"y");
     mixin(X_REQUEST_FIELD_CARD16!"width");
     mixin(X_REQUEST_FIELD_CARD16!"height");
     mixin(X_REQUEST_FIELD_CARD16!"borderWidth");
-    mixin(X_REQUEST_FIELD_CARD32!"visualID");
-    mixin(X_REQUEST_FIELD_CARD32!"mask");
+    XRequestFieldCard32(client, &stuff.visualID);
+    XRequestFieldCard32(client, &stuff.mask);
     mixin(X_REQUEST_REST_CARD32!());
 
 static if(XINERAMA){
@@ -1206,7 +1206,7 @@ static if(XINERAMA){
 private int ProcScreenSaverUnsetAttributes(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xScreenSaverUnsetAttributesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
+    XRequestFieldCard32(client, &stuff.drawable);
 
 static if(XINERAMA){
     if (!noPanoramiXExtension) {
@@ -1232,7 +1232,7 @@ static if(XINERAMA){
 private int ProcScreenSaverSuspend(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xScreenSaverSuspendReq);
-    mixin(X_REQUEST_FIELD_CARD32!"suspend");
+    XRequestFieldCard32(client, &stuff.suspend);
 
     ScreenSaverSuspensionPtr* prev = void; ScreenSaverSuspensionPtr this_ = void;
     BOOL suspend = void;

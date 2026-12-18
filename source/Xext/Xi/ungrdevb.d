@@ -86,7 +86,7 @@ enum AllModifiersMask = (
 int ProcXUngrabDeviceButton(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xUngrabDeviceButtonReq);
-    mixin(X_REQUEST_FIELD_CARD32!"grabWindow");
+    XRequestFieldCard32(client, &stuff.grabWindow);
     mixin(X_REQUEST_FIELD_CARD16!"modifiers");
 
     DeviceIntPtr dev = void;

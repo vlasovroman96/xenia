@@ -89,7 +89,7 @@ private int ProcXvQueryExtension(ClientPtr client)
 private int ProcXvQueryAdaptors(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvQueryAdaptorsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     int na = void, nf = void, rc = void;
     XvAdaptorPtr pa = void;
@@ -149,7 +149,7 @@ private int ProcXvQueryAdaptors(ClientPtr client)
 private int ProcXvQueryEncodings(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvQueryEncodingsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
+    XRequestFieldCard32(client, &stuff.port);
 
     XvPortPtr pPort = void;
     mixin(VALIDATE_XV_PORT!("stuff.port", "pPort", "DixReadAccess"));
@@ -217,9 +217,9 @@ static if(XINERAMA){
 private int ProcXvPutVideo(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvPutVideoReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
-    mixin(X_REQUEST_FIELD_CARD32!"gc");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.drawable);
+    XRequestFieldCard32(client, &stuff.gc);
     mixin(X_REQUEST_FIELD_CARD16!"vid_x");
     mixin(X_REQUEST_FIELD_CARD16!"vid_y");
     mixin(X_REQUEST_FIELD_CARD16!"vid_w");
@@ -271,9 +271,9 @@ static if(XINERAMA){
 private int ProcXvPutStill(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvPutStillReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
-    mixin(X_REQUEST_FIELD_CARD32!"gc");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.drawable);
+    XRequestFieldCard32(client, &stuff.gc);
     mixin(X_REQUEST_FIELD_CARD16!"vid_x");
     mixin(X_REQUEST_FIELD_CARD16!"vid_y");
     mixin(X_REQUEST_FIELD_CARD16!"vid_w");
@@ -293,9 +293,9 @@ static if(XINERAMA){
 private int ProcXvGetVideo(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvGetVideoReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
-    mixin(X_REQUEST_FIELD_CARD32!"gc");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.drawable);
+    XRequestFieldCard32(client, &stuff.gc);
     mixin(X_REQUEST_FIELD_CARD16!"vid_x");
     mixin(X_REQUEST_FIELD_CARD16!"vid_y");
     mixin(X_REQUEST_FIELD_CARD16!"vid_w");
@@ -332,9 +332,9 @@ private int ProcXvGetVideo(ClientPtr client)
 private int ProcXvGetStill(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvGetStillReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
-    mixin(X_REQUEST_FIELD_CARD32!"gc");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.drawable);
+    XRequestFieldCard32(client, &stuff.gc);
     mixin(X_REQUEST_FIELD_CARD16!"vid_x");
     mixin(X_REQUEST_FIELD_CARD16!"vid_y");
     mixin(X_REQUEST_FIELD_CARD16!"vid_w");
@@ -374,7 +374,7 @@ private int ProcXvSelectVideoNotify(ClientPtr client)
     int rc = void;
 
     mixin(X_REQUEST_HEAD_STRUCT!xvSelectVideoNotifyReq);
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
+    XRequestFieldCard32(client, &stuff.drawable);
 
     rc = dixLookupDrawable(&pDraw, stuff.drawable, client, 0,
                            DixReceiveAccess);
@@ -387,7 +387,7 @@ private int ProcXvSelectVideoNotify(ClientPtr client)
 private int ProcXvSelectPortNotify(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvSelectPortNotifyReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
+    XRequestFieldCard32(client, &stuff.port);
 
     XvPortPtr pPort = void;
     mixin(VALIDATE_XV_PORT!("stuff.port", "pPort", "DixReadAccess"));
@@ -398,8 +398,8 @@ private int ProcXvSelectPortNotify(ClientPtr client)
 private int ProcXvGrabPort(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvGrabPortReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"time");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.time);
 
     int result = void, status = void;
     XvPortPtr pPort = void;
@@ -421,8 +421,8 @@ private int ProcXvGrabPort(ClientPtr client)
 private int ProcXvUngrabPort(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvUngrabPortReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"time");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.time);
 
     XvPortPtr pPort = void;
     mixin(VALIDATE_XV_PORT!("stuff.port", "pPort", "DixReadAccess"));
@@ -454,8 +454,8 @@ static if(XINERAMA){
 private int ProcXvStopVideo(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvStopVideoReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.drawable);
 
 static if(XINERAMA){
     if (xvUseXinerama)
@@ -496,9 +496,9 @@ static if(XINERAMA){
 private int ProcXvSetPortAttribute(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvSetPortAttributeReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"attribute");
-    mixin(X_REQUEST_FIELD_CARD32!"value");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.attribute);
+    XRequestFieldCard32(client, &stuff.value);
 
 static if(XINERAMA){
     if (xvUseXinerama)
@@ -514,8 +514,8 @@ private int ProcXvGetPortAttribute(ClientPtr client)
     XvPortPtr pPort = void;
 
     mixin(X_REQUEST_HEAD_STRUCT!xvGetPortAttributeReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"attribute");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.attribute);
 
     mixin(VALIDATE_XV_PORT!("stuff.port", "pPort", "DixGetAttrAccess"));
 
@@ -542,7 +542,7 @@ private int ProcXvGetPortAttribute(ClientPtr client)
 private int ProcXvQueryBestSize(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvQueryBestSizeReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
+    XRequestFieldCard32(client, &stuff.port);
     mixin(X_REQUEST_FIELD_CARD16!"vid_w");
     mixin(X_REQUEST_FIELD_CARD16!"vid_h");
     mixin(X_REQUEST_FIELD_CARD16!"drw_w");
@@ -572,7 +572,7 @@ private int ProcXvQueryBestSize(ClientPtr client)
 private int ProcXvQueryPortAttributes(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvQueryPortAttributesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
+    XRequestFieldCard32(client, &stuff.port);
 
     int i = void;
     XvPortPtr pPort = void;
@@ -666,10 +666,10 @@ static if(XINERAMA){
 private int ProcXvPutImage(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xvPutImageReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
-    mixin(X_REQUEST_FIELD_CARD32!"gc");
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.drawable);
+    XRequestFieldCard32(client, &stuff.gc);
+    XRequestFieldCard32(client, &stuff.id);
     mixin(X_REQUEST_FIELD_CARD16!"src_x");
     mixin(X_REQUEST_FIELD_CARD16!"src_y");
     mixin(X_REQUEST_FIELD_CARD16!"src_w");
@@ -773,12 +773,12 @@ private int ProcXvShmPutImage(ClientPtr client)
 {
 static if(CONFIG_MITSHM){
     mixin(X_REQUEST_HEAD_STRUCT!xvShmPutImageReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
-    mixin(X_REQUEST_FIELD_CARD32!"gc");
-    mixin(X_REQUEST_FIELD_CARD32!"shmseg");
-    mixin(X_REQUEST_FIELD_CARD32!"id");
-    mixin(X_REQUEST_FIELD_CARD32!"offset");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.drawable);
+    XRequestFieldCard32(client, &stuff.gc);
+    XRequestFieldCard32(client, &stuff.shmseg);
+    XRequestFieldCard32(client, &stuff.id);
+    XRequestFieldCard32(client, &stuff.offset);
     mixin(X_REQUEST_FIELD_CARD16!"src_x");
     mixin(X_REQUEST_FIELD_CARD16!"src_y");
     mixin(X_REQUEST_FIELD_CARD16!"src_w");
@@ -805,8 +805,8 @@ mixin __size_assert!(int, INT32.sizeof);
 private int ProcXvQueryImageAttributes(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvQueryImageAttributesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.id);
     mixin(X_REQUEST_FIELD_CARD16!"width");
     mixin(X_REQUEST_FIELD_CARD16!"height");
 
@@ -874,7 +874,7 @@ static if(XvMCExtension) {
 private int ProcXvListImageFormats(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvListImageFormatsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
+    XRequestFieldCard32(client, &stuff.port);
 
     XvPortPtr pPort = void;
     XvImagePtr pImage = void;

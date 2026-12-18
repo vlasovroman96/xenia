@@ -834,7 +834,7 @@ int XIDestroyPointerBarrier(ClientPtr client, xXFixesDestroyPointerBarrierReq* s
 int ProcXIBarrierReleasePointer(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXIBarrierReleasePointerReq);
-    mixin(X_REQUEST_FIELD_CARD32!"num_barriers");
+    XRequestFieldCard32(client, &stuff.num_barriers);
 
     if (stuff.num_barriers > core.stdc.stdint.UINT32_MAX / xXIBarrierReleasePointerInfo.sizeof)
         return BadLength;

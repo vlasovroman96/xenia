@@ -130,7 +130,7 @@ private int ProcXvMCListSurfaceTypes(ClientPtr client)
     XvMCAdaptorPtr adaptor = null;
 
     mixin(X_REQUEST_HEAD_STRUCT!xvmcListSurfaceTypesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
+    XRequestFieldCard32(client, &stuff.port);
 
     mixin(VALIDATE_XV_PORT!("stuff.port", "pPort", "DixReadAccess"));
 
@@ -186,10 +186,10 @@ private int ProcXvMCCreateContext(ClientPtr client)
     XvMCSurfaceInfoPtr surface = null;
 
     mixin(X_REQUEST_HEAD_STRUCT!xvmcCreateContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"context_id");
+    XRequestFieldCard32(client, &stuff.context_id);
     mixin(X_REQUEST_FIELD_CARD16!"width");
     mixin(X_REQUEST_FIELD_CARD16!"height");
-    mixin(X_REQUEST_FIELD_CARD32!"flags");
+    XRequestFieldCard32(client, &stuff.flags);
 
     mixin(VALIDATE_XV_PORT!("stuff.port", "pPort", "DixReadAccess"));
 
@@ -271,7 +271,7 @@ private int ProcXvMCCreateContext(ClientPtr client)
 private int ProcXvMCDestroyContext(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvmcDestroyContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"context_id");
+    XRequestFieldCard32(client, &stuff.context_id);
 
     void* val = void;
 
@@ -288,8 +288,8 @@ private int ProcXvMCDestroyContext(ClientPtr client)
 private int ProcXvMCCreateSurface(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvmcCreateSurfaceReq);
-    mixin(X_REQUEST_FIELD_CARD32!"surface_id");
-    mixin(X_REQUEST_FIELD_CARD32!"context_id");
+    XRequestFieldCard32(client, &stuff.surface_id);
+    XRequestFieldCard32(client, &stuff.context_id);
 
     CARD32* data = null;
     int dwords = 0;
@@ -340,7 +340,7 @@ private int ProcXvMCCreateSurface(ClientPtr client)
 private int ProcXvMCDestroySurface(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvmcDestroySurfaceReq);
-    mixin(X_REQUEST_FIELD_CARD32!"surface_id");
+    XRequestFieldCard32(client, &stuff.surface_id);
 
     void* val = void;
 
@@ -357,9 +357,9 @@ private int ProcXvMCDestroySurface(ClientPtr client)
 private int ProcXvMCCreateSubpicture(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvmcCreateSubpictureReq);
-    mixin(X_REQUEST_FIELD_CARD32!"subpicture_id");
-    mixin(X_REQUEST_FIELD_CARD32!"context_id");
-    mixin(X_REQUEST_FIELD_CARD32!"xvimage_id");
+    XRequestFieldCard32(client, &stuff.subpicture_id);
+    XRequestFieldCard32(client, &stuff.context_id);
+    XRequestFieldCard32(client, &stuff.xvimage_id);
     mixin(X_REQUEST_FIELD_CARD16!"width");
     mixin(X_REQUEST_FIELD_CARD16!"height");
 
@@ -467,7 +467,7 @@ private int ProcXvMCCreateSubpicture(ClientPtr client)
 private int ProcXvMCDestroySubpicture(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvmcDestroySubpictureReq);
-    mixin(X_REQUEST_FIELD_CARD32!"subpicture_id");
+    XRequestFieldCard32(client, &stuff.subpicture_id);
 
     void* val = void;
 
@@ -484,8 +484,8 @@ private int ProcXvMCDestroySubpicture(ClientPtr client)
 private int ProcXvMCListSubpictureTypes(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvmcListSubpictureTypesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"surface_type_id");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.surface_type_id);
 
     XvPortPtr pPort = void;
     XvMCScreenPtr pScreenPriv = void;
@@ -591,9 +591,9 @@ private int ProcXvMCListSubpictureTypes(ClientPtr client)
 private int ProcXvMCGetDRInfo(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xvmcGetDRInfoReq);
-    mixin(X_REQUEST_FIELD_CARD32!"port");
-    mixin(X_REQUEST_FIELD_CARD32!"shmKey");
-    mixin(X_REQUEST_FIELD_CARD32!"magic");
+    XRequestFieldCard32(client, &stuff.port);
+    XRequestFieldCard32(client, &stuff.shmKey);
+    XRequestFieldCard32(client, &stuff.magic);
 
     XvPortPtr pPort = void;
     ScreenPtr pScreen = void;

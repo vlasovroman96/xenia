@@ -87,7 +87,7 @@ private int ProcXCMiscGetXIDRange(ClientPtr client)
 private int ProcXCMiscGetXIDList(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXCMiscGetXIDListReq);
-    mixin(X_REQUEST_FIELD_CARD32!"count");
+    XRequestFieldCard32(client, &stuff.count);
 
     if (stuff.count > uint.max / XID.sizeof) {
         return BadAlloc;

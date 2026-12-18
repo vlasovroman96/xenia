@@ -178,6 +178,11 @@ enum string X_REQUEST_FIELD_CARD16(string field) = `
 enum string X_REQUEST_FIELD_CARD32(alias field) = `
     if (client.swapped) swapl(&stuff.` ~ field ~ `);`;
 
+void XRequestFieldCard32(T)(ClientPtr client, T* field) {
+    if(client.swapped)
+        swapl(field);
+}
+
 /* swap a CARD64 request struct field if necessary */
 enum string X_REQUEST_FIELD_CARD64(string field) = `
     if (client.swapped) swapll(&stuff.` ~ field~ `);`;

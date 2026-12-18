@@ -79,7 +79,7 @@ import common.swap;
 int ProcXUngrabDevice(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xUngrabDeviceReq);
-    mixin(X_REQUEST_FIELD_CARD32!"time");
+    XRequestFieldCard32(client, &stuff.time);
 
     DeviceIntPtr dev = void;
     GrabPtr grab = void;

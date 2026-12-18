@@ -106,8 +106,8 @@ enum XFixesClientPrivateKey = (&XFixesClientPrivateKeyRec);
 private int ProcXFixesQueryVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXFixesQueryVersionReq);
-    mixin(X_REQUEST_FIELD_CARD32!"majorVersion");
-    mixin(X_REQUEST_FIELD_CARD32!"minorVersion");
+    XRequestFieldCard32(client, &stuff.majorVersion);
+    XRequestFieldCard32(client, &stuff.minorVersion);
 
     int major = void, minor = void;
     XFixesClientPtr pXFixesClient = mixin(GetXFixesClient!("client"));

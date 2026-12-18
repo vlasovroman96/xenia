@@ -153,8 +153,8 @@ private int ProcDbeGetVersion(ClientPtr client)
 private int ProcDbeAllocateBackBufferName(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDbeAllocateBackBufferNameReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
-    mixin(X_REQUEST_FIELD_CARD32!"buffer");
+    XRequestFieldCard32(client, &stuff.window);
+    XRequestFieldCard32(client, &stuff.buffer);
 
     /* The window must be valid. */
     WindowPtr pWin = void;
@@ -355,7 +355,7 @@ private int ProcDbeAllocateBackBufferName(ClientPtr client)
 private int ProcDbeDeallocateBackBufferName(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDbeDeallocateBackBufferNameReq);
-    mixin(X_REQUEST_FIELD_CARD32!"buffer");
+    XRequestFieldCard32(client, &stuff.buffer);
 
     DbeWindowPrivPtr pDbeWindowPriv = void;
 
@@ -422,7 +422,7 @@ private int ProcDbeDeallocateBackBufferName(ClientPtr client)
 private int ProcDbeSwapBuffers(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xDbeSwapBuffersReq);
-    mixin(X_REQUEST_FIELD_CARD32!"n");
+    XRequestFieldCard32(client, &stuff.n);
 
     if (stuff.n == 0)
         return Success;
@@ -546,7 +546,7 @@ private int ProcDbeSwapBuffers(ClientPtr client)
 private int ProcDbeGetVisualInfo(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xDbeGetVisualInfoReq);
-    mixin(X_REQUEST_FIELD_CARD32!"n");
+    XRequestFieldCard32(client, &stuff.n);
     mixin(X_REQUEST_REST_CARD32!());
 
     DbeScreenPrivPtr pDbeScreenPriv = void;
@@ -655,7 +655,7 @@ clearRpcBuf:
 private int ProcDbeGetBackBufferAttributes(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDbeGetBackBufferAttributesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"buffer");
+    XRequestFieldCard32(client, &stuff.buffer);
 
     DbeWindowPrivPtr pDbeWindowPriv = void;
     int rc = void;

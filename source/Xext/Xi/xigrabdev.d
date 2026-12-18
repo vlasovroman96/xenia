@@ -61,9 +61,9 @@ int ProcXIGrabDevice(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXIGrabDeviceReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceid");
-    mixin(X_REQUEST_FIELD_CARD32!"grab_window");
-    mixin(X_REQUEST_FIELD_CARD32!"cursor");
-    mixin(X_REQUEST_FIELD_CARD32!"time");
+    XRequestFieldCard32(client, &stuff.grab_window);
+    XRequestFieldCard32(client, &stuff.cursor);
+    XRequestFieldCard32(client, &stuff.time);
     mixin(X_REQUEST_FIELD_CARD16!"mask_len");
 
     DeviceIntPtr dev = void;
@@ -137,7 +137,7 @@ int ProcXIUngrabDevice(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIUngrabDeviceReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceid");
-    mixin(X_REQUEST_FIELD_CARD32!"time");
+    XRequestFieldCard32(client, &stuff.time);
 
     DeviceIntPtr dev = void;
     GrabPtr grab = void;

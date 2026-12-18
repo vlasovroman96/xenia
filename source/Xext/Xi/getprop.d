@@ -85,7 +85,7 @@ import common.swap;
 int ProcXGetDeviceDontPropagateList(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xGetDeviceDontPropagateListReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     CARD16 count = 0;
     int i = void, rc = void;

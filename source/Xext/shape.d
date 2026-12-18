@@ -307,7 +307,7 @@ private int ShapeRectangles(ClientPtr client, xShapeRectanglesReq* stuff)
 private int ProcShapeRectangles(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xShapeRectanglesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"dest");
+    XRequestFieldCard32(client, &stuff.dest);
     mixin(X_REQUEST_FIELD_CARD16!"xOff");
     mixin(X_REQUEST_FIELD_CARD16!"yOff");
     mixin(X_REQUEST_REST_CARD16!());
@@ -405,10 +405,10 @@ private int ShapeMask(ClientPtr client, xShapeMaskReq* stuff)
 private int ProcShapeMask(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShapeMaskReq);
-    mixin(X_REQUEST_FIELD_CARD32!"dest");
+    XRequestFieldCard32(client, &stuff.dest);
     mixin(X_REQUEST_FIELD_CARD16!"xOff");
     mixin(X_REQUEST_FIELD_CARD16!"yOff");
-    mixin(X_REQUEST_FIELD_CARD32!"src");
+    XRequestFieldCard32(client, &stuff.src);
 
 static if(XINERAMA){
     if (noPanoramiXExtension)
@@ -534,10 +534,10 @@ private int ShapeCombine(ClientPtr client, xShapeCombineReq* stuff)
 private int ProcShapeCombine(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xShapeCombineReq);
-    mixin(X_REQUEST_FIELD_CARD32!"dest");
+    XRequestFieldCard32(client, &stuff.dest);
     mixin(X_REQUEST_FIELD_CARD16!"xOff");
     mixin(X_REQUEST_FIELD_CARD16!"yOff");
-    mixin(X_REQUEST_FIELD_CARD32!"src");
+    XRequestFieldCard32(client, &stuff.src);
 
 static if(XINERAMA){
     if (noPanoramiXExtension)
@@ -604,7 +604,7 @@ private int ShapeOffset(ClientPtr client, xShapeOffsetReq* stuff)
 private int ProcShapeOffset(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xShapeOffsetReq);
-    mixin(X_REQUEST_FIELD_CARD32!"dest");
+    XRequestFieldCard32(client, &stuff.dest);
     mixin(X_REQUEST_FIELD_CARD16!"yOff");
     mixin(X_REQUEST_FIELD_CARD16!"yOff");
 
@@ -636,7 +636,7 @@ static if(XINERAMA){
 private int ProcShapeQueryExtents(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShapeQueryExtentsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     WindowPtr pWin = void;
     int rc = dixLookupWindow(&pWin, stuff.window, client, DixGetAttrAccess);
@@ -699,7 +699,7 @@ private int ProcShapeQueryExtents(ClientPtr client)
 private int ProcShapeSelectInput(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShapeSelectInputReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     WindowPtr pWin = void;
     ShapeEventPtr pNewShapeEvent = void;
@@ -821,7 +821,7 @@ void SendShapeNotify(WindowPtr pWin, int which)
 private int ProcShapeInputSelected(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShapeInputSelectedReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     WindowPtr pWin = void;
     int enabled = void;
@@ -851,7 +851,7 @@ private int ProcShapeInputSelected(ClientPtr client)
 private int ProcShapeGetRectangles(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShapeGetRectanglesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     WindowPtr pWin = void;
     int nrects = void;

@@ -85,7 +85,7 @@ import common.swap;
 int ProcXGetSelectedExtensionEvents(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xGetSelectedExtensionEventsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     int i = void, rc = 0;
     WindowPtr pWin = void;

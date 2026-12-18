@@ -80,8 +80,8 @@ import common.swap;
 int ProcXSetDeviceFocus(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSetDeviceFocusReq);
-    mixin(X_REQUEST_FIELD_CARD32!"focus");
-    mixin(X_REQUEST_FIELD_CARD32!"time");
+    XRequestFieldCard32(client, &stuff.focus);
+    XRequestFieldCard32(client, &stuff.time);
 
     int ret = void;
     DeviceIntPtr dev = void;

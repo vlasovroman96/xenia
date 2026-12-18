@@ -82,7 +82,7 @@ import common.swap;
 int ProcXChangeDeviceDontPropagateList(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xChangeDeviceDontPropagateListReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
     mixin(X_REQUEST_FIELD_CARD16!"count");
     mixin(X_REQUEST_REST_COUNT_CARD32!("stuff.count"));
 

@@ -76,7 +76,7 @@ int ProcXIQueryPointer(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIQueryPointerReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceid");
-    mixin(X_REQUEST_FIELD_CARD32!"win");
+    XRequestFieldCard32(client, &stuff.win);
 
     int rc = void;
     DeviceIntPtr pDev = void, kbd = void;

@@ -113,8 +113,8 @@ private int FreeCompositeClientOverlay(void* value, XID ccwid)
 private int ProcCompositeQueryVersion(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xCompositeQueryVersionReq);
-    mixin(X_REQUEST_FIELD_CARD32!"majorVersion");
-    mixin(X_REQUEST_FIELD_CARD32!"minorVersion");
+    XRequestFieldCard32(client, &stuff.majorVersion);
+    XRequestFieldCard32(client, &stuff.minorVersion);
 
     CompositeClientPtr pCompositeClient = mixin(GetCompositeClient!(`client`));
 
@@ -190,8 +190,8 @@ private int SingleCompositeUnredirectSubwindows(ClientPtr client, xCompositeUnre
 private int ProcCompositeCreateRegionFromBorderClip(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xCompositeCreateRegionFromBorderClipReq);
-    mixin(X_REQUEST_FIELD_CARD32!"region");
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.region);
+    XRequestFieldCard32(client, &stuff.window);
 
     WindowPtr pWin = void;
     mixin(VERIFY_WINDOW!(`pWin`, `stuff.window`, `client`, `DixGetAttrAccess`));
@@ -447,7 +447,7 @@ void CompositeExtensionInit()
 private int ProcCompositeRedirectWindow(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xCompositeRedirectWindowReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
 static if(XINERAMA){
     if (!compositeUseXinerama)
@@ -478,7 +478,7 @@ static if(XINERAMA){
 private int ProcCompositeRedirectSubwindows(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xCompositeRedirectSubwindowsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
 static if(XINERAMA){
     if (!compositeUseXinerama)
@@ -509,7 +509,7 @@ static if(XINERAMA){
 private int ProcCompositeUnredirectWindow(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xCompositeUnredirectWindowReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
 static if(XINERAMA){
     if (!compositeUseXinerama)
@@ -540,7 +540,7 @@ static if(XINERAMA){
 private int ProcCompositeUnredirectSubwindows(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xCompositeUnredirectSubwindowsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
 static if(XINERAMA){
     if (!compositeUseXinerama)
@@ -571,8 +571,8 @@ static if(XINERAMA){
 private int ProcCompositeNameWindowPixmap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xCompositeNameWindowPixmapReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
-    mixin(X_REQUEST_FIELD_CARD32!"pixmap");
+    XRequestFieldCard32(client, &stuff.window);
+    XRequestFieldCard32(client, &stuff.pixmap);
 
 static if(XINERAMA){
     if (!compositeUseXinerama)
@@ -646,7 +646,7 @@ static if(XINERAMA){
 private int ProcCompositeGetOverlayWindow(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xCompositeGetOverlayWindowReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
 static if(XINERAMA){
     if (!compositeUseXinerama)
@@ -738,7 +738,7 @@ static if(XINERAMA){
 private int ProcCompositeReleaseOverlayWindow(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xCompositeReleaseOverlayWindowReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
 static if(XINERAMA){
     if (!compositeUseXinerama)

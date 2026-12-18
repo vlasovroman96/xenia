@@ -80,7 +80,7 @@ import common.swap;
 int ProcXAllowDeviceEvents(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xAllowDeviceEventsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"time");
+    XRequestFieldCard32(client, &stuff.time);
 
     DeviceIntPtr thisdev = void;
     int rc = dixLookupDevice(&thisdev, stuff.deviceid, client, DixGetAttrAccess);

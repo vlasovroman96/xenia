@@ -101,7 +101,7 @@ private int ProcXF86DRIQueryVersion(ClientPtr client)
 private int ProcXF86DRIQueryDirectRenderingCapable(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86DRIQueryDirectRenderingCapableReq);
-    mixin(X_REQUEST_FIELD_CARD32!"screen");
+    XRequestFieldCard32(client, &stuff.screen);
 
     ScreenPtr pScreen = dixGetScreenPtr(cast(uint)stuff.screen);
 

@@ -155,9 +155,9 @@ void DeleteClientFromAnySelections(ClientPtr client)
 int ProcSetSelectionOwner(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSetSelectionOwnerReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
-    mixin(X_REQUEST_FIELD_CARD32!"selection");
-    mixin(X_REQUEST_FIELD_CARD32!"time");
+    XRequestFieldCard32(client, &stuff.window);
+    XRequestFieldCard32(client, &stuff.selection);
+    XRequestFieldCard32(client, &stuff.time);
 
     WindowPtr pWin = null;
     TimeStamp time = void;
@@ -244,7 +244,7 @@ int ProcSetSelectionOwner(ClientPtr client)
 int ProcGetSelectionOwner(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xResourceReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.id);
 
     Selection* pSel = void;
 

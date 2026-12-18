@@ -67,14 +67,14 @@ import common.swap;
 int ProcXIWarpPointer(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIWarpPointerReq);
-    mixin(X_REQUEST_FIELD_CARD32!"src_win");
-    mixin(X_REQUEST_FIELD_CARD32!"dst_win");
-    mixin(X_REQUEST_FIELD_CARD32!"src_x");
-    mixin(X_REQUEST_FIELD_CARD32!"src_y");
+    XRequestFieldCard32(client, &stuff.src_win);
+    XRequestFieldCard32(client, &stuff.dst_win);
+    XRequestFieldCard32(client, &stuff.src_x);
+    XRequestFieldCard32(client, &stuff.src_y);
     mixin(X_REQUEST_FIELD_CARD16!"src_width");
     mixin(X_REQUEST_FIELD_CARD16!"src_height");
-    mixin(X_REQUEST_FIELD_CARD32!"dst_x");
-    mixin(X_REQUEST_FIELD_CARD32!"dst_y");
+    XRequestFieldCard32(client, &stuff.dst_x);
+    XRequestFieldCard32(client, &stuff.dst_y);
     mixin(X_REQUEST_FIELD_CARD16!"deviceid");
 
     int rc = void;

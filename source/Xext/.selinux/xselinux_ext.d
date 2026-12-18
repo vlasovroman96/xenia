@@ -125,7 +125,7 @@ private int SELinuxSendContextReply(ClientPtr client, security_id_t sid)
 private int ProcSELinuxSetCreateContext(ClientPtr client, uint offset)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!SELinuxSetCreateContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"context_len");
+    XRequestFieldCard32(client, &stuff.context_len);
     mixin(REQUEST_FIXED_SIZE!(SELinuxSetCreateContextReq, "stuff.context_len"));
 
     PrivateRec** privPtr = &client.devPrivates;
@@ -178,8 +178,8 @@ private int ProcSELinuxGetCreateContext(ClientPtr client, uint offset)
 private int ProcSELinuxSetDeviceContext(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!SELinuxSetContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
-    mixin(X_REQUEST_FIELD_CARD32!"context_len");
+    XRequestFieldCard32(client, &stuff.id);
+    XRequestFieldCard32(client, &stuff.context_len);
 
     mixin(REQUEST_FIXED_SIZE!(SELinuxSetContextReq, "stuff.context_len"));
 
@@ -223,7 +223,7 @@ private int ProcSELinuxSetDeviceContext(ClientPtr client)
 private int ProcSELinuxGetDeviceContext(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!SELinuxGetContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.id);
 
     DeviceIntPtr dev = void;
     SELinuxSubjectRec* subj = void;
@@ -240,7 +240,7 @@ private int ProcSELinuxGetDeviceContext(ClientPtr client)
 private int ProcSELinuxGetDrawableContext(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!SELinuxGetContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.id);
 
     DrawablePtr pDraw = void;
     PrivateRec** privatePtr = void;
@@ -264,8 +264,8 @@ private int ProcSELinuxGetDrawableContext(ClientPtr client)
 private int ProcSELinuxGetPropertyContext(ClientPtr client, void* privKey)
 {
     mixin(X_REQUEST_HEAD_STRUCT!SELinuxGetPropertyContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
-    mixin(X_REQUEST_FIELD_CARD32!"property");
+    XRequestFieldCard32(client, &stuff.window);
+    XRequestFieldCard32(client, &stuff.property);
 
     WindowPtr pWin = void;
     PropertyPtr pProp = void;
@@ -289,7 +289,7 @@ private int ProcSELinuxGetPropertyContext(ClientPtr client, void* privKey)
 private int ProcSELinuxGetSelectionContext(ClientPtr client, void* privKey)
 {
     mixin(X_REQUEST_HEAD_STRUCT!SELinuxGetContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.id);
 
     Selection* pSel = void;
     SELinuxObjectRec* obj = void;
@@ -306,7 +306,7 @@ private int ProcSELinuxGetSelectionContext(ClientPtr client, void* privKey)
 private int ProcSELinuxGetClientContext(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!SELinuxGetContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.id);
 
     ClientPtr target = void;
     SELinuxSubjectRec* subj = void;
@@ -385,7 +385,7 @@ private int SELinuxSendItemsToClient(ClientPtr client, SELinuxListItemRec* items
 private int ProcSELinuxListProperties(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!SELinuxGetContextReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.id);
 
     WindowPtr pWin = void;
     PropertyPtr pProp = void;

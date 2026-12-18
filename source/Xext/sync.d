@@ -1321,8 +1321,8 @@ private int ProcSyncListSystemCounters(ClientPtr client)
 private int ProcSyncSetPriority(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncSetPriorityReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
-    mixin(X_REQUEST_FIELD_CARD32!"priority");
+    XRequestFieldCard32(client, &stuff.id);
+    XRequestFieldCard32(client, &stuff.priority);
 
     ClientPtr priorityclient = void;
 
@@ -1355,7 +1355,7 @@ private int ProcSyncSetPriority(ClientPtr client)
 private int ProcSyncGetPriority(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncGetPriorityReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.id);
 
     ClientPtr priorityclient = void;
 
@@ -1383,9 +1383,9 @@ private int ProcSyncGetPriority(ClientPtr client)
 private int ProcSyncCreateCounter(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncCreateCounterReq);
-    mixin(X_REQUEST_FIELD_CARD32!"cid");
-    mixin(X_REQUEST_FIELD_CARD32!"initial_value_lo");
-    mixin(X_REQUEST_FIELD_CARD32!"initial_value_hi");
+    XRequestFieldCard32(client, &stuff.cid);
+    XRequestFieldCard32(client, &stuff.initial_value_lo);
+    XRequestFieldCard32(client, &stuff.initial_value_hi);
 
     long initial = void;
 
@@ -1405,9 +1405,9 @@ private int ProcSyncCreateCounter(ClientPtr client)
 private int ProcSyncSetCounter(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncSetCounterReq);
-    mixin(X_REQUEST_FIELD_CARD32!"cid");
-    mixin(X_REQUEST_FIELD_CARD32!"value_lo");
-    mixin(X_REQUEST_FIELD_CARD32!"value_hi");
+    XRequestFieldCard32(client, &stuff.cid);
+    XRequestFieldCard32(client, &stuff.value_lo);
+    XRequestFieldCard32(client, &stuff.value_hi);
 
     SyncCounter* pCounter = void;
     long newvalue = void;
@@ -1433,9 +1433,9 @@ private int ProcSyncSetCounter(ClientPtr client)
 private int ProcSyncChangeCounter(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncChangeCounterReq);
-    mixin(X_REQUEST_FIELD_CARD32!"cid");
-    mixin(X_REQUEST_FIELD_CARD32!"value_lo");
-    mixin(X_REQUEST_FIELD_CARD32!"value_hi");
+    XRequestFieldCard32(client, &stuff.cid);
+    XRequestFieldCard32(client, &stuff.value_lo);
+    XRequestFieldCard32(client, &stuff.value_hi);
 
     SyncCounter* pCounter = void;
     long newvalue = void;
@@ -1468,7 +1468,7 @@ private int ProcSyncChangeCounter(ClientPtr client)
 private int ProcSyncDestroyCounter(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncDestroyCounterReq);
-    mixin(X_REQUEST_FIELD_CARD32!"counter");
+    XRequestFieldCard32(client, &stuff.counter);
 
     SyncCounter* pCounter = void;
 
@@ -1624,7 +1624,7 @@ private int ProcSyncAwait(ClientPtr client)
 private int ProcSyncQueryCounter(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncQueryCounterReq);
-    mixin(X_REQUEST_FIELD_CARD32!"counter");
+    XRequestFieldCard32(client, &stuff.counter);
 
     SyncCounter* pCounter = void;
 
@@ -1656,8 +1656,8 @@ private int ProcSyncQueryCounter(ClientPtr client)
 private int ProcSyncCreateAlarm(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xSyncCreateAlarmReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
-    mixin(X_REQUEST_FIELD_CARD32!"valueMask");
+    XRequestFieldCard32(client, &stuff.id);
+    XRequestFieldCard32(client, &stuff.valueMask);
     mixin(X_REQUEST_REST_CARD32!());
 
     SyncAlarm* pAlarm = void;
@@ -1740,8 +1740,8 @@ private int ProcSyncCreateAlarm(ClientPtr client)
 private int ProcSyncChangeAlarm(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xSyncChangeAlarmReq);
-    mixin(X_REQUEST_FIELD_CARD32!"alarm");
-    mixin(X_REQUEST_FIELD_CARD32!"valueMask");
+    XRequestFieldCard32(client, &stuff.alarm);
+    XRequestFieldCard32(client, &stuff.valueMask);
     mixin(X_REQUEST_REST_CARD32!());
 
     SyncAlarm* pAlarm = void;
@@ -1782,7 +1782,7 @@ private int ProcSyncChangeAlarm(ClientPtr client)
 private int ProcSyncQueryAlarm(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncQueryAlarmReq);
-    mixin(X_REQUEST_FIELD_CARD32!"alarm");
+    XRequestFieldCard32(client, &stuff.alarm);
 
     SyncAlarm* pAlarm = void;
     SyncTrigger* pTrigger = void;
@@ -1831,7 +1831,7 @@ private int ProcSyncQueryAlarm(ClientPtr client)
 private int ProcSyncDestroyAlarm(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncDestroyAlarmReq);
-    mixin(X_REQUEST_FIELD_CARD32!"alarm");
+    XRequestFieldCard32(client, &stuff.alarm);
 
     SyncAlarm* pAlarm = void;
 
@@ -1847,8 +1847,8 @@ private int ProcSyncDestroyAlarm(ClientPtr client)
 private int ProcSyncCreateFence(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncCreateFenceReq);
-    mixin(X_REQUEST_FIELD_CARD32!"d");
-    mixin(X_REQUEST_FIELD_CARD32!"fid");
+    XRequestFieldCard32(client, &stuff.d);
+    XRequestFieldCard32(client, &stuff.fid);
 
     DrawablePtr pDraw = void;
     SyncFence* pFence = void;
@@ -1890,7 +1890,7 @@ int SyncVerifyFence(SyncFence** ppSyncFence, XID fid, ClientPtr client, Mask mod
 private int ProcSyncTriggerFence(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncTriggerFenceReq);
-    mixin(X_REQUEST_FIELD_CARD32!"fid");
+    XRequestFieldCard32(client, &stuff.fid);
 
     SyncFence* pFence = void;
 
@@ -1907,7 +1907,7 @@ private int ProcSyncTriggerFence(ClientPtr client)
 private int ProcSyncResetFence(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncResetFenceReq);
-    mixin(X_REQUEST_FIELD_CARD32!"fid");
+    XRequestFieldCard32(client, &stuff.fid);
 
     SyncFence* pFence = void;
 
@@ -1927,7 +1927,7 @@ private int ProcSyncResetFence(ClientPtr client)
 private int ProcSyncDestroyFence(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncDestroyFenceReq);
-    mixin(X_REQUEST_FIELD_CARD32!"fid");
+    XRequestFieldCard32(client, &stuff.fid);
 
     SyncFence* pFence = void;
 
@@ -1943,7 +1943,7 @@ private int ProcSyncDestroyFence(ClientPtr client)
 private int ProcSyncQueryFence(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xSyncQueryFenceReq);
-    mixin(X_REQUEST_FIELD_CARD32!"fid");
+    XRequestFieldCard32(client, &stuff.fid);
 
     SyncFence* pFence = void;
 

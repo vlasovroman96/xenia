@@ -37,7 +37,7 @@ import common.swap;
 int ProcXFixesChangeSaveSet(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXFixesChangeSaveSetReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     Bool toRoot = void, map = void;
     int result = void;

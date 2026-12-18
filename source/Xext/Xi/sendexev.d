@@ -88,7 +88,7 @@ import common.swap;
 int ProcXSendExtensionEvent(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xSendExtensionEventReq);
-    mixin(X_REQUEST_FIELD_CARD32!"destination");
+    XRequestFieldCard32(client, &stuff.destination);
     mixin(X_REQUEST_FIELD_CARD16!"count");
 
     if (client.req_len !=

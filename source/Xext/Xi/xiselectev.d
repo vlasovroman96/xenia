@@ -122,7 +122,7 @@ int XICheckInvalidMaskBits(ClientPtr client, ubyte* mask, int len)
 int ProcXISelectEvents(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXISelectEventsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"win");
+    XRequestFieldCard32(client, &stuff.win);
     mixin(X_REQUEST_FIELD_CARD16!"num_masks");
 
     if (client.swapped) {
@@ -323,7 +323,7 @@ int ProcXISelectEvents(ClientPtr client)
 int ProcXIGetSelectedEvents(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIGetSelectedEventsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"win");
+    XRequestFieldCard32(client, &stuff.win);
 
     int rc = void, i = void;
     WindowPtr win = void;

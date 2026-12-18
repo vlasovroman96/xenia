@@ -226,7 +226,7 @@ private CARD32 resourceTypeAtom(int i)
 private int ProcXResQueryClientResources(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXResQueryClientResourcesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"xid");
+    XRequestFieldCard32(client, &stuff.xid);
 
     ClientPtr resClient = dixClientForXID(stuff.xid);
 
@@ -283,7 +283,7 @@ private void ResFindResourcePixmaps(void* value, XID id, RESTYPE type, void* cda
 private int ProcXResQueryClientPixmapBytes(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXResQueryClientPixmapBytesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"xid");
+    XRequestFieldCard32(client, &stuff.xid);
 
     ClientPtr owner = dixClientForXID(stuff.xid);
     if ((!owner) ||
@@ -451,7 +451,7 @@ private int ConstructClientIds(ClientPtr client, int numSpecs, xXResClientIdSpec
 private int ProcXResQueryClientIds(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXResQueryClientIdsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"numSpecs");
+    XRequestFieldCard32(client, &stuff.numSpecs);
 
     mixin(REQUEST_FIXED_SIZE!("xXResQueryClientIdsReq",
                        "cast(ulong)stuff.numSpecs * xXResClientIdSpec.sizeof"));
@@ -793,7 +793,7 @@ private int ConstructResourceBytes(XID aboutClient, ConstructResourceBytesCtx* c
 private int ProcXResQueryResourceBytes(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXResQueryResourceBytesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"numSpecs");
+    XRequestFieldCard32(client, &stuff.numSpecs);
 
     mixin(REQUEST_FIXED_SIZE!("xXResQueryResourceBytesReq",
                        "(cast(ulong)stuff.numSpecs) * xXResResourceIdSpec.sizeof"));

@@ -83,8 +83,8 @@ import common.swap;
 int ProcXGetDeviceMotionEvents(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xGetDeviceMotionEventsReq);
-    mixin(X_REQUEST_FIELD_CARD32!"start");
-    mixin(X_REQUEST_FIELD_CARD32!"stop");
+    XRequestFieldCard32(client, &stuff.start);
+    XRequestFieldCard32(client, &stuff.stop);
 
     DeviceIntPtr dev = void;
     int rc = dixLookupDevice(&dev, stuff.deviceid, client, DixReadAccess);

@@ -198,7 +198,7 @@ private void deliverPropertyNotifyEvent(WindowPtr pWin, int state, PropertyPtr p
 int ProcRotateProperties(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xRotatePropertiesReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
     mixin(X_REQUEST_FIELD_CARD16!"nAtoms");
     mixin(X_REQUEST_FIELD_CARD16!"nPositions");
     mixin(X_REQUEST_REST_CARD32!());

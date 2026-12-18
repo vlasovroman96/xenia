@@ -373,8 +373,8 @@ static if (HasVersion!"HAVE_GETZONEID" && HasVersion!"SHMPERM_ZONEID") {
 private int ProcShmAttach(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShmAttachReq);
-    mixin(X_REQUEST_FIELD_CARD32!"shmseg");
-    mixin(X_REQUEST_FIELD_CARD32!"shmid");
+    XRequestFieldCard32(client, &stuff.shmseg);
+    XRequestFieldCard32(client, &stuff.shmid);
 
     if (!client.local)
         return BadRequest;
@@ -463,7 +463,7 @@ static if (SHM_FD_PASSING) {
 private int ProcShmDetach(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShmDetachReq);
-    mixin(X_REQUEST_FIELD_CARD32!"shmseg");
+    XRequestFieldCard32(client, &stuff.shmseg);
 
     if (!client.local)
         return BadRequest;
@@ -726,8 +726,8 @@ private int ShmGetImage(ClientPtr client, xShmGetImageReq* stuff)
 private int ProcShmPutImage(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShmPutImageReq);
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
-    mixin(X_REQUEST_FIELD_CARD32!"gc");
+    XRequestFieldCard32(client, &stuff.drawable);
+    XRequestFieldCard32(client, &stuff.gc);
     mixin(X_REQUEST_FIELD_CARD16!"totalWidth");
     mixin(X_REQUEST_FIELD_CARD16!"totalHeight");
     mixin(X_REQUEST_FIELD_CARD16!"srcX");
@@ -736,8 +736,8 @@ private int ProcShmPutImage(ClientPtr client)
     mixin(X_REQUEST_FIELD_CARD16!"srcHeight");
     mixin(X_REQUEST_FIELD_CARD16!"dstX");
     mixin(X_REQUEST_FIELD_CARD16!"dstY");
-    mixin(X_REQUEST_FIELD_CARD32!"shmseg");
-    mixin(X_REQUEST_FIELD_CARD32!"offset");
+    XRequestFieldCard32(client, &stuff.shmseg);
+    XRequestFieldCard32(client, &stuff.offset);
 
     if (!client.local)
         return BadRequest;
@@ -789,14 +789,14 @@ static if(XINERAMA){
 private int ProcShmGetImage(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShmGetImageReq);
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
+    XRequestFieldCard32(client, &stuff.drawable);
     mixin(X_REQUEST_FIELD_CARD16!"x");
     mixin(X_REQUEST_FIELD_CARD16!"y");
     mixin(X_REQUEST_FIELD_CARD16!"width");
     mixin(X_REQUEST_FIELD_CARD16!"height");
-    mixin(X_REQUEST_FIELD_CARD32!"planeMask");
-    mixin(X_REQUEST_FIELD_CARD32!"shmseg");
-    mixin(X_REQUEST_FIELD_CARD32!"offset");
+    XRequestFieldCard32(client, &stuff.planeMask);
+    XRequestFieldCard32(client, &stuff.shmseg);
+    XRequestFieldCard32(client, &stuff.offset);
 
     if (!client.local)
         return BadRequest;
@@ -937,12 +937,12 @@ static if(XINERAMA){
 private int ProcShmCreatePixmap(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShmCreatePixmapReq);
-    mixin(X_REQUEST_FIELD_CARD32!"pid");
-    mixin(X_REQUEST_FIELD_CARD32!"drawable");
+    XRequestFieldCard32(client, &stuff.pid);
+    XRequestFieldCard32(client, &stuff.drawable);
     mixin(X_REQUEST_FIELD_CARD16!"width");
     mixin(X_REQUEST_FIELD_CARD16!"height");
-    mixin(X_REQUEST_FIELD_CARD32!"shmseg");
-    mixin(X_REQUEST_FIELD_CARD32!"offset");
+    XRequestFieldCard32(client, &stuff.shmseg);
+    XRequestFieldCard32(client, &stuff.offset);
 
     if (!client.local)
         return BadRequest;
@@ -1169,7 +1169,7 @@ private void ShmBusfaultNotify(void* context)
 private int ProcShmAttachFd(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShmAttachFdReq);
-    mixin(X_REQUEST_FIELD_CARD32!"shmseg");
+    XRequestFieldCard32(client, &stuff.shmseg);
 
     if (!client.local)
         return BadRequest;
@@ -1287,8 +1287,8 @@ version (HAVE_MKOSTEMP) {} else {
 private int ProcShmCreateSegment(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xShmCreateSegmentReq);
-    mixin(X_REQUEST_FIELD_CARD32!"shmseg");
-    mixin(X_REQUEST_FIELD_CARD32!"size");
+    XRequestFieldCard32(client, &stuff.shmseg);
+    XRequestFieldCard32(client, &stuff.size);
 
     if (!client.local)
         return BadRequest;

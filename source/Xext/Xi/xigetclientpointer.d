@@ -56,7 +56,7 @@ import common.swap;
 int ProcXIGetClientPointer(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIGetClientPointerReq);
-    mixin(X_REQUEST_FIELD_CARD32!"win");
+    XRequestFieldCard32(client, &stuff.win);
 
     int rc = void;
     ClientPtr winclient = void;

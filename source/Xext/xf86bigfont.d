@@ -369,7 +369,7 @@ static int
 ProcXF86BigfontQueryFont(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXF86BigfontQueryFontReq);
-    mixin(X_REQUEST_FIELD_CARD32!"id");
+    XRequestFieldCard32(client, &stuff.id);
 
     FontPtr pFont;
     CARD32 stuff_flags;

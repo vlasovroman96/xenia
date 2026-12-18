@@ -125,8 +125,8 @@ private int ProcXTestGetVersion(ClientPtr client)
 private int ProcXTestCompareCursor(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXTestCompareCursorReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
-    mixin(X_REQUEST_FIELD_CARD32!"cursor");
+    XRequestFieldCard32(client, &stuff.window);
+    XRequestFieldCard32(client, &stuff.cursor);
 
     WindowPtr pWin = void;
     CursorPtr pCursor = void;

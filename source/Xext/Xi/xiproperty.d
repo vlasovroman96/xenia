@@ -843,9 +843,9 @@ int ProcXListDeviceProperties(ClientPtr client)
 int ProcXChangeDeviceProperty(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xChangeDevicePropertyReq);
-    mixin(X_REQUEST_FIELD_CARD32!"property");
-    mixin(X_REQUEST_FIELD_CARD32!"type");
-    mixin(X_REQUEST_FIELD_CARD32!"nUnits");
+    XRequestFieldCard32(client, &stuff.property);
+    XRequestFieldCard32(client, &stuff.type);
+    XRequestFieldCard32(client, &stuff.nUnits);
 
     DeviceIntPtr dev = void;
     c_ulong len = void;
@@ -878,7 +878,7 @@ int ProcXChangeDeviceProperty(ClientPtr client)
 int ProcXDeleteDeviceProperty(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xDeleteDevicePropertyReq);
-    mixin(X_REQUEST_FIELD_CARD32!"property");
+    XRequestFieldCard32(client, &stuff.property);
 
     DeviceIntPtr dev = void;
     int rc = void;
@@ -900,10 +900,10 @@ int ProcXDeleteDeviceProperty(ClientPtr client)
 int ProcXGetDeviceProperty(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xGetDevicePropertyReq);
-    mixin(X_REQUEST_FIELD_CARD32!"property");
-    mixin(X_REQUEST_FIELD_CARD32!"type");
-    mixin(X_REQUEST_FIELD_CARD32!"longOffset");
-    mixin(X_REQUEST_FIELD_CARD32!"longLength");
+    XRequestFieldCard32(client, &stuff.property);
+    XRequestFieldCard32(client, &stuff.type);
+    XRequestFieldCard32(client, &stuff.longOffset);
+    XRequestFieldCard32(client, &stuff.longLength);
 
     DeviceIntPtr dev = void;
     int length = void;
@@ -1001,9 +1001,9 @@ int ProcXIChangeProperty(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_AT_LEAST!xXIChangePropertyReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceid");
-    mixin(X_REQUEST_FIELD_CARD32!"property");
-    mixin(X_REQUEST_FIELD_CARD32!"type");
-    mixin(X_REQUEST_FIELD_CARD32!"num_items");
+    XRequestFieldCard32(client, &stuff.property);
+    XRequestFieldCard32(client, &stuff.type);
+    XRequestFieldCard32(client, &stuff.num_items);
 
     int rc = void;
     DeviceIntPtr dev = void;
@@ -1037,7 +1037,7 @@ int ProcXIDeleteProperty(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIDeletePropertyReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceid");
-    mixin(X_REQUEST_FIELD_CARD32!"property");
+    XRequestFieldCard32(client, &stuff.property);
 
     DeviceIntPtr dev = void;
     int rc = void;
@@ -1060,10 +1060,10 @@ int ProcXIGetProperty(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xXIGetPropertyReq);
     mixin(X_REQUEST_FIELD_CARD16!"deviceid");
-    mixin(X_REQUEST_FIELD_CARD32!"property");
-    mixin(X_REQUEST_FIELD_CARD32!"type");
-    mixin(X_REQUEST_FIELD_CARD32!"offset");
-    mixin(X_REQUEST_FIELD_CARD32!"len");
+    XRequestFieldCard32(client, &stuff.property);
+    XRequestFieldCard32(client, &stuff.type);
+    XRequestFieldCard32(client, &stuff.offset);
+    XRequestFieldCard32(client, &stuff.len);
 
     DeviceIntPtr dev = void;
     int length = void;

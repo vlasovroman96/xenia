@@ -964,7 +964,7 @@ int ProcPanoramiXQueryVersion(ClientPtr client)
 int ProcPanoramiXGetState(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xPanoramiXGetStateReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     WindowPtr pWin = void;
     int rc = dixLookupWindow(&pWin, stuff.window, client, DixGetAttrAccess);
@@ -984,7 +984,7 @@ int ProcPanoramiXGetState(ClientPtr client)
 int ProcPanoramiXGetScreenCount(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xPanoramiXGetScreenCountReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
+    XRequestFieldCard32(client, &stuff.window);
 
     WindowPtr pWin = void;
     int rc = dixLookupWindow(&pWin, stuff.window, client, DixGetAttrAccess);
@@ -1004,8 +1004,8 @@ int ProcPanoramiXGetScreenCount(ClientPtr client)
 int ProcPanoramiXGetScreenSize(ClientPtr client)
 {
     mixin(X_REQUEST_HEAD_STRUCT!xPanoramiXGetScreenSizeReq);
-    mixin(X_REQUEST_FIELD_CARD32!"window");
-    mixin(X_REQUEST_FIELD_CARD32!"screen");
+    XRequestFieldCard32(client, &stuff.window);
+    XRequestFieldCard32(client, &stuff.screen);
 
     if (stuff.screen >= PanoramiXNumScreens)
         return BadMatch;

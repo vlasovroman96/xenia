@@ -91,7 +91,7 @@ int ProcXGrabDeviceButton(ClientPtr client)
     GrabMask mask = void;
 
     mixin(X_REQUEST_HEAD_AT_LEAST!xGrabDeviceButtonReq);
-    mixin(X_REQUEST_FIELD_CARD32!"grabWindow");
+    XRequestFieldCard32(client, &stuff.grabWindow);
     mixin(X_REQUEST_FIELD_CARD16!"modifiers");
     mixin(X_REQUEST_FIELD_CARD16!"event_count");
     mixin(X_REQUEST_REST_COUNT_CARD32!("stuff.event_count"));
