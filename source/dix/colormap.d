@@ -1176,8 +1176,8 @@ enum BIGNUMLOWERBITS =	24;
 enum BIGNUMUPPERBITS =	16;
 enum BIGNUMLOWER = (1 << BIGNUMLOWERBITS);
 enum BIGNUMUPPER = (1 << BIGNUMUPPERBITS);
-enum string UPPERPART(string i) = `((` ~ i ~ `) >> BIGNUMLOWERBITS)`;
-enum string LOWERPART(string i) = `((` ~ i ~ `) & (BIGNUMLOWER - 1))`;
+auto UpperPart(T)(T i) => i >> BIGNUMLOWERBITS;
+auto LowerPart(T)(T i) => i & (BIGNUMLOWER - 1);
 
 struct _bignum {
     BigNumUpper upper;
@@ -1185,14 +1185,18 @@ struct _bignum {
 }alias BigNumRec = _bignum;
 alias BigNumPtr = _bignum*;
 
-enum string BigNumGreater(string x,string y) = `(((` ~ x ~ `).upper > (` ~ y ~ `).upper) ||
-			    ((` ~ x ~ `).upper == (` ~ y ~ `).upper && (` ~ x ~ `).lower > (` ~ y ~ `).lower))`;
+bool BigNumGreater(BigNumPtr x, BigNumPtr y) =>
+    ((x.upper > y.upper) || (x.upper == y.upper && x.lower > y.lower));
 
-enum string UnsignedToBigNum(string u,string r) = `(((` ~ r ~ `).upper = cast(ushort)` ~ UPPERPART!(u) ~ `), 
-				 ((` ~ r ~ `).lower = ` ~ LOWERPART!(u) ~ `));`;
+void UnsignedToBigNum(T)(T u, BigNumPtr r) {
+    r.upper = cast(ushort) UpperPart(u);
+    r.lower = LowerPart(u);
+}
 
-enum string MaxBigNum(string r) = `(((` ~ r ~ `).upper = BIGNUMUPPER-1), 
-				 ((` ~ r ~ `).lower = BIGNUMLOWER-1));`;
+void MaxBigNum(BigNumPtr r) {
+    r.upper = BIGNUMUPPER - 1;
+    r.lower = BIGNUMLOWER - 1;
+}
 
 private void BigNumAdd(BigNumPtr x, BigNumPtr y, BigNumPtr r)
 {
@@ -1213,7 +1217,8 @@ private Pixel FindBestPixel(EntryPtr pentFirst, int size, xrgb* prgb, int channe
     Pixel final_ = 0;
 
     BigNumRec minval = void;
-    mixin(MaxBigNum!(`&minval`));
+    // mixin(MaxBigNum!(`&minval`));
+    MaxBigNum(&minval);
     /* look for the minimal difference */
     for (pent = pentFirst, pixel = 0; pixel < size; pent++, pixel++) {
         c_long dr = 0;
@@ -1237,15 +1242,17 @@ private Pixel FindBestPixel(EntryPtr pentFirst, int size, xrgb* prgb, int channe
         default: break;}
         c_ulong sq = dr * dr;
         BigNumRec sum = void;
-        mixin(UnsignedToBigNum!(`sq`, `&sum`));
+        UnsignedToBigNum(sq, &sum);
         sq = dg * dg;
         BigNumRec temp = void;
-        mixin(UnsignedToBigNum!(`sq`, `&temp`));
+        UnsignedToBigNum(sq, &temp);
+
         BigNumAdd(&sum, &temp, &sum);
         sq = db * db;
-        mixin(UnsignedToBigNum!(`sq`, `&temp`));
+        UnsignedToBigNum(sq, &temp);
+
         BigNumAdd(&sum, &temp, &sum);
-        if (mixin(BigNumGreater!(`&minval`, `&sum`))) {
+        if (BigNumGreater(&minval, &sum)) {
             final_ = pixel;
             minval = sum;
         }

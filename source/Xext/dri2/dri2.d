@@ -141,8 +141,6 @@ struct _DRI2Screen {
     DRI2CopyRegion2ProcPtr CopyRegion2;
 }
 
-
-
 enum DRI2WakeType {
     WAKE_SBC,
     WAKE_MSC,
@@ -152,8 +150,7 @@ alias WAKE_SBC = DRI2WakeType.WAKE_SBC;
 alias WAKE_MSC = DRI2WakeType.WAKE_MSC;
 alias WAKE_SWAP = DRI2WakeType.WAKE_SWAP;
 
-
-enum string Wake(string c, string t) = `cast(void*)(cast(uintptr_t)(` ~ c ~ `) | (` ~ t ~ `))`;
+void* Wake(DRI2DrawablePtr c, DRI2WakeType t) => cast(void*)(cast(uintptr_t)c | t);
 
 private Bool dri2WakeClient(ClientPtr client, void* closure)
 {
@@ -166,14 +163,14 @@ private Bool dri2WakeAll(ClientPtr client, DRI2DrawablePtr pPriv, DRI2WakeType t
     if (!pPriv.blocked[t])
         return False;
 
-    int count = ClientSignalAll(client, &dri2WakeClient, mixin(Wake!(`pPriv`, `t`)));
+    int count = ClientSignalAll(client, &dri2WakeClient, Wake(pPriv, t));
     pPriv.blocked[t] -= count;
     return count;
 }
 
 private Bool dri2Sleep(ClientPtr client, DRI2DrawablePtr pPriv, DRI2WakeType t)
 {
-    if (ClientSleep(client, &dri2WakeClient, mixin(Wake!(`pPriv`, `t`)))) {
+    if (ClientSleep(client, &dri2WakeClient, Wake(pPriv, t))) {
         pPriv.blocked[t]++;
         return True;
     }
