@@ -5722,7 +5722,7 @@ int ProcXkbGetKbdByName(ClientPtr client)
             reported &= ~(XkbGBN_SymbolsMask | XkbGBN_TypesMask);
         else if (reported & (XkbGBN_SymbolsMask | XkbGBN_TypesMask)) {
             mrep.deviceID = cast(ubyte)dev.id;
-            mrep.length= cast(uint)(mixin(X_REPLY_HEADER_UNITS!("xkbGetMapReply")));
+            mrep.length = XReplyHeaderUnit!xkbGetMapReply;
             mrep.minKeyCode = new_.min_key_code;
             mrep.maxKeyCode = new_.max_key_code;
             mrep.totalSyms = mrep.totalActs =

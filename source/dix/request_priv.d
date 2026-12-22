@@ -79,8 +79,7 @@ int __write_reply_hdr_simple(ClientPtr pClient, void* hdrData, size_t hdrLen)
  * we have to count how many units the header is bigger than xGenericReply
  *
  */
-enum string X_REPLY_HEADER_UNITS(string hdrtype) = `
-    (int32ForBytes((((` ~ hdrtype ~ `).sizeof - xGenericReply.sizeof))))`;
+auto XReplyHeaderUnit(T)() => int32ForBytes(T.sizeof - xGenericReply.sizeof);
 
 pragma(inline, true) int __write_reply_hdr_and_rpcbuf(ClientPtr pClient, void* hdrData, size_t hdrLen, RPCBuffer* rpcbuf)
 {
