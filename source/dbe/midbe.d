@@ -137,7 +137,7 @@ private int miDbeAllocBackBufferName(WindowPtr pWin, XID bufId, int swapAction)
     int rc = void;
 
     pScreen = pWin.drawable.pScreen;
-    pDbeWindowPriv = mixin(DBE_WINDOW_PRIV!("pWin"));
+    pDbeWindowPriv = DbeWindowPriv(pWin);
 
     if (pDbeWindowPriv.nBufferIDs == 0) {
         /* There is no buffer associated with the window.
@@ -146,7 +146,7 @@ private int miDbeAllocBackBufferName(WindowPtr pWin, XID bufId, int swapAction)
          * create the priv priv and attach it to the priv.
          */
 
-        pDbeScreenPriv = mixin(DBE_SCREEN_PRIV!("pScreen"));
+        pDbeScreenPriv = DbeScreenPriv(pScreen);
 
         /* Get a front pixmap. */
         if (((pDbeWindowPriv.pFrontBuffer =
@@ -249,8 +249,8 @@ private int miDbeSwapBuffers(ClientPtr client, int* pNumWindows, DbeSwapInfoPtr 
     xRectangle clearRect = void;
 
     pWin = swapInfo[0].pWindow;
-    pDbeScreenPriv = mixin(DBE_SCREEN_PRIV_FROM_WINDOW!("pWin"));
-    pDbeWindowPriv = mixin(DBE_WINDOW_PRIV!("pWin"));
+    pDbeScreenPriv = DbeScreenPrivFromWindow(pWin);
+    pDbeWindowPriv = DbeWindowPriv(pWin);
     pGC = GetScratchGC(pWin.drawable.depth, pWin.drawable.pScreen);
 
     /*
@@ -452,7 +452,7 @@ void miDbeWindowPosition(CallbackListPtr* pcbl, ScreenPtr pScreen, XorgScreenWin
     xRectangle clearRect = void;
 
     WindowPtr pWin = param.window;
-    pDbeScreenPriv = mixin(DBE_SCREEN_PRIV!("pScreen"));
+    pDbeScreenPriv = DbeScreenPriv(pScreen);
 
     /*
      **************************************************************************
@@ -460,7 +460,7 @@ void miDbeWindowPosition(CallbackListPtr* pcbl, ScreenPtr pScreen, XorgScreenWin
      **************************************************************************
      */
 
-    if (((pDbeWindowPriv = mixin(DBE_WINDOW_PRIV!("pWin"))) is null))
+    if (((pDbeWindowPriv = DbeWindowPriv(pWin)) is null))
         return;
 
     if (pDbeWindowPriv.width == pWin.drawable.width &&
@@ -545,7 +545,7 @@ void miDbeWindowPosition(CallbackListPtr* pcbl, ScreenPtr pScreen, XorgScreenWin
              * more buffer IDs associated with this window.
              */
             FreeResource(cast(uint)pDbeWindowPriv.IDs[0], X11_RESTYPE_NONE);
-            pDbeWindowPriv = mixin(DBE_WINDOW_PRIV!("pWin"));
+            pDbeWindowPriv = DbeWindowPriv(pWin);
         }
 
         FreeScratchGC(pGC);

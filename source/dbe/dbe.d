@@ -181,7 +181,8 @@ private int ProcDbeAllocateBackBufferName(ClientPtr client)
     /* The visual of the window must be in the list returned by
      * GetVisualInfo.
      */
-    DbeScreenPrivPtr pDbeScreenPriv = mixin(DBE_SCREEN_PRIV_FROM_WINDOW!("pWin"));
+    DbeScreenPrivPtr pDbeScreenPriv = DbeScreenPrivFromWindow(pWin);
+
     if (!pDbeScreenPriv.GetVisualInfo)
         return BadMatch;        /* screen doesn't support double buffering */
 
@@ -209,7 +210,7 @@ private int ProcDbeAllocateBackBufferName(ClientPtr client)
 
     int add_index = 0;
 
-    DbeWindowPrivPtr pDbeWindowPriv = mixin(DBE_WINDOW_PRIV!("pWin"));
+    DbeWindowPrivPtr pDbeWindowPriv = DbeWindowPriv(pWin);
     if (!pDbeWindowPriv) {
         /* There is no buffer associated with the window.
          * Allocate a window priv.
@@ -471,7 +472,7 @@ private int ProcDbeSwapBuffers(ClientPtr client)
         }
 
         /* Each window must be double-buffered - BadMatch. */
-        if (mixin(DBE_WINDOW_PRIV!("pWin")) is null) {
+        if (DbeWindowPriv(pWin) is null) {
             free(swapInfo);
             return BadMatch;
         }
@@ -514,7 +515,7 @@ private int ProcDbeSwapBuffers(ClientPtr client)
 
     int nStuff_i = nStuff;
     while (nStuff_i > 0) {
-        DbeScreenPrivPtr pDbeScreenPriv = mixin(DBE_SCREEN_PRIV_FROM_WINDOW!("swapInfo[0].pWindow"));
+        DbeScreenPrivPtr pDbeScreenPriv = DbeScreenPrivFromWindow(swapInfo[0].pWindow);
         error = (*pDbeScreenPriv.SwapBuffers) (client, &nStuff_i, swapInfo);
         if (error != Success) {
             free(swapInfo);
@@ -588,7 +589,7 @@ private int ProcDbeGetVisualInfo(ClientPtr client)
 
     for (int i = 0; i < count; i++) {
         ScreenPtr pScreen = (stuff.n == 0) ? dixGetScreenPtr(cast(uint)i) : pDrawables[i].pScreen;
-        pDbeScreenPriv = mixin(DBE_SCREEN_PRIV!("pScreen"));
+        pDbeScreenPriv = DbeScreenPriv(pScreen);
 
         XdbeScreenVisualInfo visualInfo = { 0 };
         rc = dixCallScreenAccessCallback(client, pScreen, DixGetAttrAccess);
@@ -877,8 +878,8 @@ private int DbeWindowPrivDelete(void* pDbeWinPriv, XID id)
      **************************************************************************
      */
 
-    pDbeScreenPriv = mixin(DBE_SCREEN_PRIV_FROM_WINDOW_PRIV!("cast(DbeWindowPrivPtr)
-                                                      pDbeWindowPriv"));
+    pDbeScreenPriv = DbeScreenPrivFromWindowPriv(cast(DbeWindowPrivPtr)
+                                                      pDbeWindowPriv);
     (*pDbeScreenPriv.WinPrivDelete) (cast(DbeWindowPrivPtr) pDbeWindowPriv, id);
 
     /*
@@ -916,7 +917,8 @@ private int DbeWindowPrivDelete(void* pDbeWinPriv, XID id)
 private void DbeResetProc(ExtensionEntry* extEntry)
 {
     mixin(DIX_FOR_EACH_SCREEN!q{
-        DbeScreenPrivPtr pDbeScreenPriv = mixin(DBE_SCREEN_PRIV!("walkScreen"));
+        DbeScreenPrivPtr pDbeScreenPriv = DbeScreenPriv(walkScreen);
+
         if (pDbeScreenPriv) {
             dixScreenUnhookWindowDestroy(walkScreen, &miDbeWindowDestroy);
             dixScreenUnhookWindowPosition(walkScreen, &miDbeWindowPosition);
@@ -941,13 +943,13 @@ private void miDbeWindowDestroy(CallbackListPtr* pcbl, ScreenPtr pScreen, Window
      */
 
     DbeWindowPrivPtr pDbeWindowPriv = void;
-    while ((pDbeWindowPriv = mixin(DBE_WINDOW_PRIV!("pWin"))) !is null) {
+    while ((pDbeWindowPriv = DbeWindowPriv(pWin)) !is null) {
             /* *DbeWinPrivDelete() will free the window private and set it to
              * NULL if there are no more buffer IDs associated with this
              * window.
              */
             FreeResource(cast(uint)pDbeWindowPriv.IDs[0], X11_RESTYPE_NONE);
-            pDbeWindowPriv = mixin(DBE_WINDOW_PRIV!("pWin"));
+            pDbeWindowPriv = DbeWindowPriv(pWin);
     }
 }
 
@@ -1010,7 +1012,7 @@ static if(XINERAMA){
 
             ddxInitSuccess = miDbeInit(walkScreen, pDbeScreenPriv);
 
-            pDbeScreenPriv = mixin(DBE_SCREEN_PRIV!("walkScreen"));
+            pDbeScreenPriv = DbeScreenPriv(walkScreen);
 
             if (ddxInitSuccess) {
 

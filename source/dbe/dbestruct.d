@@ -39,6 +39,7 @@ extern(C): __gshared:
 
 public import dix.window;
 public import dix.privates;
+import dbe.dbe;
 
 struct XdbeVisualInfo {
     VisualID visual;            /* one visual ID that supports double-buffering */
@@ -53,26 +54,24 @@ struct XdbeScreenVisualInfo {
 
 /* DEFINES */
 
-enum string DBE_SCREEN_PRIV(string pScreen) = `(cast(DbeScreenPrivPtr) 
-    dixLookupPrivate(&(` ~ pScreen ~ `).devPrivates, &dbeScreenPrivKeyRec))`;
+DbeScreenPrivPtr DbeScreenPriv(ScreenPtr screen) =>
+    cast(DbeScreenPrivPtr) dixLookupPrivate(&screen.devPrivates, &dbeScreenPrivKeyRec);
 
-enum string DBE_SCREEN_PRIV_FROM_DRAWABLE(string pDrawable) = `
-    ` ~ DBE_SCREEN_PRIV!(`(` ~ pDrawable ~ `).pScreen`) ~ ``;
+// auto DbeScreenPrivFromDrawable(DrawablePtr drawable) => DbeScreenPriv(drawable.pScreen);
 
-enum string DBE_SCREEN_PRIV_FROM_WINDOW_PRIV(string pDbeWindowPriv) = `
-    ` ~ DBE_SCREEN_PRIV!(`(` ~ pDbeWindowPriv ~ `).pWindow.drawable.pScreen`) ~ ``;
+auto DbeScreenPrivFromWindowPriv(DbeWindowPrivPtr pDbeWindowPriv) =>
+    DbeScreenPriv(pDbeWindowPriv.pWindow.drawable.pScreen);
 
-enum string DBE_SCREEN_PRIV_FROM_WINDOW(string pWindow) = `
-    ` ~ DBE_SCREEN_PRIV!(`(` ~ pWindow ~ `).drawable.pScreen`) ~ ``;
+auto DbeScreenPrivFromWindow(WindowPtr pWindow) =>
+    DbeScreenPriv(pWindow.drawable.pScreen);
 
-enum string DBE_SCREEN_PRIV_FROM_PIXMAP(string pPixmap) = `
-    ` ~ DBE_SCREEN_PRIV!(`(` ~ pPixmap ~ `).drawable.pScreen`) ~ ``;
+// auto DbeScreenPrivFromPixmap(PixmapPtr pPixmap) =>
+//     DbeScreenPriv(pPixmap.drawable.pScreen);
 
-enum string DBE_SCREEN_PRIV_FROM_GC(string pGC) = `
-    ` ~ DBE_SCREEN_PRIV!(`(` ~ pGC ~ `).pScreen`) ~ ``;
+// auto DbeScreenPrivFromGC(GCPtr pGC) => DbeScreenPriv(pGC.pScreen);
 
-enum string DBE_WINDOW_PRIV(string pWin) = `(cast(DbeWindowPrivPtr) 
-    dixLookupPrivate(&(` ~ pWin ~ `).devPrivates, &dbeWindowPrivKeyRec))`;
+DbeWindowPrivPtr DbeWindowPriv(WindowPtr pWin) =>
+    cast(DbeWindowPrivPtr) dixLookupPrivate(&pWin.devPrivates, &dbeWindowPrivKeyRec);
 
 /* Initial size of the buffer ID array in the window priv. */
 enum DBE_INIT_MAX_IDS =	2;
