@@ -71,6 +71,23 @@ private int xf86RandRModeRefresh(DisplayModePtr mode)
         return cast(int) (mode.Clock * 1000.0 / mode.HTotal / mode.VTotal + 0.5);
 }
 
+private RRScreenSizePtr xf86RandRRegisterSize(ScreenPtr pScreen, ScrnInfoPtr scrp,
+    XF86RandRInfoPtr randrp, DisplayModePtr mode, int width, int height) {
+    xorgRRModeMM modeMM = void;
+
+    modeMM.mode = mode;
+    modeMM.virtX = randrp.virtualX;
+    modeMM.virtY = randrp.virtualY;
+    modeMM.mmWidth = randrp.mmWidth;
+    modeMM.mmHeight = randrp.mmHeight;
+
+    if (scrp.DriverFunc)
+        (*scrp.DriverFunc)(scrp, RR_GET_MODE_MM, &modeMM);
+
+    return RRRegisterSize(pScreen, cast(short)width, cast(short)height,
+        cast(short)modeMM.mmWidth, cast(short)modeMM.mmHeight);
+}
+
 private Bool xf86RandRGetInfo(ScreenPtr pScreen, Rotation* rotations)
 {
     RRScreenSizePtr pSize = void;
@@ -88,19 +105,7 @@ private Bool xf86RandRGetInfo(ScreenPtr pScreen, Rotation* rotations)
         if (mode == scrp.modes)
             refresh0 = refresh;
 
-        RRModeMM.mode = mode;
-        RRModeMM.virtX = randrp.virtualX;
-        RRModeMM.virtY = randrp.virtualY;
-        RRModeMM.mmWidth = randrp.mmWidth;
-        RRModeMM.mmHeight = randrp.mmHeight;
-
-        if (scrp.DriverFunc) {
-            (*scrp.DriverFunc) (scrp, RR_GET_MODE_MM, &RRModeMM);
-        }
-
-        pSize = RRRegisterSize(pScreen,
-                               cast(short)mode.HDisplay, cast(short)mode.VDisplay,
-                               cast(short)RRModeMM.mmWidth, cast(short)RRModeMM.mmHeight);
+        pSize = xf86RandRRegisterSize(pScreen, scrp, randrp, mode, mode.HDisplay, mode.VDisplay);
         if (!pSize)
             return False;
         RRRegisterRate(pScreen, pSize, refresh);
@@ -115,19 +120,7 @@ private Bool xf86RandRGetInfo(ScreenPtr pScreen, Rotation* rotations)
         scrp.currentMode.VDisplay != randrp.virtualY) {
         mode = scrp.modes;
 
-        RRModeMM.mode = null;
-        RRModeMM.virtX = randrp.virtualX;
-        RRModeMM.virtY = randrp.virtualY;
-        RRModeMM.mmWidth = randrp.mmWidth;
-        RRModeMM.mmHeight = randrp.mmHeight;
-
-        if (scrp.DriverFunc) {
-            (*scrp.DriverFunc) (scrp, RR_GET_MODE_MM, &RRModeMM);
-        }
-
-        pSize = RRRegisterSize(pScreen,
-                               cast(short)randrp.virtualX, cast(short)randrp.virtualY,
-                               cast(short)RRModeMM.mmWidth, cast(short)RRModeMM.mmHeight);
+        pSize = xf86RandRRegisterSize(pScreen, scrp, randrp, mode, mode.HDisplay, mode.VDisplay);
         if (!pSize)
             return False;
         RRRegisterRate(pScreen, pSize, refresh0);
