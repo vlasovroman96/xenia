@@ -1334,7 +1334,7 @@ enum MAX_ARG_LENGTH =          128;
 enum MAX_ENV_LENGTH =          256;
 enum MAX_ENV_PATH_LENGTH =     2048    /* Limit for *PATH and TERMCAP */;
 
-enum string checkPrintable(string c) = `(((` ~ c ~ `) & 0x7f) >= 0x20 && ((` ~ c ~ `) & 0x7f) != 0x7f)`;
+bool checkPrintable(char c) => (c & 0x7f) >= 0x20 && ((c & 0x7f) != 0x7f);
 
 enum BadCode {
     NotBad = 0,
@@ -1343,78 +1343,66 @@ enum BadCode {
     UnprintableArg,
     InternalError
 }
-alias NotBad = BadCode.NotBad;
-alias UnsafeArg = BadCode.UnsafeArg;
-alias ArgTooLong = BadCode.ArgTooLong;
-alias UnprintableArg = BadCode.UnprintableArg;
-alias InternalError = BadCode.InternalError;
 
-
-void CheckUserParameters(int argc, char** argv)
-{
-    BadCode bad = NotBad;
-    int i = 0, j = void;
-    char* a = null;
-    bool chk;
-
-    char** envp = environ;
+void checkUserParameters(string[] args) {
 static if (CHECK_EUID) {
-    chk = true;
+    if (!PrivsElevated())
+        return;
 }
-// #endif
-    if (chk && PrivsElevated())
-    {
-        /* Check each argv[] */
-        for (i = 1; i < argc; i++) {
-            if (strcmp(argv[i], "-fp") == 0) {
-                i++;            /* continue with next argument. skip the length check */
-                if (i >= argc)
-                    break;
-            }
-            else {
-                if (strlen(argv[i]) > MAX_ARG_LENGTH) {
-                    bad = ArgTooLong;
-                    break;
-                }
-            }
-            a = argv[i];
-            while (*a) {
-                if (mixin(checkPrintable!(`*a`)) == 0) {
-                    bad = UnprintableArg;
-                    break;
-                }
-                a++;
-            }
-            if (bad)
+
+    BadCode bad = BadCode.NotBad;
+    char** envp = environ;
+    int i;
+
+    if(args.length)
+        args = args[1..$];
+    /* Check each argv[] */
+    for (i = 0; i < args.length; i++) {
+        if (args[i] == "-fp") {
+            i++;            /* continue with next argument. skip the length check */
+            if (i >= args.length)
                 break;
         }
-        if (!bad) {
-            /* Check each envp[] */
-            for (i = 0; envp[i]; i++) {
-
-                /* Check for bad environment variables and values */
-                while (envp[i] && (strncmp(envp[i], "LD", 2) == 0)) {
-                    for (j = i; envp[j]; j++) {
-                        envp[j] = envp[j + 1];
-                    }
+        else {
+            if (args[i].length > MAX_ARG_LENGTH) {
+                bad = BadCode.ArgTooLong;
+                break;
+            }
+        }
+        foreach (a; args[i]) {
+            if (!checkPrintable(a)) {
+                bad = BadCode.UnprintableArg;
+                break;
+            }
+        }
+        if (bad)
+            break;
+    }
+    if (!bad) {
+        /* Check each envp[] */
+        for (i = 0; envp[i]; i++) {
+            /* Check for bad environment variables and values */
+            while (envp[i] && (strncmp(envp[i], "LD", 2) == 0)) {
+                for (int j = i; envp[j]; j++) {
+                    envp[j] = envp[j + 1];
                 }
-                if (envp[i] && (strlen(envp[i]) > MAX_ENV_LENGTH)) {
-                    for (j = i; envp[j]; j++) {
-                        envp[j] = envp[j + 1];
-                    }
-                    i--;
+            }
+            if (envp[i] && (strlen(envp[i]) > MAX_ENV_LENGTH)) {
+                for (int j = i; envp[j]; j++) {
+                    envp[j] = envp[j + 1];
                 }
+                i--;
             }
         }
     }
-    switch (bad) {
+    with(BadCode) switch (bad) {
     case NotBad:
         return;
     case UnsafeArg:
-        ErrorF("Command line argument number %d is unsafe\n", i);
+        ErrorF("Command line argument number %d is unsafe\n", i + 1);
         break;
     case ArgTooLong:
-        ErrorF("Command line argument number %d is too long\n", i);
+        ErrorF("Command line argument number %d is too long\n", i + 1);
         break;
     case UnprintableArg:
         ErrorF("Command line argument number %d contains unprintable"

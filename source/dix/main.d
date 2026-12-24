@@ -44,14 +44,14 @@ int dix_main(string[] args) {
     display = "0";
 
     //TODO: delete this after CheckUserParameters etc. reworking
-    auto argv = args.map!(a => cast(char*)a.toStringz).array;
 
     InitRegions();
 
-    CheckUserParameters(cast(int)args.length, argv.ptr);
+    checkUserParameters(args.dup);
 
     CheckUserAuthorization();
 
+    auto argv = args.map!(a => cast(char*)a.toStringz).array;
     ProcessCommandLine(cast(int)args.length, argv.ptr);
 
         ScreenSaverTime = defaultScreenSaverTime;
