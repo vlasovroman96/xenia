@@ -36,7 +36,6 @@ CARD32 xf86ReverseBitOrder(CARD32 v)
 alias SCANLINE = CARD32;
 enum CUR_BITMAP_SCANLINE_PAD = 32;
 enum CUR_LOG2_BITMAP_PAD = 5;
-enum string REVERSE_BIT_ORDER(string w) = `xf86ReverseBitOrder(` ~ w ~ `)`;
 
 ubyte* RealizeCursorInterleave0(xf86CursorInfoPtr, CursorPtr);
 // ubyte* RealizeCursorInterleave1(xf86CursorInfoPtr, CursorPtr);
@@ -442,8 +441,8 @@ ubyte* RealizeCursorInterleave0(xf86CursorInfoPtr infoPtr, CursorPtr pCurs)
         for (y = pCurs.bits.height, pSrc = DstS, pMsk = DstM;
              y--; pSrc += DstPitch, pMsk += DstPitch) {
             for (x = 0; x < Pitch; x++) {
-                pSrc[x] = mixin(REVERSE_BIT_ORDER!(`pSrc[x]`));
-                pMsk[x] = mixin(REVERSE_BIT_ORDER!(`pMsk[x]`));
+                pSrc[x] = xf86ReverseBitOrder(pSrc[x]);
+                pMsk[x] = xf86ReverseBitOrder(pMsk[x]);
             }
         }
     }
