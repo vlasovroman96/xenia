@@ -106,7 +106,6 @@ enum GPU_SCREEN_OFFSET = 256;
 enum xf86ScreenKey = (&xf86ScreenKeyRec);
 
 // ScrnInfoPtr *xf86Screens;      /* List of pointers to ScrnInfoRecs */
-// ubyte[256] byte_reversed;
 
 enum string XF86SCRNINFO(string p) = `xf86ScreenToScrn(` ~ p ~ `)`;
 

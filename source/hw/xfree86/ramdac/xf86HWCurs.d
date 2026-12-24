@@ -33,46 +33,10 @@ CARD32 xf86ReverseBitOrder(CARD32 v)
             ((0x40404040 & v) >> 5) | ((0x80808080 & v) >> 7));
 }
 
-static if (BITMAP_SCANLINE_PAD == 64) {
-
-static if (1) {
-/* Cursors might be only 32 wide. Give'em a chance */
-enum SCANLINE = CARD32;
+alias SCANLINE = CARD32;
 enum CUR_BITMAP_SCANLINE_PAD = 32;
 enum CUR_LOG2_BITMAP_PAD = 5;
 enum string REVERSE_BIT_ORDER(string w) = `xf86ReverseBitOrder(` ~ w ~ `)`;
-} else {
-enum SCANLINE = CARD64;
-enum CUR_BITMAP_SCANLINE_PAD = BITMAP_SCANLINE_PAD;
-enum CUR_LOG2_BITMAP_PAD = LOG2_BITMAP_PAD;
-enum string REVERSE_BIT_ORDER(string w) = `xf86CARD64ReverseBits(` ~ w ~ `)`;
-
-
-CARD64 xf86CARD64ReverseBits(CARD64 w)
-{
-    ubyte* p = cast(ubyte*) &w;
-
-    p[0] = byte_reversed[p[0]];
-    p[1] = byte_reversed[p[1]];
-    p[2] = byte_reversed[p[2]];
-    p[3] = byte_reversed[p[3]];
-    p[4] = byte_reversed[p[4]];
-    p[5] = byte_reversed[p[5]];
-    p[6] = byte_reversed[p[6]];
-    p[7] = byte_reversed[p[7]];
-
-    return w;
-}
-}
-
-} else {
-
-alias SCANLINE = CARD32;
-enum CUR_BITMAP_SCANLINE_PAD = BITMAP_SCANLINE_PAD;
-enum CUR_LOG2_BITMAP_PAD = LOG2_BITMAP_PAD;
-enum string REVERSE_BIT_ORDER(string w) = `xf86ReverseBitOrder(` ~ w ~ `)`;
-
-}                          /* BITMAP_SCANLINE_PAD == 64 */
 
 ubyte* RealizeCursorInterleave0(xf86CursorInfoPtr, CursorPtr);
 // ubyte* RealizeCursorInterleave1(xf86CursorInfoPtr, CursorPtr);
