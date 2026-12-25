@@ -45,14 +45,11 @@ public import hw.xfree86.common.xf86str;
 public import ddc;
 
 import hw.xfree86.modes.displaymode;
-// //public import externs.X11.extensions.dpmsconst;
-
-// void  vgaHWGetIndex();
-
 /*
  * access macro
  */
 enum string VGAHWPTR(string p) = `(cast(vgaHWPtr)((` ~ p ~ `).privates[vgaHWGetIndex()].ptr))`;
+enum string VGAHWPTRLVAL(string p) = `(` ~ p ~ `).privates[vgaHWPrivateIndex].ptr`;
 
 /* Standard VGA registers */
 enum VGA_ATTR_INDEX =		0x3C0;
@@ -113,6 +110,13 @@ struct _VgaRegRec {
 }alias vgaRegRec = _VgaRegRec;
 alias vgaRegPtr = vgaRegRec*;
 
+/*
+ * vgaHWRec contains per-screen information required by the vgahw module.
+ *
+ * Note, the palette referred to by the paletteEnabled, enablePalette and
+ * disablePalette is the 16-entry (+overscan) EGA-compatible palette accessed
+ * via the first 17 attribute registers and not the main 8-bit palette.
+ */
 struct _vgaHWRec {
     void *Base;               /* Address of "VGA" memory */
     int MapSize;                /* Size of "VGA" memory */
@@ -171,62 +175,6 @@ alias vgaHWWriteProcPtr = void function(vgaHWPtr hwp, CARD8 value);
 alias vgaHWReadProcPtr = CARD8 function(vgaHWPtr hwp);
 alias vgaHWMiscProcPtr = void function(vgaHWPtr hwp);
 
-/*
- * vgaHWRec contains per-screen information required by the vgahw module.
- *
- * Note, the palette referred to by the paletteEnabled, enablePalette and
- * disablePalette is the 16-entry (+overscan) EGA-compatible palette accessed
- * via the first 17 attribute registers and not the main 8-bit palette.
- */
-// struct vgaHWRec {
-//     void* Base;               /* Address of "VGA" memory */
-//     int MapSize;                /* Size of "VGA" memory */
-//     c_ulong MapPhys;      /* phys location of VGA mem */
-//     int IOBase;                 /* I/O Base address */
-//     CARD8* MMIOBase;            /* Pointer to MMIO start */
-//     int MMIOOffset;             /* base + offset + vgareg
-//                                    = mmioreg */
-//     void* FontInfo1;          /* save area for fonts in
-//                                    plane 2 */
-//     void* FontInfo2;          /* save area for fonts in
-//                                    plane 3 */
-//     void* TextInfo;           /* save area for text */
-//     vgaRegRec SavedReg;         /* saved registers */
-//     vgaRegRec ModeReg;          /* register settings for
-//                                    current mode */
-//     Bool ShowOverscan;
-//     Bool paletteEnabled;
-//     Bool cmapSaved;
-//     ScrnInfoPtr pScrn;
-//     vgaHWWriteIndexProcPtr writeCrtc;
-//     vgaHWReadIndexProcPtr readCrtc;
-//     vgaHWWriteIndexProcPtr writeGr;
-//     vgaHWReadIndexProcPtr readGr;
-//     vgaHWReadProcPtr readST00;
-//     vgaHWReadProcPtr readST01;
-//     vgaHWReadProcPtr readFCR;
-//     vgaHWWriteProcPtr writeFCR;
-//     vgaHWWriteIndexProcPtr writeAttr;
-//     vgaHWReadIndexProcPtr readAttr;
-//     vgaHWWriteIndexProcPtr writeSeq;
-//     vgaHWReadIndexProcPtr readSeq;
-//     vgaHWWriteProcPtr writeMiscOut;
-//     vgaHWReadProcPtr readMiscOut;
-//     vgaHWMiscProcPtr enablePalette;
-//     vgaHWMiscProcPtr disablePalette;
-//     vgaHWWriteProcPtr writeDacMask;
-//     vgaHWReadProcPtr readDacMask;
-//     vgaHWWriteProcPtr writeDacWriteAddr;
-//     vgaHWWriteProcPtr writeDacReadAddr;
-//     vgaHWWriteProcPtr writeDacData;
-//     vgaHWReadProcPtr readDacData;
-//     void* ddc;
-//     pci_io_handle* io;
-//     vgaHWReadProcPtr readEnable;
-//     vgaHWWriteProcPtr writeEnable;
-//     pci_device* dev;
-// }
-
 /* Some macros that VGA drivers can use in their ChipProbe() function */
 enum OVERSCAN = 0X11           /* Index of OverScan register */;
 
@@ -246,42 +194,8 @@ enum string DACDelay(string hw) = `
 	    (` ~ hw ~ `).readST01((` ~ hw ~ `)); 
 	}`;
 
-/* Function Prototypes */
-
-// /* vgaHW.c */
-// void  vgaHWSetStdFuncs(vgaHWPtr hwp);
-// void  vgaHWSetMmioFuncs(vgaHWPtr hwp, CARD8* base, int offset);
-// void  vgaHWProtect(ScrnInfoPtr pScrn, Bool on);
-// void  vgaHWSaveScreen(ScreenPtr pScreen, int mode);
-// void  vgaHWBlankScreen(ScrnInfoPtr pScrn, Bool on);
-// void  vgaHWSeqReset(vgaHWPtr hwp, Bool start);
-//  void vgaHWRestoreFonts(ScrnInfoPtr pScrnInfo, vgaRegPtr restore);
-//  void vgaHWRestore(ScrnInfoPtr pScrnInfo, vgaRegPtr restore, int flags);
-//  void vgaHWSaveFonts(ScrnInfoPtr pScrnInfo, vgaRegPtr save);
-//  void vgaHWSave(ScrnInfoPtr pScrnInfo, vgaRegPtr save, int flags);
-// void  vgaHWInit(ScrnInfoPtr scrnp, DisplayModePtr mode);
-// void  vgaHWCopyReg(vgaRegPtr dst, vgaRegPtr src);
-// // void  vgaHWGetHWRec(ScrnInfoPtr scrp);
-// void  vgaHWFreeHWRec(ScrnInfoPtr scrp);
-// // void  vgaHWMapMem(ScrnInfoPtr scrp);
-// void  vgaHWUnmapMem(ScrnInfoPtr scrp);
-// void  vgaHWGetIOBase(vgaHWPtr hwp);
-// void  vgaHWLock(vgaHWPtr hwp);
-// void  vgaHWUnlock(vgaHWPtr hwp);
-// void  vgaHWEnable(vgaHWPtr hwp);
-// void  vgaHWDPMSSet(ScrnInfoPtr pScrn, int PowerManagementMode, int flags);
-// void  vgaHWHandleColormaps(ScreenPtr pScreen);
-// void  vgaHWddc1SetSpeed(ScrnInfoPtr pScrn, xf86ddcSpeed speed);
-// void  vgaHWHBlankKGA(DisplayModePtr mode, vgaRegPtr regp, int nBits, uint Flags);
-// void  vgaHWVBlankKGA(DisplayModePtr mode, vgaRegPtr regp, int nBits, uint Flags);
-// void  vgaHWAllocDefaultRegs(vgaRegPtr regp);
-
  DDC1SetSpeedProc vgaHWddc1SetSpeedWeak();
 void  xf86GetClocks(ScrnInfoPtr pScrn, int num, Bool function(ScrnInfoPtr, int) ClockFunc, void function(ScrnInfoPtr, Bool) ProtectRegs, void function(ScrnInfoPtr, Bool) BlankScreen, c_ulong vertsyncreg, int maskval, int knownclkindex, int knownclkvalue);
-
-                          /* _VGAHW_H */
-
-
 
 enum SAVE_FONT1 = 1;
 
@@ -290,12 +204,9 @@ enum SAVE_FONT1 = 1;
  * These used to be OS-specific, which made this module have an undesirable
  * OS dependency.  Define them by default for all platforms.
  */
- 
-
 enum SAVE_TEXT = 1;
 
 enum SAVE_FONT2 = 1;
-
 
 /* bytes per plane to save for text */
 enum TEXT_AMOUNT = 16384;
@@ -303,24 +214,12 @@ enum TEXT_AMOUNT = 16384;
 /* bytes per plane to save for font data */
 enum FONT_AMOUNT = (8*8192);
 
-version (none) {
-/* Override all of these for now */
-enum SAVE_FONT1 = 1;
-enum SAVE_FONT2 = 1;
-enum SAVE_TEST = 1;
-enum FONT_AMOUNT = 65536;
-enum TEXT_AMOUNT = 65536;
-}
-
 /* DAC indices for white and black */
 enum WHITE_VALUE = 0x3F;
 enum BLACK_VALUE = 0x00;
 enum OVERSCAN_VALUE = 0x01;
 
 /* Use a private definition of this here */
-enum string VGAHWPTRLVAL(string p) = `(` ~ p ~ `).privates[vgaHWPrivateIndex].ptr`;
-// enum string VGAHWPTR(string p) = `(cast(vgaHWPtr)(` ~ VGAHWPTRLVAL!(p) ~ `))`;
-
 private int vgaHWPrivateIndex = -1;
 
 enum DAC_TEST_MASK = 0x3F;
