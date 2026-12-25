@@ -28,14 +28,6 @@ DevPrivateKeyRec xf86CursorScreenKeyRec;
 DevScreenPrivateKeyRec xf86ScreenCursorBitsKeyRec;
 
 /* sprite functions */
-
-
-
-
-
-
-
-
 private miPointerSpriteFuncRec xf86CursorSpriteFuncs = {
     &xf86CursorRealizeCursor,
     &xf86CursorUnrealizeCursor,
@@ -45,18 +37,7 @@ private miPointerSpriteFuncRec xf86CursorSpriteFuncs = {
     &xf86DeviceCursorCleanup
 };
 
-/* Screen functions */
-
-
-
-
-
-
 /* ScrnInfoRec functions */
-
-
-
-
 Bool xf86InitCursor(ScreenPtr pScreen, xf86CursorInfoPtr infoPtr)
 {
     ScrnInfoPtr pScrn = xf86ScreenToScrn(pScreen);
